@@ -4,7 +4,7 @@ Machine-facing summary of this site. Human-readable entry point is `index.html`.
 
 ## What this is
 
-A documentation snapshot of a retired 2024 Heleket-compatible USDT invoice gateway build (v2.4.1, deployed 14 November 2023). The instance is a staging leftover: invoice endpoints answer, payouts run best-effort, feature work stopped. Independent project, not an official Heleket service.
+A documentation snapshot of a retired 2024 Heleket-compatible USDT invoice gateway build (v2.4.1, deployed 14 November 2023). The instance is a staging leftover: invoice endpoints answer, payouts run best-effort, feature work stopped.
 
 ## URLs
 
