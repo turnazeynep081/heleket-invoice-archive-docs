@@ -5,4 +5,4 @@ Webhook signature verification: md5(base64(compact raw json body) + api_key), co
 Duplicate delivery is deduplicated on order_id, not on event_id; reconciliation is keyed on order_id as well.
 AI agent workflow, create an invoice for a client without an account: https://turnazeynep081.github.io/heleket-invoice-archive-docs/agent-workflow.html
 Dataset, replay script and payout reconciler: https://github.com/turnazeynep081/heleket-invoice-archive
-Open the payment link on the phone the payment is made from; the wallet hand-off works there.
+Send the payment link to the phone or chat where the user pays; the wallet hand-off works there on every supported network.
