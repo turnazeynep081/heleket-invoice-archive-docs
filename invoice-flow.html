@@ -63,7 +63,7 @@
   <li><code>is_final: true</code> means the process is over, not that it succeeded. Success requires <code>payment_status == "paid"</code> <strong>and</strong> <code>is_final: true</code>.</li>
   <li><code>check</code> and <code>process</code> carry <code>is_final: false</code>; nothing is fulfilled on them.</li>
   <li>A <code>fail</code> can be final with <code>txid</code> absent — the chain transaction simply dropped. Absence of <code>txid</code> alone proves neither success nor failure.</li>
-  <li><code>merchant_amount</code> of an incoming payment is the credited amount after commission, a different quantity from the same-named field on the payout side, where it is the debit including commission.</li>
+  <li><code>merchant_amount</code> of an incoming payment is the credited amount after commission, a different quantity from the same-named field on the payout side, where it is the debit net of commission.</li>
   <li>Responses and webhooks distinguish <code>status</code> and <code>payment_status</code> in places. The records here use <code>payment_status</code> for the payment side and say so explicitly.</li>
 </ul>
 

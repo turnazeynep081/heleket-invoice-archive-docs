@@ -69,6 +69,8 @@
 
 <h2>The dataset</h2>
 
+<p>The staging worker persisted deliveries in a local <code>heleket_webhook_events</code> table; <code>fixtures/webhook-events.ndjson</code> is the flattened export of it.</p>
+
 <p><code>fixtures/webhook-events.ndjson</code> holds one JSON object per line:</p>
 
 <pre><code>{"event_id": "whe-2411-0317-c3", "delivered_at": "2024-11-17T10:06:47Z", "sign": "13521851a64e39f09b6404eae0c5f3ab", "payload": {"type": "payment", "event_id": "whe-2411-0317-c3", "invoice_id": "1f3a7c2e-8b4d-4e6f-9a01-2c3d4e5f6a70", "order_id": "ORD-2411-0317", "amount": "15.00", "merchant_amount": "14.55", "currency": "USDT", "network": "TRON", "payment_status": "paid", "is_final": true, "txid": "5a3f9c2e71b8d406fa915c3e2b7d08449f61c2ae3d7b50819c4e6f2a13b7d950", "updated_at": "2024-11-17T10:06:47Z"}}</code></pre>
