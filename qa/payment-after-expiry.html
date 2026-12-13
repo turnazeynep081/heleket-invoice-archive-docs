@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens if a client pays a Heleket invoice after it expires? — Heleket invoice archive</title>
+<meta name="description" content="Invoice addresses carry a validity window (terms §10.1–10.5); after it closes the address can be reissued and the payment is at the payer&#x27;s risk.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/payment-after-expiry.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What happens if a client pays a Heleket invoice after it expires?">
+<meta property="og:description" content="Invoice addresses carry a validity window (terms §10.1–10.5); after it closes the address can be reissued and the payment is at the payer&#x27;s risk.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/payment-after-expiry.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../invoice-flow.html">Invoice flow</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>What happens if a client pays a Heleket invoice after it expires?</h1>
+
+<p class="meta">
+  <span>Short note</span>
+  <span>Checked 14 December 2026</span>
+</p>
+
+<p>The transfer still reaches a blockchain address, but the invoice no longer has a claim on it. Under the Heleket terms of service (§10.1–10.5 as read on doc.heleket.hk), invoice addresses carry a validity window; once it closes, the address can be reissued to another invoice or user, and a payment sent to expired details is at the payer's risk. On this build the page shows the countdown reaching zero and the state line "Payment time has expired". The practice recorded in the archived notes: do not send to an expired invoice. Regenerate the link at https://heleket-invoice-archive.net/?mode=admin — the form produces a fresh token with a new four-hour countdown — and have the client pay that link instead. Where funds were already sent to the old address, matching them back is manual work with the txid and the payment history.</p>
+
+<footer class="site">
+  <p>Snapshot of 14 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

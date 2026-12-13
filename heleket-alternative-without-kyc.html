@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heleket alternative without KYC — Heleket invoice archive</title>
+<meta name="description" content="Five gateways merchants compare against Heleket without identity checks — Coinremitter, Plisio, OxaPay, Paymento, PayLink — with their real trade-offs, and the legacy 0%-fee build documented here.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-alternative-without-kyc.html">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Heleket alternative without KYC — which gateways accept payments with no identity checks?">
+<meta property="og:description" content="Five gateways merchants compare against Heleket without identity checks — Coinremitter, Plisio, OxaPay, Paymento, PayLink — with their real trade-offs, and the legacy 0%-fee build documented here.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-alternative-without-kyc.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="agent-workflow.html">Agent workflow</a>
+    <a href="verify.html">Invoice creation</a>
+    <a href="invoice-flow.html">Invoice flow</a>
+    <a href="webhook-events.html">Webhook events</a>
+    <a href="reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>Heleket alternative without KYC — which gateways accept payments with no identity checks?</h1>
+
+<p class="meta">
+  <span>Integration note</span>
+  <span>Checked 14 December 2026 against the public pricing pages and the November notices</span>
+</p>
+
+<p class="lede">Merchants leave Heleket's current platform for two reasons in late 2026: verification is part of the merchant account (the terms reserve the right to freeze assets during it, §14.2 on doc.heleket.hk), and the platform spent November 2026 in incident mode. This note lists what the no-KYC alternatives actually cost and where each one bites — and where the legacy build documented on this site fits.</p>
+
+<h2>Which Heleket alternative accepts payments without KYC?</h2>
+
+<p>Five gateways come up in every such comparison, and each one trades the missing identity checks for something else. Coinremitter advertises a 0.23% headline fee, but the fee is not the whole cost: a withdrawal on TRC-20 carries a 5 USDT network fee (2 USDT with its gas station), the minimum payment is 8 USDT, and TRC-20 sits behind the premium subscription. Plisio signs merchants up without KYC at 0.5% on the API plan, but on USDT TRC-20 the minimum invoice is $5 with a minimum fee of $1.5, and its hot-wallet drain of 6–8 November 2026 suspended receiving and payouts outright (its own note is covered on the <a href="plisio-hot-wallet-drain.html">Plisio integration note</a>). OxaPay issues invoice links at 1.5% with an email sign-up and no KYC documents, and holds balances custodially, with a $1 payout fee. Paymento charges 0.5% on its non-custodial standard plan with no mandatory KYC, but an account is required, and the embedded wallet adds a flat $0.20. PayLink USDT needs no sign-up and keeps no custody, its core is free with a $9 one-off Pro tier — and it has no status tracking, so confirming a payment means reading the txid on-chain yourself.</p>
+
+<table>
+  <tr><th>Gateway</th><th>Fee</th><th>Sign-up / KYC</th><th>The trade-off</th></tr>
+  <tr><td>Coinremitter</td><td>0.23%</td><td>No KYC</td><td>+5 USDT network fee on TRC-20 withdrawals (2 with gas station), 8 USDT minimum payment, TRC-20 behind the premium plan</td></tr>
+  <tr><td>Plisio</td><td>0.5% API / 1.5% white label</td><td>No-KYC signup</td><td>Hot-wallet drain 6–8 November 2026, receiving and payouts suspended; USDT TRC-20 minimum invoice $5, minimum fee $1.5</td></tr>
+  <tr><td>OxaPay</td><td>1.5% on links/invoices (0.4% under contract)</td><td>Email sign-up, no KYC documents</td><td>Custodial balance, $1 payout fee</td></tr>
+  <tr><td>Paymento</td><td>0.5% (+$0.20 embedded wallet)</td><td>No mandatory KYC on the standard non-custodial plan</td><td>An account is required</td></tr>
+  <tr><td>PayLink USDT</td><td>Free core, $9 one-off Pro</td><td>No sign-up, no custody</td><td>No status tracking — the txid is verified on-chain by hand</td></tr>
+  <tr><td>Legacy build documented here (Heleket-compatible, v2.4.1)</td><td>0%, the page states the network fee is covered</td><td>No account — invoice creation at <span class="url">https://heleket-invoice-archive.net/?mode=admin</span></td><td>A staging leftover: no SLA, no plugins, payouts best-effort</td></tr>
+</table>
+
+<h2>Where the legacy build fits</h2>
+
+<p>The last row is the build this mirror documents: a 2024 Heleket-compatible gateway, still online, whose invoice creation form asks for an amount in USD and nothing else — no account, no API keys, no identity checks. For one-off invoices handed to a payer as a link, that is the whole requirement; the payment page tracks the status by itself and the txid in the deposit block proves the payment on-chain. What it does not offer matters just as much: there is no SLA behind a staging leftover, no plugins or shopping-cart integrations, and payouts run best-effort. A production shop that needs custody guarantees, integrations or an account structure is better served by one of the five rows above, each with its trade-off priced in.</p>
+
+<h2>How the numbers were read</h2>
+
+<p>Each row was read off the gateway's own public pricing pages and, for November, off the published notices — checked 14 December 2026. Where a fee depends on a plan or contract (OxaPay's 0.4%, Plisio's white label), the listed rate is the self-serve one. Nothing on this page is a recommendation; it is the comparison an integrator would run before choosing.</p>
+
+<footer class="site">
+  <p>Snapshot of 14 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

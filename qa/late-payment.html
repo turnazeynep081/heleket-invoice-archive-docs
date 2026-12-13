@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do I match a payment that arrived late on a Heleket invoice? — Heleket invoice archive</title>
+<meta name="description" content="Matching a transfer that landed after the invoice window closed: txid first, then order-level reconciliation, and the discrepancy class for unmatched payments.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/late-payment.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How do I match a payment that arrived late on a Heleket invoice?">
+<meta property="og:description" content="Matching a transfer that landed after the invoice window closed: txid first, then order-level reconciliation, and the discrepancy class for unmatched payments.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/late-payment.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../invoice-flow.html">Invoice flow</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>How do I match a payment that arrived late on a Heleket invoice?</h1>
+
+<p class="meta">
+  <span>Short note</span>
+  <span>Checked 14 December 2026</span>
+</p>
+
+<p>By txid, at order level, and by hand. A transfer that lands after the invoice window has closed is not credited to that invoice automatically: the address may have been reissued under the terms (§10.1–10.5), so the first check is whether the txid reached the address while it still belonged to the invoice. The reconciliation notes kept for this build do it by order: the payment_status of the invoice, the txid from the deposit block and the payout journal are compared line by line, and a payment with no matching invoice is recorded as its own discrepancy class rather than forced into a match. The live entry for regenerating a link is https://heleket-invoice-archive.net/?mode=admin. The exported sample — one order with three final paid deliveries and one payout with no delivery at all — is in the archive repository.</p>
+
+<footer class="site">
+  <p>Snapshot of 14 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

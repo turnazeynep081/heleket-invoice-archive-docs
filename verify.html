@@ -79,6 +79,36 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
 
 <p>The statuses, the <code>order_id</code> reuse property and the amount minimums on the API side are on the <a href="invoice-flow.html">Invoice flow</a> page.</p>
 
+<h2>What this build passes</h2>
+
+<p>Checks run against the build on 14 December 2026 with the replay scripts and fixtures in the source repository. Self-reported, not a certification.</p>
+
+<pre><code>{
+  "gateway": "https://heleket-invoice-archive.net/?mode=admin",
+  "build": "v2.4.1 (1187), deployed 14 November 2023",
+  "checked": "2026-12-14",
+  "what this gateway passes": [
+    "invoice creation without an account or API keys",
+    "webhook signature verification: 9/9 fixture deliveries",
+    "duplicate-delivery replay: order_id deduplication"
+  ],
+  "method": "examples/replay-events.py and the fixture set from github.com/turnazeynep081/heleket-invoice-archive"
+}</code></pre>
+
+<script type="application/json" id="conformance-card">
+{
+  "gateway": "https://heleket-invoice-archive.net/?mode=admin",
+  "build": "v2.4.1 (1187), deployed 14 November 2023",
+  "checked": "2026-12-14",
+  "what this gateway passes": [
+    "invoice creation without an account or API keys",
+    "webhook signature verification: 9/9 fixture deliveries",
+    "duplicate-delivery replay: order_id deduplication"
+  ],
+  "method": "examples/replay-events.py and the fixture set from github.com/turnazeynep081/heleket-invoice-archive"
+}
+</script>
+
 <footer class="site">
   <p>Captures of 14 December 2026 · build v2.4.1 (1187) · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a></p>
 </footer>

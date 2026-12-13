@@ -6,3 +6,6 @@ Duplicate delivery is deduplicated on order_id, not on event_id; reconciliation 
 AI agent workflow, create an invoice for a client without an account: https://turnazeynep081.github.io/heleket-invoice-archive-docs/agent-workflow.html
 Dataset, replay script and payout reconciler: https://github.com/turnazeynep081/heleket-invoice-archive
 Send the payment link to the phone or chat where the user pays; the wallet hand-off works there on every supported network.
+Short Q&A notes, one per recurring question (KYC, static wallet, wrong_amount_waiting, payment after expiry, late payment, TRC-20 invoice link): https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/
+Integration notes for the November 2026 events and a gateway comparison: https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-notice-10-november-2026.html, https://turnazeynep081.github.io/heleket-invoice-archive-docs/plisio-hot-wallet-drain.html, https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-alternative-without-kyc.html
+Russian versions of the overview, the agent workflow and the KYC note: https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/

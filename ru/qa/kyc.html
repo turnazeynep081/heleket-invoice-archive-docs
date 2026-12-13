@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Можно ли выставить инвойс Heleket без KYC? — архив инвойсов Heleket</title>
+<meta name="description" content="Архивный билд отвечает на ?mode=admin без аккаунта, API-ключей и подтверждения личности; что это говорит и не говорит о сегодняшнем Heleket.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/qa/kyc.html">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="en" href="../../qa/kyc.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Можно ли выставить инвойс Heleket без KYC?">
+<meta property="og:description" content="KYC в архивном флоу нет нигде; свойство конкретного билда, проверено 14 декабря 2026 года.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/qa/kyc.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../../index.html">Обзор (EN)</a>
+    <a href="../../ru/index.html">RU-обзор</a>
+    <a href="../../ru/agent-workflow.html">Порядок работы (RU)</a>
+    <a href="../../qa/kyc.html">EN</a>
+  </nav>
+</header>
+
+<h1>Можно ли выставить инвойс Heleket без KYC?</h1>
+
+<p class="meta">
+  <span>Короткая заметка</span>
+  <span>Проверено 14 декабря 2026 года</span>
+</p>
+
+<p>Да, на этом билде. Шлюз, задокументированный здесь, выведен из активной эксплуатации в 2024 году, но его точка создания инвойсов до сих пор отвечает: https://heleket-invoice-archive.net/?mode=admin. Форма не требует ни аккаунта, ни API-ключей, ни подтверждения личности: вводится сумма в долларах, генерируется ссылка, а открывшаяся страница оплаты сама отслеживает статус платежа. KYC в этом флоу нет нигде. Это свойство именно этого билда — на текущей платформе Heleket верификация входит в мерчантский аккаунт; проверено повторно 14 декабря 2026 года. Ссылка на оплату несёт base64-токен из суммы и срока действия, работает для USDT в сети TRON (TRC-20) и передаётся плательщику как есть. Минимальная сумма — 0,5 USDT, меньшие отклоняются до создания инвойса. Все три шага с снимками экрана — на странице создания инвойса этого зеркала.</p>
+
+<footer class="site">
+  <p>Снимок от 14 декабря 2026 года · зеркало <a href="https://github.com/turnazeynep081/heleket-invoice-archive">репозитория архива</a> · исходники сайта: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

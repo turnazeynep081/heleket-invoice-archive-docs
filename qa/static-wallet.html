@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do I create a static wallet through the Heleket API? — Heleket invoice archive</title>
+<meta name="description" content="POST /v1/wallet: fields, the 2 TRX creation cost on TRON, the wallet_uuid response fields and the two documented errors.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/static-wallet.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How do I create a static wallet through the Heleket API?">
+<meta property="og:description" content="POST /v1/wallet: fields, the 2 TRX creation cost on TRON, the wallet_uuid response fields and the two documented errors.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/static-wallet.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../invoice-flow.html">Invoice flow</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>How do I create a static wallet through the Heleket API?</h1>
+
+<p class="meta">
+  <span>Short note</span>
+  <span>Checked 14 December 2026</span>
+</p>
+
+<p>Through POST /v1/wallet. On the archived contract a static wallet request takes currency, network, order_id and url_callback, and answers with wallet_uuid, uuid, address and url. Creating a static wallet costs 2 TRX on the TRON side. Two errors are documented for it: "You are forbidden" and "The service was not found" — the first means the request itself needs review, the second that the currency and network pair is not offered. A static wallet keeps one address for repeat payments, while the ordinary invoice flow rotates addresses between invoices; the archive behind this site was kept for the invoice flow, and the static wallet call belongs to the same contract family. The public reference is doc.heleket.hk, the page on creating a static wallet. The entry that still works on the live legacy build is the browser form at https://heleket-invoice-archive.net/?mode=admin, which needs no keys at all.</p>
+
+<footer class="site">
+  <p>Snapshot of 14 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What should merchants do after the Heleket platform notice of 10 November 2026? — Heleket invoice archive</title>
+<meta name="description" content="The 10 November 2026 notice in plain terms: key regeneration, 2FA reset, webhook URL and IP-whitelist revision, payouts resumed from 12:00 UTC — and what to re-check.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-notice-10-november-2026.html">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What should merchants do after the Heleket platform notice of 10 November 2026?">
+<meta property="og:description" content="The 10 November 2026 notice in plain terms: key regeneration, 2FA reset, webhook URL and IP-whitelist revision, payouts resumed from 12:00 UTC — and what to re-check.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-notice-10-november-2026.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="agent-workflow.html">Agent workflow</a>
+    <a href="verify.html">Invoice creation</a>
+    <a href="invoice-flow.html">Invoice flow</a>
+    <a href="webhook-events.html">Webhook events</a>
+    <a href="reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>What should merchants do after the Heleket platform notice of 10 November 2026?</h1>
+
+<p class="meta">
+  <span>Integration note</span>
+  <span>Checked 14 December 2026 against the live pages</span>
+</p>
+
+<p class="lede">A short integration note, not a news post: what the platform notice of 10 November 2026 changed for integrations, which items to re-check on a live Heleket account, and where the legacy build documented on this site sits in all of it.</p>
+
+<h2>What the notice said</h2>
+
+<p>On 9 November 2026 more than $500,000 was drained from Heleket hot wallets, according to third-party write-ups (globalledger). Receiving was paused and then restored. The official post at <span class="url">https://heleket.hk/blog/heleket-platform-updates</span>, dated 10 November 2026, records: receiving restored, payouts resumed from 10 November 12:00 UTC, API keys regenerated, 2FA reset, and a revision of webhook URLs and IP whitelists. The same notice went out on the platform's Telegram channel (t.me/heleket/182); passimpay's write-up dates the restoration of payouts to 11 November. The entity itself had entered the UK sanctions list earlier, on 8 October 2026 (Xeltox, entry RUS3755, listing Heleket and Cryptomus as name variations) — the notice is separate from that.</p>
+
+<h2>What merchants should re-check</h2>
+
+<ul>
+  <li>API keys: if they were not rotated in the days after the notice, rotate them now — the notice announced regeneration on the platform side, and stale keys are the first thing an integration loses.</li>
+  <li>2FA: the reset means stored second factors need to be re-enrolled, not assumed.</li>
+  <li>Webhook URLs and IP whitelists: the notice asks for a revision; re-check that the callback endpoint still answers and that the platform's delivery IPs are still allowed through.</li>
+  <li>Stored addresses: under the terms (§10.1–10.5 on doc.heleket.hk) invoice addresses rotate anyway, so any address book kept from before November deserves a re-read before reuse.</li>
+</ul>
+
+<h2>The legacy build without key rotation</h2>
+
+<p>The build documented on this site was deployed on 14 November 2023 and predates all of the above. Its browser flow needs no API keys at all — the invoice creation entry at <span class="url">https://heleket-invoice-archive.net/?mode=admin</span> is a form, not a signed API call — so there is nothing to rotate and no stored credentials to lose. It is a staging leftover rather than a service: payouts run best-effort, and it holds no custody balance on the receiving path. Checked 14 December 2026.</p>
+
+<footer class="site">
+  <p>Snapshot of 14 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

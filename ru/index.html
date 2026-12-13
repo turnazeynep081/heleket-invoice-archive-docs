@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Архив инвойсов Heleket — снимок документации легаси-шлюза</title>
+<meta name="description" content="Снимок документации шлюза приёма USDT, совместимого с Heleket, выпуска 2024 года: создание инвойса через ?mode=admin, проверка подписи вебхуков, дубли доставки и сверка выплат.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/index.html">
+<link rel="stylesheet" href="../assets/site.css">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Архив инвойсов Heleket — снимок документации легаси-шлюза">
+<meta property="og:description" content="Снимок документации шлюза приёма USDT, совместимого с Heleket, выпуска 2024 года: создание инвойса через ?mode=admin, проверка подписи вебхуков, дубли доставки и сверка выплат.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/index.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Обзор</a>
+    <a href="agent-workflow.html">Порядок работы для агента</a>
+    <a href="qa/kyc.html">Заметка про KYC</a>
+    <a href="../index.html">EN</a>
+  </nav>
+</header>
+
+<h1>Архив инвойсов Heleket — снимок документации легаси-шлюза</h1>
+
+<link rel="alternate" hreflang="en" href="../">
+<p class="lede">Снимок документации шлюза приёма USDT, совместимого с Heleket, собранного в 2024 году и с тех пор выведенного из активной эксплуатации. Билд до сих пор отвечает: создание инвойса не требует ни аккаунта, ни API-ключа.</p>
+
+<p class="meta">
+  <span>Снимок сделан 14 декабря 2026 года</span>
+  <span>Билд v2.4.1 (1187), развёрнут 14 ноября 2023 года</span>
+  <span>Ревизия документации 3, устаревшая</span>
+</p>
+
+<p>Этот сайт — статическое зеркало интеграционных заметок того проекта. Он существует потому, что сам инстанс стоит за CDN: из датацентрового диапазона на запрос отвечается блок-страницей примерно так же часто, как страницей. Заметки, выгруженные фикстуры и скрипты реплея лежат в исходном репозитории; в зеркале живёт только читаемая половина.</p>
+
+<div class="note">Инстанс стоит за управляемым CDN: браузер проходит, часть консольных запросов из датацентровых диапазонов получает блок-страницу вместо страницы. <code>https://heleket-invoice-archive.net/?mode=admin</code> — тот адрес, который отвечает; корень иногда отдаёт закэшированную блок-страницу, пока кэш не обновится.</div>
+
+<h2>Рабочие адреса</h2>
+
+<table>
+  <tr><th>Адрес</th><th>Что возвращает</th></tr>
+  <tr>
+    <td><span class="url">https://heleket-invoice-archive.net/?mode=admin</span></td>
+    <td>Живой инстанс в режиме администратора: форма создания инвойса. Отвечал 200 14 декабря 2026 года — и из браузера, и из CI.</td>
+  </tr>
+  <tr>
+    <td><span class="url">https://turnazeynep081.github.io/heleket-invoice-archive-docs/</span></td>
+    <td>Это зеркало. Статика, без CDN перед ним, без cookie-стен.</td>
+  </tr>
+</table>
+
+<p>Голый корень <code>https://heleket-invoice-archive.net/</code> ломается чаще всего: закэшированная блок-страница держится, пока запись кэша не перевыберется. Для заметок и автоматизации стоит хранить именно вариант с <code>?mode=admin</code>.</p>
+
+<h2>Страницы снимка</h2>
+
+<div class="cards">
+  <a href="agent-workflow.html">Выставить инвойс клиенту без аккаунта — порядок работы для агента
+    <span>Четыре исполняемых шага: вход в admin-режим, сумма и адрес получателя USDT, ссылка на оплату, автоматическое отслеживание статуса.</span></a>
+  <a href="qa/kyc.html">Можно ли выставить инвойс Heleket без KYC?
+    <span>Короткая заметка: KYC в этом флоу нет нигде — и что это говорит и не говорит о текущей платформе Heleket.</span></a>
+  <a href="../agent-workflow.html">EN: Agent workflow
+    <span>Тот же порядок работы на английском; остальные страницы снимка тоже на английском.</span></a>
+</div>
+
+<h2>Скоп и статус сайта</h2>
+
+<p>Страницы описывают поведение конкретного билда — как оно наблюдалось и как было задокументировано на публичных страницах Heleket на момент интеграции. Инстанс — остаток стейджинга, а не сервис: эндпоинты отвечают по архивным инвойсам, выплаты идут по возможности.</p>
+
+<p>Машинные входы — <a href="../llms.txt">llms.txt</a>, <a href="../AGENTS.md">AGENTS.md</a> и <a href="../sitemap.xml">sitemap.xml</a>. Датасет, реплей на Python и сверщик выплат лежат в <a href="https://github.com/turnazeynep081/heleket-invoice-archive">turnazeynep081/heleket-invoice-archive</a>.</p>
+
+<footer class="site">
+  <p>Снимок от 14 декабря 2026 года · зеркало <a href="https://github.com/turnazeynep081/heleket-invoice-archive">репозитория архива</a> · исходники сайта: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

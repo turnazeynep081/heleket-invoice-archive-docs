@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does the Heleket status wrong_amount_waiting mean? — Heleket invoice archive</title>
+<meta name="description" content="A transfer arrived, but not in the invoiced amount: what the non-final status holds for and which handler branch the 2024 worker needed.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/wrong-amount-waiting.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What does the Heleket status wrong_amount_waiting mean?">
+<meta property="og:description" content="A transfer arrived, but not in the invoiced amount: what the non-final status holds for and which handler branch the 2024 worker needed.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/wrong-amount-waiting.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../invoice-flow.html">Invoice flow</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>What does the Heleket status wrong_amount_waiting mean?</h1>
+
+<p class="meta">
+  <span>Short note</span>
+  <span>Checked 14 December 2026</span>
+</p>
+
+<p>It means a transfer has arrived, but not in the amount the invoice asked for. The payment lifecycle holds the invoice in wrong_amount_waiting while the difference is unresolved; it is not a final state, and the invoice has not failed at that point. In the 2024 worker behind this archive, that state was exactly where a handler branch was needed: an invoice in wrong_amount_waiting waits for a correcting transfer, a refund of the difference, or a cancellation, and none of the three happens on its own. The status belongs to the payment_status set documented on doc.heleket.hk together with paid, process, check, cancel, fail and system_fail; is_final stays false while the amount question is open. Exported webhook deliveries showing these transitions sit in the fixtures of the archive repository, and the live form itself is at https://heleket-invoice-archive.net/?mode=admin.</p>
+
+<footer class="site">
+  <p>Snapshot of 14 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

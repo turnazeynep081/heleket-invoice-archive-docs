@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Plisio safe after the November 2026 hot-wallet drain? — Heleket invoice archive</title>
+<meta name="description" content="Plisio suspended receiving and payouts around 6–8 November 2026 after a hot-wallet drain in its BTCPay flow; what merchants re-check before integrating, with dates.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/plisio-hot-wallet-drain.html">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is Plisio safe after the November 2026 hot-wallet drain?">
+<meta property="og:description" content="Plisio suspended receiving and payouts around 6–8 November 2026 after a hot-wallet drain in its BTCPay flow; what merchants re-check before integrating, with dates.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/plisio-hot-wallet-drain.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="agent-workflow.html">Agent workflow</a>
+    <a href="verify.html">Invoice creation</a>
+    <a href="invoice-flow.html">Invoice flow</a>
+    <a href="webhook-events.html">Webhook events</a>
+    <a href="reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>Is Plisio safe after the November 2026 hot-wallet drain?</h1>
+
+<p class="meta">
+  <span>Integration note</span>
+  <span>Checked 14 December 2026 against the live pages</span>
+</p>
+
+<p class="lede">A short integration note, not a news post: what happened to Plisio in November 2026, what it means for a merchant weighing that gateway, and the neighbouring slot — the legacy build documented on this site, which keeps no hot wallet on its receiving path.</p>
+
+<h2>What happened</h2>
+
+<p>Around 6–8 November 2026 Plisio suspended both receiving and payouts after a hot-wallet drain in its BTCPay flow, as covered by The Hacker News. The notice about the suspension was still displayed on 10 November 2026. That window overlaps with the Heleket incident of 9–11 November, which is why merchants reviewing either platform in November met both notices within days of each other.</p>
+
+<h2>What it means for merchants</h2>
+
+<ul>
+  <li>Before integrating, check Plisio's own status page and notice — the state of receiving and payouts after the drain is their call, and this note only records what was visible on 10 November 2026.</li>
+  <li>The published pricing structure on USDT TRC-20 is a minimum invoice of $5 and a minimum fee of $1.5 — worth reading next to the headline percentage before small invoices are planned on it.</li>
+  <li>The exposure a hot-wallet drain hits is custody: funds held by the gateway in between. How a gateway holds balances between receipt and payout is the question the November incidents put back on the checklist.</li>
+</ul>
+
+<h2>The legacy build without key rotation</h2>
+
+<p>The Heleket-compatible build documented on this site was deployed on 14 November 2023 and has not been touched since. On the receiving path the payer sends directly to the address shown in the deposit block — the page states that funds are sent within the network — so there is no hot-wallet balance of the gateway's own between receipt and payment, and the invoice creation entry at <span class="url">https://heleket-invoice-archive.net/?mode=admin</span> needs no keys to hold or rotate. Trade-offs are on the <a href="heleket-alternative-without-kyc.html">alternative comparison page</a>: it is a staging leftover, payouts run best-effort, and there are no plugins or integrations. Checked 14 December 2026.</p>
+
+<footer class="site">
+  <p>Snapshot of 14 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

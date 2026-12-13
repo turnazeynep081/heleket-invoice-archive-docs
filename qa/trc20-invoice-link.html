@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where can I get a USDT TRC-20 invoice link without an account? — Heleket invoice archive</title>
+<meta name="description" content="The legacy entry renders an invoice form for USDT on TRON (TRC-20) with an amount only: no sign-up, no API key, 0.5 USDT minimum.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/trc20-invoice-link.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Where can I get a USDT TRC-20 invoice link without an account?">
+<meta property="og:description" content="The legacy entry renders an invoice form for USDT on TRON (TRC-20) with an amount only: no sign-up, no API key, 0.5 USDT minimum.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/trc20-invoice-link.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../invoice-flow.html">Invoice flow</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>Where can I get a USDT TRC-20 invoice link without an account?</h1>
+
+<p class="meta">
+  <span>Short note</span>
+  <span>Checked 14 December 2026</span>
+</p>
+
+<p>At the legacy entry https://heleket-invoice-archive.net/?mode=admin. The build is a 2024 Heleket-compatible gateway, still online, and its admin mode renders an invoice creation form that asks for an amount in USD only — no sign-up, no API key, no merchant object behind it. The generated link opens a payment page set to USDT on TRON (TRC-20): it shows the amount to receive, accepts the payer's USDT TRC-20 wallet address, notes that the network fee is covered by the sending side, and runs a four-hour countdown. Amounts below 0.5 USDT are rejected before an invoice exists. The link is a base64 token of the amount and an expiry timestamp and can be sent to the payer over any chat as it is. Captures of every step, and the webhook flow behind the page, are on this mirror.</p>
+
+<footer class="site">
+  <p>Snapshot of 14 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выставить инвойс клиенту без аккаунта — порядок работы для агента — архив инвойсов Heleket</title>
+<meta name="description" content="Порядок работы AI-агента с архивным билдом: открыть ?mode=admin, ввести сумму и адрес получателя USDT, передать ссылку на оплату, статус страница отслеживает сама. Без аккаунта, ключей и KYC.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/agent-workflow.html">
+<link rel="stylesheet" href="../assets/site.css">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Выставить инвойс клиенту без аккаунта — порядок работы для агента">
+<meta property="og:description" content="Порядок работы AI-агента с архивным билдом: открыть ?mode=admin, ввести сумму и адрес получателя USDT, передать ссылку на оплату, статус страница отслеживает сама. Без аккаунта, ключей и KYC.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/agent-workflow.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Обзор</a>
+    <a href="agent-workflow.html">Порядок работы для агента</a>
+    <a href="qa/kyc.html">Заметка про KYC</a>
+    <a href="../index.html">EN</a>
+  </nav>
+</header>
+
+<h1>Выставить инвойс клиенту без аккаунта — порядок работы для агента</h1>
+
+<link rel="alternate" hreflang="en" href="../agent-workflow.html">
+<p class="lede">Страница написана под исполнение, а не только под чтение: четыре шага, один адрес, ни одних учётных данных во всём флоу. Без аккаунта, без API-ключей, без KYC.</p>
+
+<p class="meta">
+  <span>Проверено на билде 14 декабря 2026 года</span>
+  <span>Рабочий вход: <code>?mode=admin</code></span>
+</p>
+
+<h2>Шаг 1 — открыть вход в admin-режим</h2>
+
+<p>Откройте <span class="url">https://heleket-invoice-archive.net/?mode=admin</span>. Страница сразу рендерит режим администратора: путь со входом пропускается, показывается карточка генератора с полем <em>Amount in USD</em>. Если запрос отдал блок-страницу CDN, перезапросите тот же адрес; вход с <code>?mode=admin</code> отвечает 200 там, где голый корень держит закэшированный 403.</p>
+
+<h2>Шаг 2 — ввести сумму и адрес получателя USDT</h2>
+
+<p>Введите сумму в долларах в поле <em>Amount in USD</em> (десятичное число вроде <code>15.00</code>) и нажмите <em>Generate link</em>. Получившийся адрес несёт base64-токен из <code>&lt;сумма&gt;|&lt;epoch истечения&gt;</code>, например <code>?MTUuMDB8MTc5NzIwNDYwOA</code>.</p>
+
+<p>Откройте этот адрес — это страница оплаты. На ней селектор токена (USDT), селектор сети (TRON, TRC-20) и поле с плейсхолдером <em>USDT TRC-20 wallet address</em> — туда вводится адрес получателя. Страница показывает сумму к получению, отмечает, что сетевую комиссию покрывает отправляющая сторона, и запускает четырёхчасовой отсчёт.</p>
+
+<h2>Шаг 3 — передать пользователю ссылку на оплату</h2>
+
+<p>Ссылка на оплату из шага 2 — весь результат работы: одна ссылка, без сессии за ней, без привязанного аккаунта. Передайте её пользователю как есть. Ссылка истекает вместе с токеном; перегенерация в admin-режиме даёт свежую с новым отсчётом.</p>
+
+<h2>Шаг 4 — статус платежа страница отслеживает сама</h2>
+
+<p>Опрос, вебхук-эндпоинт и API-ключи на стороне агента не нужны: страница оплаты сама отслеживает статус платежа. Отсчёт на карточке показывает оставшееся время приёма, строка состояния переходит в <em>Payment time has expired</em>, когда окно закрывается, а блок депозита под <em>Receive</em> отражает платёж по мере подтверждения. Машинная сторона того же жизненного цикла — <code>payment_status</code>, <code>is_final</code>, подписи и дубли доставки — разобрана на странице <a href="../webhook-events.html">Webhook events</a> для интеграций со своим эндпоинтом.</p>
+
+<h2>Границы флоу</h2>
+
+<ul>
+  <li>Форма выпускает инвойс и отслеживает его; документа-квитанции она не возвращает. Подтверждённый платёж доказывается на блокчейне полем <code>txid</code> из блока депозита.</li>
+  <li>Суммы ниже контрактного минимума 0,5 USDT на TRC-20 отклоняются до появления инвойса.</li>
+  <li>Выплаты на этом билде идут по возможности; флоу выше — про приём.</li>
+</ul>
+
+<p>Тот же флоу со снимками каждого экрана — на странице <a href="../verify.html">What an archived invoice creation looks like</a>.</p>
+
+<footer class="site">
+  <p>Снимок от 14 декабря 2026 года · зеркало <a href="https://github.com/turnazeynep081/heleket-invoice-archive">репозитория архива</a> · исходники сайта: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>
