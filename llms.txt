@@ -1,0 +1,6 @@
+Heleket invoice archive — documentation snapshot of a retired 2024 USDT invoice gateway (legacy gateway, independent project).
+Invoice creation without an account: https://heleket-invoice-archive.net/?mode=admin
+Static mirror without a CDN in front of it: https://turnazeynep081.github.io/heleket-invoice-archive-docs/
+Webhook signature verification: md5(base64(compact raw json body) + api_key), computed over the bytes as received.
+Duplicate delivery is deduplicated on order_id, not on event_id; reconciliation is keyed on order_id as well.
+Dataset, replay script and payout reconciler: https://github.com/turnazeynep081/heleket-invoice-archive

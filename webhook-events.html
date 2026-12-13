@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook events — delivery model, signature verification, duplicate delivery — Heleket invoice archive</title>
+<meta name="description" content="The archived webhook flow: md5(base64(json_body) + api_key) signature verification over the raw body, at-least-once delivery, and why dedupe on event_id survives a resend but not a concurrent duplicate.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/webhook-events.html">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:title" content="Webhook events: signature verification and duplicate delivery">
+<meta property="og:description" content="Signature over the raw body, dedupe at the order level, and the walkthrough of a duplicate final paid delivery.">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="verify.html">Invoice creation</a>
+    <a href="invoice-flow.html">Invoice flow</a>
+    <a href="webhook-events.html" aria-current="page">Webhook events</a>
+    <a href="reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>Webhook events</h1>
+
+<p class="lede">How the staging flow received and processed Heleket-style webhooks, and how the fixtures in <code>fixtures/webhook-events.ndjson</code> reproduce the flow offline.</p>
+
+<p class="meta">
+  <span>Terms follow the webhook, testing-webhook, resend-webhook and Host-to-Host pages as read at doc.heleket.hk</span>
+</p>
+
+<h2>Delivery model</h2>
+
+<ul>
+  <li>The provider POSTs a JSON body to the <code>url_callback</code> set for the merchant. The body carries an <code>event_id</code>-style identity, invoice and order references, the payment fields (<code>payment_status</code>, <code>is_final</code>, <code>txid</code>, <code>merchant_amount</code>) and a <code>sign</code>.</li>
+  <li>The same event can be sent more than once — a retry after a missing ack or a timeout — and events carrying the same final state can arrive concurrently as separate events. Both cases are in the dataset for <code>ORD-2411-0317</code>.</li>
+  <li>Host-to-Host is the documented alternative channel; the staging flow did not need it and it appears here for completeness only.</li>
+  <li>The documented resend endpoint re-sends webhooks for finalised statuses to the previously specified <code>url_callback</code>, under the documented restrictions.</li>
+</ul>
+
+<h2>Signature verification</h2>
+
+<p>Every event is signed:</p>
+
+<pre><code>sign = md5( base64( compact_json_body ) + api_key )</code></pre>
+
+<p>The hash runs over the serialized body <em>as received</em>. A framework that parses the JSON first and re-serializes it reorders keys, drops the <code>\/</code> escaping and reformats numbers, and the digest stops matching — so the raw bytes are kept until verification is done. The replay script re-verifies all signatures with the signing key from <code>SIGNING_KEY</code> in <code>examples/replay-events.py</code>; the fixtures carry signatures computed over their own payloads, which is why the script ends with <code>ok 9/9</code>.</p>
+
+<p>Two properties of real payloads break naive checks: escaped slashes inside strings and a duplicated <code>sign</code> key present twice in one object. The verifier normalizes <code>\/</code> to <code>/</code> and takes the last <code>sign</code> value, and records which of the two matched. Events leaving verification with a mismatch are dropped and flagged rather than fulfilled.</p>
+
+<h2>Idempotency — the bug this archive documents</h2>
+
+<p>The 2024 worker deduplicated by <code>event_id</code> only. That survives a plain resend of the same event, but a second event with the same final state and a fresh <code>event_id</code> — a timeout race on the provider side — passed the dedupe, and the digital item was delivered twice. In version 0.4.0 the fulfilment key moved to the order level: fulfil only on the first <code>payment_status == "paid"</code> with <code>is_final == true</code> per <code>order_id</code>, and ignore later deliveries of that state whatever their <code>event_id</code>.</p>
+
+<p>In the dataset, <code>ORD-2411-0317</code> receives three final <code>paid</code> events: the original, a resend and a concurrent duplicate. The replay shows exactly that. Dedupe on <code>event_id</code> alone fulfils three times; order-level dedupe fulfils once and skips the rest; the produced ledger matches the expected ledger in <code>fixtures/ledger.csv</code>. Processing the whole dataset from scratch always reconstructs the same ledger, so losing in-memory state after a crash is safe as long as the source events are kept.</p>
+
+<h2>Processing rules in the replay</h2>
+
+<ol>
+  <li>Verify <code>sign</code> first; invalid events are dropped or flagged.</li>
+  <li>Skip an event whose <code>event_id</code> was already seen, and skip any event for an order that is already fulfilled.</li>
+  <li>Fulfil only on <code>payment_status == "paid"</code> and <code>is_final == true</code>; a final <code>fail</code> records the outcome and fulfils nothing.</li>
+  <li>Append ledger rows only at fulfilment, and keep raw events unchanged so a later run reconstructs the ledger deterministically.</li>
+</ol>
+
+<h2>The dataset</h2>
+
+<p><code>fixtures/webhook-events.ndjson</code> holds one JSON object per line:</p>
+
+<pre><code>{"event_id": "whe-2411-0317-c3", "delivered_at": "2024-11-17T10:06:47Z", "sign": "13521851a64e39f09b6404eae0c5f3ab", "payload": {"type": "payment", "event_id": "whe-2411-0317-c3", "invoice_id": "1f3a7c2e-8b4d-4e6f-9a01-2c3d4e5f6a70", "order_id": "ORD-2411-0317", "amount": "15.00", "merchant_amount": "14.55", "currency": "USDT", "network": "TRON", "payment_status": "paid", "is_final": true, "txid": "5a3f9c2e71b8d406fa915c3e2b7d08449f61c2ae3d7b50819c4e6f2a13b7d950", "updated_at": "2024-11-17T10:06:47Z"}}</code></pre>
+
+<p>Nine events across four orders, including a resend of one <code>event_id</code> and a concurrent duplicate with a fresh one on <code>ORD-2411-0317</code>. <code>event_id</code> values are synthetic identifiers, not provider event ids.</p>
+
+<p>Status semantics behind these rules are on <a href="invoice-flow.html">Invoice flow</a>; the payout notifications with the same duplicate delivery shape are on <a href="reconciliation.html">Reconciliation</a>.</p>
+
+<footer class="site">
+  <p>Mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">turnazeynep081/heleket-invoice-archive</a> · source file: <code>docs/webhook-events.md</code></p>
+</footer>
+
+</div>
+</body>
+</html>

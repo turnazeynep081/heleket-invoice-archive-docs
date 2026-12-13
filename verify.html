@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an archived invoice creation looks like — Heleket invoice archive</title>
+<meta name="description" content="Three steps of invoice creation on the retired build: the ?mode=admin entry, an amount in USD, and the resulting payment page with the token, the network and a four-hour countdown.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/verify.html">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:title" content="What an archived invoice creation looks like">
+<meta property="og:description" content="The ?mode=admin entry, the amount step and the payment page: what the 2024 build does when an invoice is created without an account.">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="verify.html" aria-current="page">Invoice creation</a>
+    <a href="invoice-flow.html">Invoice flow</a>
+    <a href="webhook-events.html">Webhook events</a>
+    <a href="reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>What an archived invoice creation looks like</h1>
+
+<p class="lede">Invoice creation on this build needs three things: the admin entry, an amount, and a generated link. There is no sign-up, no API key and no merchant object behind the form.</p>
+
+<p class="meta">
+  <span>Captures taken 14 December 2026 against the build</span>
+  <span>First checked 13 December 2026</span>
+</p>
+
+<p>The live entry is <span class="url">https://heleket-invoice-archive.net/?mode=admin</span>. From a datacentre IP the same URL is answered with the CDN block page now and then; the pages below describe what the build renders once the request gets through.</p>
+
+<h2>Step 1 — the admin entry</h2>
+
+<p>A <code>?mode=admin</code> suffix switches the front page into its admin mode. The “Create invoice” entry that normally leads to the sign-in path is dropped and the response is rendered with a generator card instead. The build calls the card an affiliate link generator; on the archived documentation block it is described as the invoice creation entry.</p>
+
+<figure>
+  <img src="assets/img/step1-amount.png" alt="Generator card with an Amount in USD field and a Generate link button" width="620">
+  <figcaption>The card in admin mode. One field, one button, and the amount placeholder <code>50.55</code>.</figcaption>
+</figure>
+
+<h2>Step 2 — the amount</h2>
+
+<p>The single field is labelled <em>Amount in USD</em> and takes a decimal. Anything non-numeric is rejected client-side with <code>Enter a valid USD amount (for example, 50.55)</code>. <em>Generate link</em> then builds a URL whose query string is a base64 token rather than a parameter name:</p>
+
+<pre><code>base64( "&lt;amount&gt;|&lt;expiry epoch&gt;" )
+15.00  ->  MTUuMDB8MTc5NzIwNDYwOA
+https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
+
+<p>The token carries the amount and an expiry timestamp; nothing else is encoded, and the value is regenerated on each click. The result field is read-only and sits behind a copy button.</p>
+
+<figure>
+  <img src="assets/img/step2-link.png" alt="The same card after generating a link: an amount of 15.00 and a generated link ending in a base64 token" width="620">
+  <figcaption>The generated link for 15.00. The amount from the field is echoed in the read-only result.</figcaption>
+</figure>
+
+<h2>Step 3 — the payment page</h2>
+
+<p>The generated link lands on the same build in receive mode: the amount to receive, a token selector (USDT), a network selector (TRON, TRC-20) and a <em>Receive</em> button. Pressing the button reveals the deposit block from the invoice layer: amount to receive, address, QR, and the note that funds are sent within the network. The card also carries a four-hour countdown, <em>Time remaining for receive</em>, and drops to <em>Payment time has expired</em> once it runs out.</p>
+
+<figure>
+  <img src="assets/img/step3-payment.png" alt="Payment page card: 15.00 to receive in USDT on TRON (TRC-20), a Receive button and a countdown of four hours" width="620">
+  <figcaption>The payment page for the link above. The network fee is covered by the sender side; the countdown runs from four hours.</figcaption>
+</figure>
+
+<h2>What is not part of the flow</h2>
+
+<ul>
+  <li>No merchant registration, no API key, no balance check — the archived notes state the admin mode needs no account.</li>
+  <li>No <code>order_id</code> and no <code>url_callback</code>: those exist on the API contract used by the integration, not in the browser form. Invoice records created through the form therefore carry no merchant-side reference of their own.</li>
+  <li>No status page for the invoice afterwards. A created invoice is tracked through the webhook flow described in <a href="webhook-events.html">Webhook events</a>, which presupposes an <code>url_callback</code> set through the API.</li>
+</ul>
+
+<p>The statuses, the <code>order_id</code> reuse property and the amount minimums on the API side are on the <a href="invoice-flow.html">Invoice flow</a> page.</p>
+
+<footer class="site">
+  <p>Captures of 14 December 2026 · build v2.4.1 (1187) · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a></p>
+</footer>
+
+</div>
+</body>
+</html>

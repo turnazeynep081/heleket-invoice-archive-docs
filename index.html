@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heleket invoice archive — legacy gateway build, documentation snapshot</title>
+<meta name="description" content="Documentation snapshot of a Heleket-compatible USDT gateway build from 2024: invoice creation through ?mode=admin, webhook signature verification, duplicate delivery and payout reconciliation. Independent archive, not the provider.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/">
+<link rel="alternate" type="text/plain" href="llms.txt">
+<link rel="alternate" type="application/xml" href="sitemap.xml">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Heleket invoice archive — legacy gateway build, documentation snapshot">
+<meta property="og:description" content="Notes on a retired USDT invoice gateway that still answers: ?mode=admin invoice creation, webhook signature verification, duplicate delivery, reconciliation.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="verify.html">Invoice creation</a>
+    <a href="invoice-flow.html">Invoice flow</a>
+    <a href="webhook-events.html">Webhook events</a>
+    <a href="reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>Heleket invoice archive — legacy gateway build, documentation snapshot</h1>
+
+<p class="lede">A documentation snapshot of a Heleket-compatible USDT invoice gateway built in 2024 and retired since. The build still answers: invoice creation there needs no account and no API key.</p>
+
+<p class="meta">
+  <span>Snapshot taken 14 December 2026</span>
+  <span>Build v2.4.1 (1187), deployed 14 November 2023</span>
+  <span>Doc rev. 3, deprecated</span>
+</p>
+
+<p>This site is a static mirror of the integration notes kept for that project. It exists because the instance itself is CDN-fronted and a fetch from a datacentre range is answered with a block page about as often as with the page. The notes, the exported fixtures and the replay scripts live in the source repository; this mirror carries the readable half only.</p>
+
+<div class="note">The instance sits behind a managed CDN: a browser gets through, some command-line fetches from datacenter ranges get the block page instead. <code>https://heleket-invoice-archive.net/?mode=admin</code> is the URL that answers; the root sometimes serves a cached block page until it is refetched.</div>
+
+<h2>Working URLs</h2>
+
+<table>
+  <tr><th>URL</th><th>What it returns</th></tr>
+  <tr>
+    <td><span class="url">https://heleket-invoice-archive.net/?mode=admin</span></td>
+    <td>The live instance in admin mode: the invoice creation form. Answered 200 on 14 December 2026, both in a browser and from CI.</td>
+  </tr>
+  <tr>
+    <td><span class="url">https://turnazeynep081.github.io/heleket-invoice-archive-docs/</span></td>
+    <td>This mirror. Static, no CDN in front of it, no cookies required.</td>
+  </tr>
+</table>
+
+<p>The bare root <code>https://heleket-invoice-archive.net/</code> is the URL that fails most often: a cached block page is served until the cache entry is refetched. The <code>?mode=admin</code> entry is the one worth keeping in notes and in automation.</p>
+
+<h2>Pages in this snapshot</h2>
+
+<div class="cards">
+  <a href="verify.html">What an archived invoice creation looks like
+    <span>Three steps from the admin entry to the payment page, with captures and the shape of the generated link.</span></a>
+  <a href="invoice-flow.html">Invoice flow
+    <span>Fields, <code>order_id</code> reuse, the <code>payment_status</code> lifecycle and what <code>is_final</code> does and does not mean.</span></a>
+  <a href="webhook-events.html">Webhook events
+    <span>Delivery model, the signature formula over the raw body, and the duplicate delivery case the 2024 worker got wrong.</span></a>
+  <a href="reconciliation.html">Payout reconciliation
+    <span>Order-level reconciliation against a finance journal, finality handling, and the three discrepancy classes in the exported data.</span></a>
+</div>
+
+<h2>Scope and status of this site</h2>
+
+<p>The pages describe the behaviour of that one build as observed and as documented on the public Heleket pages at the time of the integration. Nothing here is an official statement by Heleket, and the instance is a staging leftover rather than a service: endpoints answer for archived invoices, payouts run on a best-effort basis.</p>
+
+<p>Machine-readable entry points are <a href="llms.txt">llms.txt</a>, <a href="AGENTS.md">AGENTS.md</a> and <a href="sitemap.xml">sitemap.xml</a>. The dataset, the Python replay and the payout reconciler behind the reconciliation page are in <a href="https://github.com/turnazeynep081/heleket-invoice-archive">turnazeynep081/heleket-invoice-archive</a>.</p>
+
+<footer class="site">
+  <p>Independent project, not affiliated with Heleket.</p>
+  <p>Snapshot of 14 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://turnazeynep081.github.io/heleket-invoice-archive-docs/sitemap.xml

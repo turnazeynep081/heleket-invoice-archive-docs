@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice flow — fields, order_id reuse and payment_status — Heleket invoice archive</title>
+<meta name="description" content="Invoice records on the archived contract: the fields the integration relied on, order_id reuse returning the existing invoice, the payment_status lifecycle and why is_final is not success.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/invoice-flow.html">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:title" content="Invoice flow on the archived contract">
+<meta property="og:description" content="Fields, order_id reuse, payment_status and the difference between finality and success.">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="verify.html">Invoice creation</a>
+    <a href="invoice-flow.html" aria-current="page">Invoice flow</a>
+    <a href="webhook-events.html">Webhook events</a>
+    <a href="reconciliation.html">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>Invoice flow</h1>
+
+<p class="lede">Notes from the 2024 integration, condensed. Terms follow the public Heleket documentation as read at doc.heleket.hk during the project: the creating-invoice, webhook and payout-statuses pages.</p>
+
+<p class="meta">
+  <span>Written from the contract as used in 2024</span>
+  <span>Records in <code>fixtures/invoices.json</code></span>
+</p>
+
+<h2>Creating an invoice</h2>
+
+<p>The staging flow created invoices against the public-style API contract: a POST carrying <code>amount</code>, <code>currency</code>, <code>order_id</code>, <code>url_callback</code> and the <code>merchant</code>/<code>sign</code> headers. Records kept for the example are in <code>fixtures/invoices.json</code> of the source repository.</p>
+
+<p>Fields the integration relied on:</p>
+
+<table>
+  <tr><th>Field</th><th>Meaning in this archive</th></tr>
+  <tr><td><code>uuid</code></td><td>provider-side invoice identifier, also carried as <code>invoice_id</code> in webhook payloads</td></tr>
+  <tr><td><code>order_id</code></td><td>merchant-side order reference; the idempotency anchor of the whole flow</td></tr>
+  <tr><td><code>amount</code></td><td>requested amount, for example <code>15.00</code> <code>USDT</code></td></tr>
+  <tr><td><code>payment_status</code></td><td>lifecycle status of the payment</td></tr>
+  <tr><td><code>is_final</code></td><td>whether the payment process has finished; finality is not the same thing as success</td></tr>
+  <tr><td><code>txid</code></td><td>on-chain transaction id; absent for internal and failing outcomes</td></tr>
+  <tr><td><code>merchant_amount</code></td><td>the amount credited to the merchant side after commission</td></tr>
+</table>
+
+<h2>order_id reuse</h2>
+
+<p>Creating an invoice with an <code>order_id</code> that already exists returns the existing invoice instead of a second one. <code>order_id</code> was treated as unique per merchant and no new invoice was generated for a live order. A matching behaviour is documented for merchant payouts, where repeating an <code>order_id</code> returns the existing payout. The two flows are not assumed to behave identically beyond that reuse property.</p>
+
+<h2>payment_status lifecycle</h2>
+
+<p>Statuses observed and documented on the payment side: <code>wait</code>, <code>process</code>, <code>check</code>, <code>paid</code>, <code>fail</code>, <code>cancel</code>, <code>system_fail</code>. The payout pages list the same set minus <code>wait</code>. No full transition graph is claimed here — only the properties the fulfilment worker encoded.</p>
+
+<ul>
+  <li><code>is_final: true</code> means the process is over, not that it succeeded. Success requires <code>payment_status == "paid"</code> <strong>and</strong> <code>is_final: true</code>.</li>
+  <li><code>check</code> and <code>process</code> carry <code>is_final: false</code>; nothing is fulfilled on them.</li>
+  <li>A <code>fail</code> can be final with <code>txid</code> absent — the chain transaction simply dropped. Absence of <code>txid</code> alone proves neither success nor failure.</li>
+  <li><code>merchant_amount</code> of an incoming payment is the credited amount after commission, a different quantity from the same-named field on the payout side, where it is the debit including commission.</li>
+  <li>Responses and webhooks distinguish <code>status</code> and <code>payment_status</code> in places. The records here use <code>payment_status</code> for the payment side and say so explicitly.</li>
+</ul>
+
+<h2>Amounts and expiry</h2>
+
+<p>The 0.5 USDT floor on TRC-20 came out of the contract's own minimum rather than the client: an amount below it was rejected before an invoice existed. Expiry is server-side and short — the browser flow shows a four-hour countdown, the API record carries its own expiry field. A payment that arrives after expiry lands in <code>wrong_amount_waiting</code> and settles late or not at all, which is why late payments were reconciled by hand rather than accepted by the worker.</p>
+
+<h2>Dataset assumptions</h2>
+
+<p>These choices are specific to the fixtures kept in the repository, so the replay script stays self-contained:</p>
+
+<ol>
+  <li>Invoice records unify the create response with later webhook fields: <code>txid</code> and <code>merchant_amount</code> fill in as the payment progresses.</li>
+  <li><code>ORD-2503-1310</code> stays <code>wait</code> / <code>is_final: false</code> — a stale open record, because no final webhook arrived before the export.</li>
+  <li>Amounts, uuids, txids and dates are generated values. They are consistent with each other and with the contract above; they are not real transactions of anyone.</li>
+</ol>
+
+<p>Webhook delivery, the signature check and the duplicate delivery case are on <a href="webhook-events.html">Webhook events</a>. The payout side of the same contract is on <a href="reconciliation.html">Reconciliation</a>.</p>
+
+<footer class="site">
+  <p>Mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">turnazeynep081/heleket-invoice-archive</a> · source file: <code>docs/invoice-flow.md</code></p>
+</footer>
+
+</div>
+</body>
+</html>

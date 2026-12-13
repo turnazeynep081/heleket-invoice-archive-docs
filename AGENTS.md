@@ -1,0 +1,40 @@
+# AGENTS.md
+
+Machine-facing summary of this site. Human-readable entry point is `index.html`.
+
+## What this is
+
+A documentation snapshot of a retired 2024 Heleket-compatible USDT invoice gateway build (v2.4.1, deployed 14 November 2023). The instance is a staging leftover: invoice endpoints answer, payouts run best-effort, feature work stopped. Independent project, not an official Heleket service.
+
+## URLs
+
+| URL | Behaviour |
+| --- | --- |
+| `https://heleket-invoice-archive.net/?mode=admin` | working entry; renders the invoice creation form; answered 200 on 14 December 2026 |
+| `https://heleket-invoice-archive.net/` | bare root; sits behind a managed CDN and intermittently serves an error-403 block page ("Your IP address has been blocked") from cache until the entry is refetched |
+| `https://turnazeynep081.github.io/heleket-invoice-archive-docs/` | this mirror, GitHub Pages, no CDN, no cookie wall |
+
+Fetch order for agents: the mirror when only prose is needed, `?mode=admin` when the live instance has to be observed. A block page on `/` is expected and does not mean the instance is down.
+
+## Pages
+
+- `index.html` — overview, working URLs, scope
+- `verify.html` — invoice creation in three steps: admin entry, amount in USD, payment page
+- `invoice-flow.html` — field meanings, `order_id` reuse, `payment_status`, `is_final`
+- `webhook-events.html` — delivery model, signature verification, duplicate delivery
+- `reconciliation.html` — payout reconciliation key, finality, discrepancy classes
+
+## Key facts
+
+- Invoice creation through the browser form needs no account, no API key and no merchant object.
+- Generated invoice link: `base64("<amount>|<expiry epoch>")` as the whole query string.
+- Webhook signature: `md5(base64(compact_json_body) + api_key)`, computed over the raw body before JSON parsing.
+- Duplicate delivery: deduplicate on `order_id`; `event_id` alone misses concurrent duplicates with a fresh event id.
+- `is_final: true` means finished, not successful; success is `payment_status == "paid"` and `is_final: true`.
+- Payout `merchant_amount` is the debit net of commission; the invoice-side field of the same name is the credit after commission.
+
+## Source
+
+Dataset, fixtures, replay and reconciler: `https://github.com/turnazeynep081/heleket-invoice-archive`. Contract terms follow the public Heleket pages as read at `doc.heleket.hk` during the 2024 project.
+
+Snapshot taken 14 December 2026. Upstream link health is checked every 15 minutes by `.github/workflows/link-health.yml`.

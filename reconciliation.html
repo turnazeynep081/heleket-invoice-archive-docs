@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payout reconciliation — order_id key, finality and three discrepancy classes — Heleket invoice archive</title>
+<meta name="description" content="How merchant payouts were reconciled against a finance journal: order-level key despite duplicate delivery, is_final handling, txid as insufficient proof, and merchant_amount net of commission.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/reconciliation.html">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:title" content="Payout reconciliation against a finance journal">
+<meta property="og:description" content="Order-level reconciliation key, open rows on is_final false, and the three discrepancy classes the exported journal carries.">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="verify.html">Invoice creation</a>
+    <a href="invoice-flow.html">Invoice flow</a>
+    <a href="webhook-events.html">Webhook events</a>
+    <a href="reconciliation.html" aria-current="page">Reconciliation</a>
+  </nav>
+</header>
+
+<h1>Payout reconciliation</h1>
+
+<p class="lede">How the finance side reconciled merchant payouts against the local journal at closing time, and what the exported data in <code>payouts/</code> preserves of that routine.</p>
+
+<p class="meta">
+  <span>Terms follow the payout and payout-statuses pages as read at doc.heleket.hk</span>
+  <span>Export kept in <code>payouts/</code></span>
+</p>
+
+<h2>The payout dataset</h2>
+
+<p>The invoice side of the project is recorded in <code>fixtures/</code>; the merchant payout side lives in <code>payouts/</code>. The two <code>ledger.csv</code> files are different things:</p>
+
+<table>
+  <tr><th>File</th><th>What it is</th></tr>
+  <tr><td><code>payouts/payout-list.json</code></td><td>the payout history as the <code>payout/list</code> export returned it</td></tr>
+  <tr><td><code>payouts/webhook-deliveries.ndjson</code></td><td>payout notifications, including a duplicate delivery with a fresh <code>event_id</code> and non-final statuses</td></tr>
+  <tr><td><code>payouts/ledger.csv</code></td><td>the local journal the finance side kept, as-is, with its mistakes</td></tr>
+  <tr><td><code>fixtures/ledger.csv</code></td><td>the invoice-side fulfilment ledger the replay has to reproduce</td></tr>
+</table>
+
+<p>Fields the payout side relies on:</p>
+
+<table>
+  <tr><th>Field</th><th>Meaning in this record</th></tr>
+  <tr><td><code>order_id</code></td><td>merchant-side reference of the payout request; the reconciliation anchor</td></tr>
+  <tr><td><code>amount</code></td><td>requested payout amount, for example <code>210.00</code> <code>USDT</code></td></tr>
+  <tr><td><code>merchant_amount</code></td><td>the amount debited from the merchant balance net of commission</td></tr>
+  <tr><td><code>status</code></td><td>lifecycle status of the payout</td></tr>
+  <tr><td><code>is_final</code></td><td>whether the payout process has finished; finality is not the same thing as success</td></tr>
+  <tr><td><code>txid</code></td><td>on-chain transaction id; absent for internal P2P payouts and for failures</td></tr>
+  <tr><td><code>wallet</code></td><td>destination address; the public pages vary between <code>address</code> and <code>wallet</code>, the dataset uses <code>wallet</code></td></tr>
+</table>
+
+<p>Statuses documented for the payout side: <code>process</code>, <code>check</code>, <code>paid</code>, <code>fail</code>, <code>cancel</code>, <code>system_fail</code>. No full transition graph is claimed, only the properties the finance routine relied on.</p>
+
+<h2>The reconciliation key is order_id</h2>
+
+<p>One payout request is one <code>order_id</code>. Repeating an <code>order_id</code> in merchant payouts returns the existing payout instead of creating a second one, so the number of payouts equals the number of distinct <code>order_id</code> values — not the number of journal rows and not the number of notifications. A retried delivery carries a fresh <code>event_id</code> but is not a second payout; dedupe happens at the order level, exactly as on the invoice side described in <a href="webhook-events.html">Webhook events</a>.</p>
+
+<p>In the dataset <code>PO-2412-1156</code> received two final <code>paid</code> deliveries with different <code>event_id</code> values, and the journal, keyed by hand, kept two rows for it. That is a bookkeeping duplicate, not a double payment.</p>
+
+<p>When the history is pulled for a period, the public list endpoint filters by <code>date_from</code>/<code>date_to</code> and pages with a cursor; the pages are stitched first and deduplicated by <code>order_id</code> before anything is compared.</p>
+
+<h2>is_final false keeps the row open</h2>
+
+<p>A payout is closed only with <code>is_final: true</code>:</p>
+
+<ul>
+  <li><code>paid</code> with <code>is_final: true</code> — closed with payout;</li>
+  <li><code>fail</code>, <code>cancel</code> or <code>system_fail</code> with <code>is_final: true</code> — closed without payout;</li>
+  <li><code>process</code>, <code>check</code>, and a <code>system_fail</code> that has not settled — the row stays open, whatever the panel view suggested.</li>
+</ul>
+
+<p>A failure is not necessarily final: <code>PO-2503-1129</code> sits in <code>system_fail</code> with <code>is_final: false</code> in the dataset. Booking a row as paid while the history still shows <code>is_final: false</code> is the second discrepancy class the journal contains — <code>PO-2502-0611</code>, <code>PO-2502-0612</code>, <code>PO-2503-0190</code>.</p>
+
+<h2>txid on its own proves nothing</h2>
+
+<p><code>txid</code> is absent for internal P2P payouts and for non-successful outcomes, so an empty <code>txid</code> proves neither failure nor success. A missing <code>txid</code> on an open row is expected: it has simply not been assigned yet. Proof of a debit is the combination <code>status=paid</code>, <code>is_final=true</code> and a <code>merchant_amount</code> matching the statement — not the presence of a hash. <code>PO-2501-0218</code> closed as <code>fail</code> with no <code>txid</code> at all is a normal, correctly closed row.</p>
+
+<h2>merchant_amount is the debit net of fee</h2>
+
+<p>On the payout side <code>merchant_amount</code> is what left the merchant balance, already reduced by the commission. It is a different quantity from the same-named field on the invoice side, where it is the amount credited after commission. A journal row booked at the requested amount is therefore higher than the provider debit by exactly the fee, which is the third discrepancy class in the dataset: <code>PO-2411-0837</code> was requested at <code>210.00</code> and debited at <code>205.80</code>, a commission of <code>4.20</code>. The difference is expected; an amount matching neither the debit nor the request is not.</p>
+
+<p>That reading is specific to this dataset, not a universal rule. One export row shows the debit lower than the request by an amount matching the journal's own fee figure, and the reconciliation treats that as commission. Fee schedules differ between merchants, methods and periods, and the semantics of <code>merchant_amount</code> on other integrations, or on the invoice side, do not transfer. <code>merchant_amount &lt; amount</code> is a signature that needs an explanation — a check against the requested amount — and the actual split belongs against the provider's payout documentation and the merchant statement before a difference is classified as commission.</p>
+
+<h2>What the script checks</h2>
+
+<pre><code>python examples/reconcile-payouts.py</code></pre>
+
+<p>The script uses the standard library only and runs offline. It verifies delivery signatures, dedupes deliveries at the order level, classifies the provider history and compares it with <code>payouts/ledger.csv</code> keyed by <code>order_id</code>. Its <code>PASS</code> does not mean “no differences”: the journal was kept by hand and some differences are expected — what the script proves is that each one falls into a named class instead of going unnoticed.</p>
+
+<p>Invoice-side status semantics are on <a href="invoice-flow.html">Invoice flow</a>.</p>
+
+<footer class="site">
+  <p>Mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">turnazeynep081/heleket-invoice-archive</a> · source file: <code>docs/reconciliation.md</code></p>
+</footer>
+
+</div>
+</body>
+</html>
