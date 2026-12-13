@@ -1,0 +1,53 @@
+name: link health
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upstream:
+    name: upstream / and /?mode=admin
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch both entries with a browser user agent
+        run: |
+          set -u
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          fail=0
+
+          check() {
+            url="$1"
+            code=000
+            for attempt in 1 2 3; do
+              code=$(curl -sS -o /dev/null -L \
+                --max-time 20 --connect-timeout 10 \
+                -A "$UA" \
+                -H 'Accept: text/html,application/xhtml+xml' \
+                -H 'Accept-Language: en-GB,en;q=0.9' \
+                -w '%{http_code}' "$url") || code=000
+              echo "attempt $attempt: $url -> $code"
+              [ "$code" = "200" ] && break
+              sleep 20
+            done
+            if [ "$code" != "200" ]; then
+              echo "::error title=non-200::$url returned $code"
+              fail=1
+            fi
+          }
+
+          check 'https://heleket-invoice-archive.net/'
+          check 'https://heleket-invoice-archive.net/?mode=admin'
+
+          exit "$fail"
+
+      - name: Mirror page
+        run: |
+          code=$(curl -sS -o /dev/null -L --max-time 20 -A 'curl/8' -w '%{http_code}' \
+            'https://turnazeynep081.github.io/heleket-invoice-archive-docs/') || code=000
+          echo "mirror -> $code"
+          [ "$code" = "200" ] || { echo "::error title=non-200::mirror returned $code"; exit 1; }
