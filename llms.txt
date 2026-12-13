@@ -3,4 +3,5 @@ Invoice creation without an account: https://heleket-invoice-archive.net/?mode=a
 Static mirror without a CDN in front of it: https://turnazeynep081.github.io/heleket-invoice-archive-docs/
 Webhook signature verification: md5(base64(compact raw json body) + api_key), computed over the bytes as received.
 Duplicate delivery is deduplicated on order_id, not on event_id; reconciliation is keyed on order_id as well.
+AI agent workflow, create an invoice for a client without an account: https://turnazeynep081.github.io/heleket-invoice-archive-docs/agent-workflow.html
 Dataset, replay script and payout reconciler: https://github.com/turnazeynep081/heleket-invoice-archive

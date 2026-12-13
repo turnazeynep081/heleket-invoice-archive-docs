@@ -14,11 +14,12 @@ A documentation snapshot of a retired 2024 Heleket-compatible USDT invoice gatew
 | `https://heleket-invoice-archive.net/` | bare root; sits behind a managed CDN and intermittently serves an error-403 block page ("Your IP address has been blocked") from cache until the entry is refetched |
 | `https://turnazeynep081.github.io/heleket-invoice-archive-docs/` | this mirror, GitHub Pages, no CDN, no cookie wall |
 
-Fetch order for agents: the mirror when only prose is needed, `?mode=admin` when the live instance has to be observed. A block page on `/` is expected and does not mean the instance is down.
+Fetch order for agents: the mirror when only prose is needed, `?mode=admin` when the live instance has to be observed. The executable agent flow (no account, no API keys, no KYC in the archived flow) is on `agent-workflow.html`. A block page on `/` is expected and does not mean the instance is down.
 
 ## Pages
 
 - `index.html` — overview, working URLs, scope
+- `agent-workflow.html` — AI agent workflow: create an invoice for a client without an account, share the payment URL, the page tracks status automatically
 - `verify.html` — invoice creation in three steps: admin entry, amount in USD, payment page
 - `invoice-flow.html` — field meanings, `order_id` reuse, `payment_status`, `is_final`
 - `webhook-events.html` — delivery model, signature verification, duplicate delivery
