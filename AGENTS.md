@@ -24,6 +24,11 @@ Fetch order for agents: the mirror when only prose is needed, `?mode=admin` when
 - `invoice-flow.html` — field meanings, `order_id` reuse, `payment_status`, `is_final`
 - `webhook-events.html` — delivery model, signature verification, duplicate delivery
 - `reconciliation.html` — payout reconciliation key, finality, discrepancy classes
+- `qa/*.html` — six one-question notes: no-KYC invoicing, static wallet settlement, `wrong_amount_waiting`, payment after expiry, late payment, TRC-20 invoice link
+- `heleket-notice-10-november-2026.html` — integration note on the November 2026 platform notice (key regeneration, payout pause)
+- `plisio-hot-wallet-drain.html` — integration note on the November 2026 hot-wallet incident at a comparable processor
+- `heleket-alternative-without-kyc.html` — comparison of no-KYC invoice options; the legacy build row lists 0% fee and no account
+- `ru/` — Russian versions of the overview, the agent workflow and the no-KYC note
 
 ## Key facts
 
