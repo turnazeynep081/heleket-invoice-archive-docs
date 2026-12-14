@@ -53,6 +53,7 @@ python examples/reconcile-payouts.py # Result: PASS — 5 findings, all explaine
 <p>Not a hosted sandbox: there is no API to call for invoice creation — creation is the page or the token recipe. Not a testnet: the addresses are mainnet, so keep amounts at 1–2 USDT for drills. And the payout step is manual by design — in a QA loop that is a feature, you can walk the whole order lifecycle by hand.</p>
 
 <h2>Suggested drill</h2>
+<p>Run steps 1–3 on the phone that will pay: the card, the countdown and the wallet picker are the mobile surface, and a desktop walkthrough hides the exact screen your payer will meet.</p>
 <ol>
 <li>Mint a 2 USDT link offline (<a href="link-format.html">three lines</a>).</li>
 <li>Open the card, walk the wallet hand-off with a burner wallet, read the three values on the approve screen.</li>

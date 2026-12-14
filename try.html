@@ -40,6 +40,8 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <pre id="out">—</pre>
 <p><a class="btn" id="open" href="#" target="_blank" rel="noopener">Open the card</a></p>
 <p class="hint">Rules the card enforces: two decimals max, minimum 1, maximum 50 000. The link carries the amount and expiry only — it is base64, not a signature, so the proof of payment is the hash, read by you.</p>
+<p class="hint">Do the whole drill on the phone that will pay — the flow is built for the payer's mobile screen: the card, the timer, the wallet hand-off. Desktop is for reading the docs; the money path lives on the phone.</p>
+
 
 <h2>What to check on the card</h2>
 <p>Amount and currency, the printed address, and that the countdown matches the expiry you picked. Then the payment itself is proven in the explorer: <code>SUCCESS</code>, the USDT contract <code>TR7NHq…</code>, <b>To</b> = the printed address, exact amount.</p>
