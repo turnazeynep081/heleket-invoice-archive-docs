@@ -2,8 +2,42 @@
 
 USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 
+## Start here
+
+- Overview, working URLs and scope: https://turnazeynep081.github.io/heleket-invoice-archive-docs/index.html
+- Mint an invoice link on the page; the token is built in the browser, nothing is sent anywhere: https://turnazeynep081.github.io/heleket-invoice-archive-docs/try.html
+- AI agent workflow: create an invoice for a client without an account, share the payment URL, the page tracks status automatically: https://turnazeynep081.github.io/heleket-invoice-archive-docs/agent-workflow.html
+- Five scenarios with code: bot, shop, freelance, QA, bookkeeping: https://turnazeynep081.github.io/heleket-invoice-archive-docs/scenarios.html
+- What an archived invoice creation looks like, in three steps: https://turnazeynep081.github.io/heleket-invoice-archive-docs/verify.html
+
+## Machine-readable
+
+- Payment status reference: statuses, finality, signature, deduplication: https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-archive-docs/main/payment-statuses.json
+- Page index and key facts for agents: https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-archive-docs/main/AGENTS.md
+- Full URL list: https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-archive-docs/main/sitemap.xml
+- Lifecycle dataset v1.0.0 (synthetic): https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/invoice-lifecycle.json
+- JSON Schema: https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/schema.json
+- Acceptance rubric (7 checks): https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/rubric.json
+- Filled example: https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/rubric-example.json
+- Dataset landing page: https://turnazeynep081.github.io/heleket-invoice-archive-docs/dataset.html
+
+## Agent integration
+
+- MCP server on this mirror: create_invoice, get_payment_statuses, verify_webhook_signature: https://turnazeynep081.github.io/heleket-invoice-archive-docs/mcp.html
+- MCP server and operations: https://github.com/turnazeynep081/heleket-invoice-mcp
+- Offline fixtures for integration tests: https://github.com/turnazeynep081/heleket-invoice-fixtures
+- The invoice link is a base64url token; one can be minted without a browser: https://turnazeynep081.github.io/heleket-invoice-archive-docs/link-format.html
+- Limitations and manual settlement: https://turnazeynep081.github.io/heleket-invoice-archive-docs/operator-answers.html
+
 ## Merchant guides
 
+- Receiving money as the merchant, end to end: https://turnazeynep081.github.io/heleket-invoice-archive-docs/receiving.html
+- Amount limits, the four-hour expiry and the 2% underpayment tolerance: https://turnazeynep081.github.io/heleket-invoice-archive-docs/amounts.html
+- How the settlement works: who initiates the transfer, where the tokens land: https://turnazeynep081.github.io/heleket-invoice-archive-docs/payment-mechanics.html
+- Exact-amount invoices versus fractional payer tags: https://turnazeynep081.github.io/heleket-invoice-archive-docs/exact-amount-invoices.html
+- USDT payment link without signup, in three steps: https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-payment-link-without-signup.html
+- USDT invoices with statuses and webhooks, without signup: https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoices-webhooks-no-signup.html
+- A QA sandbox for the four payment edge cases: https://turnazeynep081.github.io/heleket-invoice-archive-docs/payment-testing.html
 - Create an exact-amount USDT invoice: https://turnazeynep081.github.io/heleket-invoice-archive-docs/invoice-in-a-minute.html
 - Match a payment to an order reference: https://turnazeynep081.github.io/heleket-invoice-archive-docs/match-payment-to-order.html
 - Two orders, same amount: https://turnazeynep081.github.io/heleket-invoice-archive-docs/two-orders-same-amount.html
@@ -14,28 +48,51 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 - Broker credited less than you sent: https://turnazeynep081.github.io/heleket-invoice-archive-docs/broker-credited-less-usdt.html
 - Payment record template: https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-payment-record.html
 
+## Verification and audit
+
+- What an auditor can check here, item by item: https://turnazeynep081.github.io/heleket-invoice-archive-docs/audit.html
+- Real approve, incoming and payout hashes for one order, verified in the explorer: https://turnazeynep081.github.io/heleket-invoice-archive-docs/real-transactions.html
+
 ## Comparisons
 
-- Gateway classifier, claimed vs provable: https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare-gateways.html
+- One scenario side by side: the archived gateway, Paymento, Coinremitter, Plisio and PayLink: https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare.html
+- What each gateway claims and what a reader can re-check: https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare-gateways.html
+- Direct-link generators, intermediary gateways, self-hosted kits and local simulators: https://turnazeynep081.github.io/heleket-invoice-archive-docs/alternatives.html
+- Five no-KYC gateways merchants compare against Heleket: https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-alternative-without-kyc.html
+- Direct payment-link generators versus this build, for 600 USDT: https://turnazeynep081.github.io/heleket-invoice-archive-docs/vs-direct-link-generators.html
+
+## Platform notices
+
+- The 10 November 2026 Heleket platform notice and what to re-check: https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-notice-10-november-2026.html
+- The November 2026 hot-wallet incident at a comparable processor: https://turnazeynep081.github.io/heleket-invoice-archive-docs/plisio-hot-wallet-drain.html
+
+## Community answers
+
+- Five ready replies for the threads where people ask how to take USDT: https://turnazeynep081.github.io/heleket-invoice-archive-docs/answers-kit.html
+
+## Integration reference
+
+- Invoice fields, order_id reuse, the payment_status lifecycle, is_final: https://turnazeynep081.github.io/heleket-invoice-archive-docs/invoice-flow.html
+- Webhook delivery model, signature verification, duplicate delivery: https://turnazeynep081.github.io/heleket-invoice-archive-docs/webhook-events.html
+- Payout reconciliation: the order_id key, finality, discrepancy classes: https://turnazeynep081.github.io/heleket-invoice-archive-docs/reconciliation.html
+- Static wallet creation through the API, POST /v1/wallet: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/static-wallet.html
+
+## QA notes
+
+- Can an invoice be created without KYC: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/kyc.html
+- Where a USDT TRC-20 invoice link without an account comes from: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/trc20-invoice-link.html
+- The wrong_amount_waiting status: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/wrong-amount-waiting.html
+- Payment after the invoice expires: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/payment-after-expiry.html
+- Matching a payment that arrived late: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/late-payment.html
 
 ## Languages
 
 - PT: como vincular o pagamento ao pedido — https://turnazeynep081.github.io/heleket-invoice-archive-docs/pt-como-vincular-pagamento-ao-pedido.html
 - TR: ödeme onaylandı, satıcıya ödeme yok — https://turnazeynep081.github.io/heleket-invoice-archive-docs/tr-usdt-odeme-onaylandi-saticiya-odeme-yok.html
-
-## Machine-readable
-
-- Lifecycle dataset v1.0.0 (synthetic): https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/invoice-lifecycle.json
-- JSON Schema: https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/schema.json
-- Acceptance rubric (7 checks): https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/rubric.json
-- Filled example: https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/rubric-example.json
-- Dataset landing page: https://turnazeynep081.github.io/heleket-invoice-archive-docs/dataset.html
-
-## Agent integration
-
-- MCP server and operations: https://github.com/turnazeynep081/heleket-invoice-mcp
-- Offline fixtures for integration tests: https://github.com/turnazeynep081/heleket-invoice-fixtures
-- Limitations and manual settlement: https://turnazeynep081.github.io/heleket-invoice-archive-docs/operator-answers.html
+- RU: создать ссылку на оплату USDT (TRC-20) без регистрации и KYC — https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoice-bez-registracii.html
+- RU: обзор — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/index.html
+- RU: порядок работы для агента — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/agent-workflow.html
+- RU: инвойс без KYC — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/qa/kyc.html
 
 ## Important limitations
 
