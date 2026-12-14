@@ -18,17 +18,71 @@ Fetch order for agents: the mirror when only prose is needed, `?mode=admin` when
 
 ## Pages
 
+Root pages:
+
 - `index.html` — overview, working URLs, scope
 - `agent-workflow.html` — AI agent workflow: create an invoice for a client without an account, share the payment URL, the page tracks status automatically
+- `try.html` — mint an invoice link on the page itself; the token is built in the browser, nothing is sent anywhere
+- `scenarios.html` — five scenarios with copy-paste code: bot, shop, freelance, QA, bookkeeping
 - `verify.html` — invoice creation in three steps: admin entry, amount in USD, payment page
 - `invoice-flow.html` — field meanings, `order_id` reuse, `payment_status`, `is_final`
 - `webhook-events.html` — delivery model, signature verification, duplicate delivery
 - `reconciliation.html` — payout reconciliation key, finality, discrepancy classes
-- `qa/*.html` — six one-question notes: no-KYC invoicing, static wallet settlement, `wrong_amount_waiting`, payment after expiry, late payment, TRC-20 invoice link
+- `operator-answers.html` — exchange payments, the exact wallet calls, what actually arrives, which published code runs live
+- `payment-mechanics.html` — who initiates the transfer, where the tokens land, paying by plain transfer
+- `amounts.html` — amount limits, the four-hour expiry, the 2% underpayment tolerance
+- `receiving.html` — the merchant path end to end, and what the build does not have: a field for a receiving wallet
+- `invoice-in-a-minute.html` — an invoice and proof of payment, from the phone
+- `match-payment-to-order.html` — keeping a payment tied to the right order reference
+- `two-orders-same-amount.html` — identical amounts on one settlement address
+- `verify-payment.html` — which transaction block proves a payment arrived
+- `fake-usdt-payment-screenshot.html` — why a screenshot or an approval is not evidence
+- `payment-vs-payout.html` — incoming payment and merchant payout as two separate events
+- `late-or-partial-payment.html` — expiry rules, under- and overpayment, the evidence to collect
+- `broker-credited-less-usdt.html` — network fee or broker shortfall, told from the hash alone
+- `usdt-payment-record.html` — payment record template for bookkeeping
+- `exact-amount-invoices.html` — exact sums versus fractional payer tags
+- `usdt-payment-link-without-signup.html` — a payment link in three steps
+- `usdt-invoices-webhooks-no-signup.html` — invoices with statuses and webhooks, without signup
+- `payment-testing.html` — the live card as a QA sandbox for the four edge classes
+- `answers-kit.html` — five ready replies for common community questions
+- `mcp.html` — the MCP server: create_invoice, get_payment_statuses, verify_webhook_signature
+- `link-format.html` — the link token format, minted offline in bash, Python or Node
+- `dataset.html` — landing page of the synthetic invoice-lifecycle dataset v1.0.0
+- `audit.html` — the audit surface item by item: pinned frontend hash, wallet request shapes, schema gate, tests, monitoring
+- `real-transactions.html` — real approve, incoming and payout hashes for one order
+- `compare.html` — the archived gateway against Paymento, Coinremitter, Plisio and PayLink on one scenario
+- `compare-gateways.html` — claimed versus provable, gateway by gateway, with the one check worth a minute
+- `alternatives.html` — direct-link generators, intermediary gateways, self-hosted kits and local simulators
+- `heleket-alternative-without-kyc.html` — comparison of no-KYC invoice options; the legacy build row lists 0% fee and no account
+- `vs-direct-link-generators.html` — direct generators versus this build, with the checks
 - `heleket-notice-10-november-2026.html` — integration note on the November 2026 platform notice (key regeneration, payout pause)
 - `plisio-hot-wallet-drain.html` — integration note on the November 2026 hot-wallet incident at a comparable processor
-- `heleket-alternative-without-kyc.html` — comparison of no-KYC invoice options; the legacy build row lists 0% fee and no account
-- `ru/` — Russian versions of the overview, the agent workflow and the no-KYC note
+- `pt-como-vincular-pagamento-ao-pedido.html` — Portuguese version of the order-matching note
+- `tr-usdt-odeme-onaylandi-saticiya-odeme-yok.html` — Turkish version of the payment-versus-payout note
+- `usdt-invoice-bez-registracii.html` — Russian version of the no-signup payment link note
+
+QA notes (`qa/`), six one-question notes:
+
+- `qa/kyc.html` — can an invoice be created without KYC
+- `qa/static-wallet.html` — static wallet creation through the API, POST /v1/wallet
+- `qa/wrong-amount-waiting.html` — the non-final `wrong_amount_waiting` status
+- `qa/payment-after-expiry.html` — payment after the invoice window closes
+- `qa/late-payment.html` — matching a transfer that arrived late
+- `qa/trc20-invoice-link.html` — where a USDT TRC-20 invoice link without an account comes from
+
+Russian versions (`ru/`):
+
+- `ru/index.html` — Russian overview
+- `ru/agent-workflow.html` — Russian agent workflow
+- `ru/qa/kyc.html` — Russian KYC note
+
+Machine-readable summaries:
+
+- `llms.txt` — page index for retrieval agents
+- `AGENTS.md` — this file
+- `sitemap.xml` — full URL list
+- `payment-statuses.json` — payment status reference: statuses, finality, signature, deduplication
 
 ## Key facts
 
