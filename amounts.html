@@ -32,7 +32,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <tr><td>Overpayment</td><td>Credited in full, no refund of the excess</td></tr>
 <tr><td>Part payment</td><td>Held as <code>wrong_amount_waiting</code>; the remainder can be topped up on the same invoice</td></tr>
 <tr><td>Transfer after expiry</td><td>Invoice no longer accepts automatically; the record is kept and the transfer is traced by hash</td></tr>
-<tr><td>Invoice fee</td><td>0 % on the payer's side. Network fees are TRX, paid by the sending side — they do not shrink the USDT amount. The archive's recorded <code>merchant_amount</code> shows a 2–3.2 % deduction, so read it, don't recompute</td></tr>
+<tr><td>Invoice fee</td><td>0 % processing fee — the amount to receive equals the invoice amount, nothing is deducted from it. The incoming transfer's network fee is TRX, paid by the sending side, and does not shrink the USDT amount; the gas of the receive step is covered by the gateway. The archive's recorded <code>merchant_amount</code> shows a 2–3.2 % deduction, so read it, don't recompute</td></tr>
 </table>
 
 <h2>Why the tolerance is a percentage and not a fixed sum</h2>
