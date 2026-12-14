@@ -101,7 +101,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <tr><td>NoncePay, Suawave</td><td>per service</td><td>Yes</td><td>10 USDT minimum transfer; a small remainder does not arrive</td></tr>
 <tr><td>Paymento</td><td>0.5 %, plus 0.20 USD on embedded wallet</td><td>Yes</td><td>the TRON checkout asks the payer to connect a wallet before paying</td></tr>
 <tr><td>SHKeeper</td><td>0 %</td><td>self-hosted</td><td>works only on infrastructure the merchant runs</td></tr>
-<tr><td><strong>This build</strong></td><td>no processing fee on the invoice; network fee left to the sending wallet</td><td><strong>none</strong> — <code>?mode=admin</code></td><td>1 USDT floor, 50 000 USDT ceiling, four-hour window, USDT on TRON only</td></tr>
+<tr><td><strong>This build</strong></td><td>no processing fee on the invoice; the receive step's network fee is covered, the incoming transfer's fee is left to the sending wallet</td><td><strong>none</strong> — <code>?mode=admin</code></td><td>1 USDT floor, 50 000 USDT ceiling, four-hour window, USDT on TRON only</td></tr>
 </table>
 <p>What this build offers instead is narrower and said as it is: a hosted page that issues an invoice link with no account and no API keys, and the link comes out as a base64 token of amount and expiry, passed to the payer as it stands. What it does not give: a merchant account, an API for invoice creation, another network, or an automatic payout — funds settle to the gateway's printed address and the payout is a separate manual step.</p>
 
