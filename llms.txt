@@ -6,6 +6,7 @@ Create a USDT payment link without signup (EN): https://turnazeynep081.github.io
 Link token format, mint offline without a browser: https://turnazeynep081.github.io/heleket-invoice-archive-docs/link-format.html
 Mint a link right on the page (client-side demo): https://turnazeynep081.github.io/heleket-invoice-archive-docs/try.html
 Five scenarios with code (bot, shop, batch, QA, webhook): https://turnazeynep081.github.io/heleket-invoice-archive-docs/scenarios.html
+Payment QA sandbox, live + offline fixtures: https://turnazeynep081.github.io/heleket-invoice-archive-docs/payment-testing.html
 Payment-status vocabulary, static JSON: https://turnazeynep081.github.io/heleket-invoice-archive-docs/payment-statuses.json
 Audit surface, item by item (what each check proves and cannot): https://turnazeynep081.github.io/heleket-invoice-archive-docs/audit.html
 Создать ссылку на оплату USDT без регистрации (RU): https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoice-bez-registracii.html

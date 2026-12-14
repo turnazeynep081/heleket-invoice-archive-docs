@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDT payment QA sandbox without signup — drive the four edge cases live</title>
+<meta name="description" content="Use the live invoice card as a QA gateway: no account, no API key, no KYC. Underpay, overpay, duplicate delivery and late payment are named edge classes with fixtures and offline replay — plus a live interface you can hit without real money.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication",
+ "name":"Heleket invoice archive — payment QA sandbox",
+ "applicationCategory":"DeveloperApplication",
+ "operatingSystem":"Web",
+ "offers":{"@type":"Offer","price":"0"},
+ "featureList":["no signup","no API key","webhook fixtures","duplicate-delivery replay","offline replay scripts","live invoice interface","exact edge-case semantics"]}
+</script>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:48rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.1rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="try.html">Try it now</a> · <a href="scenarios.html">Scenarios with code</a> · <a href="https://github.com/turnazeynep081/heleket-invoice-archive">Repository</a></nav>
+
+<h1>A QA sandbox for payment flows, without signup</h1>
+<p>Test harnesses for crypto payments usually come in two shapes: a local mock you have to install, or a cloud sandbox that wants an account and API keys. This build is the third shape — a <strong>live</strong> interface you can hit with no account at all, plus a published dataset with replay scripts for offline work. Both are free, both are standard tooling.</p>
+
+<h2>What you can drive, live, with zero setup</h2>
+<table>
+<tr><th>Case</th><th>How to drive it</th><th>What you observe</th></tr>
+<tr><td>Invoice creation</td><td><code>/?mode=admin</code>, any amount 1–50 000</td><td>link mints in seconds; or mint offline — <a href="link-format.html">token format</a></td></tr>
+<tr><td>Underpay / overpay</td><td>pay less or more than the invoice</td><td>named states, not surprises: <code>wrong_amount_waiting</code> (top-up on the same invoice), <code>paid_over</code> (excess needs a manual return)</td></tr>
+<tr><td>Duplicate delivery</td><td>fixture set ships with duplicates</td><td>deduplication keyed on <code>order_id</code>, re-verified in the replay</td></tr>
+<tr><td>Late payment</td><td>pay after the countdown</td><td>transfer still lands at the printed address; arrival, not the clock, is the authority</td></tr>
+<tr><td>Bad signature</td><td>mutate a fixture body</td><td>verifier rejects — md5 over base64 of the raw body, raw bytes as received</td></tr>
+<tr><td>Wallet request shape</td><td>press <em>Receive</em> with a burner wallet</td><td>signature → capped approve on the USDT contract; spender = printed address, cap = invoice amount</td></tr>
+</table>
+
+<h2>The offline half</h2>
+<p>The repository ships <code>fixtures/</code> — invoices, webhook deliveries including duplicates, an expected ledger — and two standard-library scripts that replay them:</p>
+<pre><code>python examples/replay-events.py     # Result: PASS — signatures, dedupe, ledger match
+python examples/reconcile-payouts.py # Result: PASS — 5 findings, all explained</code></pre>
+<p>Seventeen unit tests cover the guards and the schema contract (<code>python -m unittest discover -s tests</code>). The static <a href="payment-statuses.json">status vocabulary</a> is one curl away.</p>
+
+<h2>What a QA run here gives you that a mock cannot</h2>
+<p>A local simulator proves your handler's logic. This build proves it against an interface that also answers in the wild — the same card, the same states, the same wallet request shape your customers will meet. And because the whole flow is documented <a href="audit.html">item by item</a>, a reviewer can check what your QA did and did not cover.</p>
+
+<h2>What it is not</h2>
+<p>Not a hosted sandbox: there is no API to call for invoice creation — creation is the page or the token recipe. Not a testnet: the addresses are mainnet, so keep amounts at 1–2 USDT for drills. And the payout step is manual by design — in a QA loop that is a feature, you can walk the whole order lifecycle by hand.</p>
+
+<h2>Suggested drill</h2>
+<ol>
+<li>Mint a 2 USDT link offline (<a href="link-format.html">three lines</a>).</li>
+<li>Open the card, walk the wallet hand-off with a burner wallet, read the three values on the approve screen.</li>
+<li>Pay 1.50 — see the underpay semantics; top up 0.50 — same invoice.</li>
+<li>Replay the fixtures against your own handler and check dedupe and signature rejection.</li>
+<li>Finish with the bookkeeping close: two hashes, one reference — <a href="receiving.html">receiving</a>.</li>
+</ol>
+</body>
+</html>
