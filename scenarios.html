@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five scenarios with code — bot, shop, freelance, QA, bookkeeping</title>
+<meta name="description" content="Copy-paste starting points for using the USDT invoice archive: an aiogram bot, a Next.js route, a bash batch, a QA drill and the bookkeeping close — each in ten lines, each standard library or a single dependency.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:48rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.1rem;margin-top:2rem}
+pre{background:#f6f6f6;padding:.8rem;overflow-x:auto;border-radius:4px;font-size:.85rem}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+p{margin:.6rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="link-format.html">Token format</a> · <a href="try.html">Try it now</a> · <a href="receiving.html">Receiving</a> · <a href="https://github.com/turnazeynep081/heleket-invoice-mcp">MCP server</a></nav>
+
+<h1>Five scenarios, code first</h1>
+<p>Each block is a starting point, not a framework: paste, adjust the constants, run. All of them rest on the same token: <code>base64url("amount|expiresAt")</code>, minimum 1, maximum 50 000, two decimals.</p>
+
+<h2>1. Telegram bot (aiogram)</h2>
+<pre><code>import base64, time
+from aiogram import Bot, Dispatcher, types
+
+def invoice_link(amount: float, hours: int = 4) -> str:
+    exp = int(time.time()) + hours * 3600
+    tok = base64.urlsafe_b64encode(f"{amount:.2f}|{exp}".encode()).decode().rstrip("=")
+    return f"https://heleket-invoice-archive.net/?{tok}"
+
+# inside a handler:
+# await message.answer(f"Invoice for 500 USDT:\n{invoice_link(500)}")</code></pre>
+<p>Keep a dict <code>{chat_id: link}</code> — the link carries no order id, your log is the reference.</p>
+
+<h2>2. Shop backend (Next.js route)</h2>
+<pre><code>// app/api/invoice/route.ts
+export async function POST(req: Request) {
+  const { amount } = await req.json();
+  const n = Number(amount);
+  if (!(n >= 1 && n <= 50000)) return Response.json({ error: "bad amount" }, { status: 400 });
+  const exp = Math.floor(Date.now() / 1000) + 4 * 3600;
+  const tok = Buffer.from(`${n.toFixed(2)}|${exp}`).toString("base64url");
+  return Response.json({ url: `https://heleket-invoice-archive.net/?${tok}`, expires_at: exp });
+}</code></pre>
+
+<h2>3. Batch for bookkeeping (bash)</h2>
+<pre><code>#!/usr/bin/env bash
+# orders.csv: amount,reference  →  links.csv: reference,link,expires_at
+while IFS=, read -r amount ref; do
+  exp=$(( $(date +%s) + 14400 ))
+  tok=$(printf '%s|%s' "$amount" "$exp" | base64 | tr '+/' '-_' | tr -d '=')
+  printf '%s,https://heleket-invoice-archive.net/?%s,%s\n' "$ref" "$tok" "$exp" >> links.csv
+done &lt; orders.csv</code></pre>
+
+<h2>4. QA drill (the case set)</h2>
+<pre><code># cases: (amount, expectation)
+0.5        -> generator rejects; a crafted token still renders (client courtesy)
+15,50      -> comma is accepted, parsed as 15.50
+50001      -> rejected
+expiry-past -> card re-arms a fresh 4-hour window; the token is the authority
+same-amount x2 -> both links render; only your reference tells them apart</code></pre>
+<p>Full case semantics: <a href="exact-amount-invoices.html">exact amounts</a>, <code>docs/amount-edges.md</code>.</p>
+
+<h2>5. Webhook receiver (FastAPI)</h2>
+<pre><code>import base64, hashlib
+from fastapi import FastAPI, Request
+
+app = FastAPI()
+API_KEY = b"staging-key-from-ARCHIVE/.env.example"
+
+@app.post("/webhook")
+async def webhook(req: Request):
+    raw = await req.body()
+    body = raw.decode("utf-8")
+    import json
+    event = json.loads(body)
+    sign = hashlib.md5(base64.b64encode(json.dumps(event, separators=(",", ":"),
+             ensure_ascii=False).encode()) + API_KEY).hexdigest()
+    return {"sign_matches": sign == event.get("sign"), "order_id": event.get("order_id")}</code></pre>
+<p>Signature semantics: md5 over base64 of the compact raw body — the raw bytes as received, not a re-serialisation. Details: <code>docs/webhook-events.md</code>.</p>
+
+<h2>Wire the whole loop</h2>
+<p>Mint the link (1–4), let the client pay, then verify by hash yourself (<a href="verify-payment.html">verify-payment</a>), keep the pair against your order reference (<a href="receiving.html">receiving</a>). The <a href="https://github.com/turnazeynep081/heleket-invoice-mcp">MCP server</a> exposes the same token as <code>create_invoice(amount, network)</code> for agent hosts.</p>
+</body>
+</html>
