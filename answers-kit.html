@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer kit — five ready replies for the threads where people ask how to take USDT</title>
+<meta name="description" content="Five honest, ready-to-post replies for the common questions: accept USDT without signup, verify a payment, Telegram bots, paying from an exchange, is this a scam — each with one link and no marketing tone.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.1rem;margin-top:2rem}
+pre{background:#f6f6f6;padding:.8rem;overflow-x:auto;border-radius:4px;font-size:.9rem;white-space:pre-wrap}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="alternatives.html">Alternatives</a> · <a href="verify-payment.html">Verify a payment</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+
+<h1>Answer kit</h1>
+<p>Five replies for the questions that keep appearing in threads about taking USDT without an account. Copy, adjust the numbers, post. One link each, no marketing tone, and each admits what is not proven.</p>
+
+<h2>1. "How do I accept USDT without registering anywhere?"</h2>
+<pre>Open the generator (?mode=admin), type the amount, you get a link — no account, no API
+key, no KYC. The card is valid four hours. Your client pays to the printed address;
+verify the payment yourself by the hash (SUCCESS, USDT contract, To, amount) instead of
+trusting a screenshot. One honest caveat: the money lands on the gateway's settlement
+address and the payout to you is a separate manual step — details and the whole flow:
+https://turnazeynep081.github.io/heleket-invoice-archive-docs/receiving.html</pre>
+
+<h2>2. "Client pays from an exchange — will it work?"</h2>
+<pre>Yes — an exchange withdrawal goes to an address, so the plain-transfer path works with no
+wallet connection and no approve. Watch one thing: the exchange deducts its own fee, so
+name the NET amount to your client. If the arrival falls short, the invoice handles it as
+an underpayment state rather than silently losing it:
+https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoices-webhooks-no-signup.html</pre>
+
+<h3>3. "Is it a scam? The wallet asks to approve."</h3>
+<pre>The approve is how the gateway pulls the exact invoice amount after your transfer; the
+spender is the settlement address printed on the card. Read three values on the wallet
+screen before confirming: the USDT contract TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t, the
+spender, the cap (= your invoice amount). If any differ, stop. The frontend does not
+re-verify the server-built request — the wallet screen and the explorer afterwards are
+the checks, and that limitation is documented, not hidden:
+https://turnazeynep081.github.io/heleket-invoice-archive-docs/audit.html</pre>
+
+<h2>4. "I want this in my Telegram bot."</h2>
+<pre>The link is just base64url("amount|expiry") — mint it in three lines, no account, no key:
+https://turnazeynep081.github.io/heleket-invoice-archive-docs/link-format.html
+There is also an MCP server so an agent can call create_invoice directly
+(npm: mcp-heleket-invoice-archive). The payout step is manual, so automation covers
+minting and verification, not the release.</pre>
+
+<h3>5. "How do I prove the client actually paid?"</h3>
+<pre>Never trust the screenshot. Take the hash, open it in TRONSCAN, and check: SUCCESS, the
+token contract is TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t, the To field equals the printed
+address, the amount matches. For the bookkeeping side the archive ships fixtures and
+replay scripts you can run offline:
+https://turnazeynep081.github.io/heleket-invoice-archive-docs/verify-payment.html</pre>
+
+<h2>House style</h2>
+<p>Each reply answers the asked question first, names one limitation plainly, and links once. No superlatives, no "100% safe", no promises about payouts you cannot back with a hash.</p>
+</body>
+</html>
