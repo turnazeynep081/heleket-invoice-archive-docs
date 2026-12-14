@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receiving money as the merchant — Heleket invoice archive</title>
+<meta name="description" content="The merchant path end to end: what the link carries, what proves the client paid, what the payout step needs, and what this build does not have — a field for your own receiving wallet.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.45rem .5rem;text-align:left}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.note{border-left:3px solid #b8860b;padding:.6rem .9rem;background:#fffbe9;margin:1.2rem 0}
+nav{font-size:.9rem;margin-bottom:2rem}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="verify-payment.html">Verifying a payment</a> · <a href="payment-mechanics.html">Settlement</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+
+<h1>Receiving money as the merchant</h1>
+<p>The flow works, but it works in a particular shape, and one field people expect is deliberately absent. Here is the whole path so nothing surprises you mid-order.</p>
+
+<h2>What the generator takes — and what the link carries</h2>
+<p>The form takes an amount and nothing else. The link encodes <code>amount | expiry</code> in base64 and nothing more: no merchant identity, no destination wallet, no order id. That is why the merchant's binding to the payment is the <strong>order reference the merchant keeps</strong> — the gateway cannot tell two invoices apart on its own.</p>
+
+<h2>The merchant path, end to end</h2>
+<table>
+<tr><th>Step</th><th>What happens</th><th>What you keep</th></tr>
+<tr><td>1. Create</td><td>Amount → link, on the phone that will pay</td><td>the link, the order reference</td></tr>
+<tr><td>2. Share</td><td>Client opens and pays, plain transfer or the card</td><td>the client's hash, their sending address</td></tr>
+<tr><td>3. Verify</td><td>Read <b>Token Transfers</b> on the hash yourself: SUCCESS, USDT contract, <b>To</b> = the printed payment address, amount matches</td><td>the incoming hash</td></tr>
+<tr><td>4. Request payout</td><td>State the order reference and the amount in the issue tracker; the operator releases from settlement to the address you name</td><td>the payout hash</td></tr>
+<tr><td>5. Close</td><td>Payout confirmed on your address; two hashes, one order</td><td>the pair, filed against the reference</td></tr>
+</table>
+
+<div class="note">
+<p><strong>Step 4 is the honest core of this build.</strong> The money reaches the settlement address first; your wallet is paid by a second, manual operation. Nothing in the interface proves step 4 has happened — the payout hash does.</p>
+</div>
+
+<h2>What this build does not have: your own receiving field</h2>
+<p>There is no input for the merchant's own wallet, and adding one client-side would not be honest — the release is an operator action, not something the page can promise. If you want funds on your own address with no operator between, two paths exist today:</p>
+<ul>
+<li><strong>The plain-transfer path</strong> — the printed payment address is an ordinary TRC-20 address, but funds still settle to the gateway; use it when you want to avoid the approve, not the operator.</li>
+<li><strong>The self-custody variant</strong> — a natural next build: the link carries the merchant's address and the flow ends on it. The archive does not include it yet.</li>
+</ul>
+
+<h2>Automation</h2>
+<p>The link is deterministic from <code>amount</code> and <code>expiry</code>, so a bot, a shop or an agent can generate it without any account; the MCP tool and the examples in the repository do exactly that. What automation cannot remove is the payout step — it stays an operator action until the self-custody variant exists.</p>
+</body>
+</html>
