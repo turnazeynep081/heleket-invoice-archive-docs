@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator answers — Heleket invoice archive</title>
+<meta name="description" content="Exchange payments, the exact wallet calls, what actually arrives, who holds the settlement key, and which published code runs live.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.45rem .5rem;text-align:left}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="payment-mechanics.html">Settlement</a> · <a href="verify-payment.html">Verifying a payment</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+<h1>Operator answers</h1>
+
+<p>Written to be answered in writing rather than in assurances. Answers describe the</p>
+<p>instance as it behaves today; where something is not established, that is what the</p>
+<p>answer says.</p>
+
+<p>Questions come from an external reviewer, reproduced in order.</p>
+
+<h2>1. Can a payer send from a centralised exchange, without connecting a wallet, and how is that payment tied to the invoice?</h2>
+
+<p>Yes — the address printed on the card is an ordinary TRC-20 address, an exchange</p>
+<p>withdrawal to it settles the invoice like any other transfer. No wallet connection</p>
+<p>and no message signature are needed for that path.</p>
+
+<p>Tying it to the invoice is the weak half and worth stating plainly: the address is</p>
+<p>one per gateway, not one per invoice, so an incoming transfer is matched by amount,</p>
+<p>time and the order reference the merchant keeps. With one open invoice that is</p>
+<p>unambiguous. With several open at similar amounts it is not, and the practical fix</p>
+<p>is staggering the amounts or keeping one invoice open at a time.</p>
+
+<h2>2. Which calls does a wallet connection actually produce?</h2>
+
+<p>Two, in order, and the second one only if the payer uses the card's button:</p>
+
+<p>1. a message signature — <code>tron_signMessage</code> (TRON) or <code>personal_sign</code> (EVM). No gas, nothing moves, it proves address ownership.</p>
+<p>2. <code>approve</code> on the USDT contract — selector <code>095ea7b3</code>, <code>spender</code> = the settlement address, amount = the invoice amount. Capped, not unlimited.</p>
+
+<p>No <code>AccountPermissionUpdateContract</code>, no <code>transfer</code> from the page, no seed phrase.</p>
+<p><code>transferFrom</code> is executed by the gateway afterwards, within the cap. Selectors and</p>
+<p>reading instructions: <a href="transaction-methods.md">transaction-methods.md</a>.</p>
+
+<p>The unsigned request itself is assembled server-side at connect time and shown by</p>
+<p>the wallet, not baked into the page — so the page cannot be diffed for it, and the</p>
+<p>wallet screen, not the site, is the authority on what is being signed.</p>
+
+<h2>3. What actually arrives on the merchant's wallet from a 2000 USDT invoice?</h2>
+
+<p>2000.00 USDT minus the network fee of the making transfer, which the sender pays —</p>
+<p>the invoice itself carries no gateway fee. TRC-20 network fee on a plain transfer is</p>
+<p>in the region of 1–3 TRX equivalent, taken by the chain, not by the gateway.</p>
+
+<p>Then the payout: the merchant states an address, the release is a second transfer</p>
+<p>from the settlement address, and its network fee is on the settlement side. So the</p>
+<p>short answer is 2000 minus one network fee, and the payout is a separate hash.</p>
+
+<p>Edges: minimum 1, maximum 50 000, tolerance 2 % one way, expiry fixed 4 hours,</p>
+<p>underpayment stays open as <code>wrong_amount_waiting</code> and can be topped up on the same</p>
+<p>invoice, overpayment is credited in full and the excess needs a manual return.</p>
+<p><a href="amount-edges.md">docs/amount-edges.md</a>, <a href="docs/amount-edges.md">amounts</a>.</p>
+
+<h2>4. Who holds the keys, and when can funds be frozen or documents requested?</h2>
+
+<p>The settlement address is the gateway's; its key is held by the operator, single</p>
+<p>key, not a multisig — so the answer to "who controls the funds" is one person, not</p>
+<p>a custody provider. Nothing about that is verifiable from outside except by the</p>
+<p>transfers themselves.</p>
+
+<p>Freezes: two places, neither of them the invoice. An exchange withdrawal can be held</p>
+<p>by the sending exchange. A settlement can be held for a source-of-funds check before</p>
+<p>the payout, since that is where the money actually sits. For a 2000 USDT single</p>
+<p>payment from an exchange, in practice the exchange is the part that asks for</p>
+<p>documents; the invoice flow itself never does — there is no account behind it.</p>
+
+<h2>5. Where are the real hashes, and which of the published code runs live?</h2>
+
+<p>Honest state as of 14 December 2026: the fixtures are synthetic, and no real</p>
+<p>transaction has been published yet.</p>
+
+<p>What is verifiable today is narrower but exact: the **served document is published</p>
+<p>verbatim** in <code>heleket-invoice-archive-frontend</code>, and a <code>sha256</code> of the file answers</p>
+<p>whether the live page is that file — <code>curl -sS https://heleket-invoice-archive.net/ | sha256sum</code>.</p>
+<p>That fixes the claim "the published code is the running code" for the only part that</p>
+<p>touches the payer's wallet.</p>
+
+<p>The split, said out loud:</p>
+
+<table>
+<tr><th>Published here</th><th>Runs live</th></tr>
+<tr><td><code>deploy/index.html</code> (frontend repo), hash-pinned</td><td>yes, byte for byte</td></tr>
+<tr><td><code>examples/replay-events.py</code>, <code>reconcile-payouts.py</code></td><td>no — offline reference over the exported dataset</td></tr>
+<tr><td><code>examples/handler.ts</code>, <code>docs/schema.sql</code></td><td>no — the server-side shape, not the deployed server</td></tr>
+</table>
+
+<p>And when the first real payment happens, the two things that will be published are</p>
+<p>the incoming hash and the payout hash, tied to the order reference — the pair that</p>
+<p>the current absence of stubs a reviewer's table.</p>
+
+<h2>Who answers, and where</h2>
+
+<p>The issue tracker: <https://github.com/turnazeynep081/heleket-invoice-archive/issues>.</p>
+<p>One operator, no company. A dispute is addressed to a person, with the hash and the</p>
+<p>reference — not to a legal entity.</p>
+
+</body>
+</html>
