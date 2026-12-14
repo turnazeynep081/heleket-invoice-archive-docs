@@ -62,11 +62,32 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
 
 <h2>Step 3 — the payment page</h2>
 
-<p>The generated link lands on the same build in receive mode: the amount to receive, a token selector (USDT), a network selector (TRON, TRC-20) and a <em>Receive</em> button. Pressing the button reveals the deposit block from the invoice layer: amount to receive, address, QR, and the note that funds are sent within the network. The card also carries a four-hour countdown, <em>Time remaining for receive</em>, and drops to <em>Payment time has expired</em> once it runs out.</p>
+<p>The generated link lands on the same build in receive mode: the amount to receive, a token selector (USDT), a network selector (TRON, TRC-20) and a <em>Receive</em> button. The card also carries a four-hour countdown, <em>Time remaining for receive</em>, and drops to <em>Payment time has expired</em> once it runs out.</p>
+
+<p>Two fee labels sit next to each other and mean different things: the sample badge <em>We cover the network fee</em> refers to the gateway's own commission, which stays at zero; the payment step's <em>You pay network fee</em> refers to the blockchain gas of the transfer, which every sender pays to the network on any gateway.</p>
 
 <figure>
   <img src="assets/img/step3-payment.png" alt="Payment page card: 15.00 to receive in USDT on TRON (TRC-20), a Receive button and a countdown of four hours" width="620">
-  <figcaption>The payment page for the link above. The network fee is covered by the sender side; the countdown runs from four hours.</figcaption>
+  <figcaption>The payment page for the link above. The countdown runs from four hours.</figcaption>
+</figure>
+
+<h2>Step 4 — the transfer attempt is made server-side</h2>
+
+<p>After the address is entered and <em>Receive</em> is pressed, the build runs through <em>Creating transaction in blockchain…</em> and <em>Executing transfer to specified address…</em> and then reports the outcome. On the archived build the transfer is not completed from the payer's wallet — the card ends at <em>Failed to complete transaction!</em> with a <em>Connect wallet</em> button. This is the point where the flow becomes wallet-driven, and no deposit address is rendered before it: the address exists in the record the flow works with, the on-screen hand-off is the wallet.</p>
+
+<figure>
+  <img src="assets/img/step4-failed.png" alt="The card after Receive: Failed to complete transaction, with a Connect wallet button below" width="620">
+  <figcaption>The end of the server-side attempt: the transfer is not completed and the wallet hand-off is offered.</figcaption>
+</figure>
+
+<h2>Step 5 — the wallet hand-off</h2>
+
+<p><em>Connect wallet</em> opens the picker with the ecosystem first (EVM / TRON) and then the wallet list for the chosen network. Deep links for the mobile apps are the normal path on a phone; the WalletConnect route is listed as “Other wallets”.</p>
+
+<figure>
+  <img src="assets/img/step5-network.png" alt="Picker sheet: Choose a network, listing EVM and TRON" width="400">
+  <img src="assets/img/step5-wallets.png" alt="Picker sheet: Choose a wallet on TRON, listing Trust Wallet, MetaMask, TronLink, Bybit Wallet, Ledger and Other wallets" width="400">
+  <figcaption>The picker. Network first, then the wallet; every row is a deep link, the last one is WalletConnect.</figcaption>
 </figure>
 
 <h2>What is not part of the flow</h2>
