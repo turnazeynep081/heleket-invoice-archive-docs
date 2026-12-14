@@ -99,7 +99,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 
 <table>
 <tr><th>Published here</th><th>Runs live</th></tr>
-<tr><td><code>deploy/index.html</code> (frontend repo), hash-pinned</td><td>yes, byte for byte</td></tr>
+<tr><td><code>deploy/index.html</code> (frontend repo), hash-pinned</td><td>yes, byte for byte except the one script the host injects (<code>traffic-observer.js</code>)</td></tr>
 <tr><td><code>examples/replay-events.py</code>, <code>reconcile-payouts.py</code></td><td>no — offline reference over the exported dataset</td></tr>
 <tr><td><code>examples/handler.ts</code>, <code>docs/schema.sql</code></td><td>no — the server-side shape, not the deployed server</td></tr>
 </table>
