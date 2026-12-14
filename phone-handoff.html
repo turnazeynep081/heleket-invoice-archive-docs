@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open the payment link on the phone that will pay — Heleket invoice archive</title>
+<meta name="description" content="Why the payment link belongs on the payer's phone: the wallet hand-off runs inside the wallet app on every network the picker lists, while a desktop browser needs an extension, adds friction, and some wallets flag the direct connection with a security warning.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/phone-handoff.html">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:title" content="Open the payment link on the phone that will pay">
+<meta property="og:description" content="The wallet hand-off on the phone runs inside the wallet app on every network; the desktop route needs an extension and adds friction.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Where should a generated payment link be opened?",
+  "acceptedAnswer":{"@type":"Answer","text":"On the phone that will pay. The flow is built for the payer's mobile screen: the card, the timer and the wallet hand-off. Desktop copies of the pages are for reading; the money path lives on the phone."}},
+ {"@type":"Question","name":"Why is the desktop browser route worse for the payer?",
+  "acceptedAnswer":{"@type":"Answer","text":"A desktop browser reaches the wallet through a browser extension: an install a payer who arrived by a single link does not have, a paired session across screens, and a connect step that happens in the browser instead of in the wallet's own app. Some desktop wallets also show a security warning when a page connects directly through the extension."}},
+ {"@type":"Question","name":"What happens at the connect step on the phone?",
+  "acceptedAnswer":{"@type":"Answer","text":"Every row of the wallet picker is a deep link into the installed wallet app, on the EVM networks and on TRON alike. The message signature and the approve are confirmed inside the wallet app itself, with the card's amount, token and network already carried over."}}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="agent-workflow.html">Agent workflow</a>
+    <a href="verify.html">Invoice creation</a>
+    <a href="invoice-flow.html">Invoice flow</a>
+    <a href="webhook-events.html">Webhook events</a>
+    <a href="reconciliation.html">Reconciliation</a>
+   · <a href="match-payment-to-order.html">Match a payment to an order</a> · <a href="two-orders-same-amount.html">Same amount, two orders</a> · <a href="payment-vs-payout.html">Payment vs payout</a> · <a href="fake-usdt-payment-screenshot.html">Screenshot vs hash</a> · <a href="usdt-payment-record.html">Payment record</a> · <a href="late-or-partial-payment.html">Late or short</a> · <a href="broker-credited-less-usdt.html">Broker credited less</a> · <a href="dataset.html">Dataset</a></nav>
+</header>
+
+<h1>Open the payment link on the phone that will pay</h1>
+
+<p class="lede">The link a generator produces is the whole deliverable, and the screen it is opened on decides how the payment ends. The flow is built for the payer's mobile screen: the card, the timer and the wallet hand-off. Desktop copies of these pages are for reading; the money path lives on the phone.</p>
+
+<p class="meta">
+  <span>Verified against the build on 14 December 2026</span>
+  <span>Working entry: <code>?mode=admin</code></span>
+</p>
+
+<h2>Why the phone</h2>
+
+<p>On the phone, every row of the wallet picker is a deep link into the installed wallet app. The connect step therefore completes inside the wallet's own app, with the card's amount, token and network already carried over — and the same holds across the networks the picker lists, EVM and TRON alike. Nothing is installed at payment time, nothing is paired, and no second screen is involved.</p>
+
+<p>On a desktop browser the same picker runs through a browser extension. That adds friction to a path the payer reached by a single link: the extension has to be present or installed first, a session is paired between the browser and the wallet, and the connect step happens in the browser rather than in the wallet's own app.</p>
+
+<p>Some desktop wallets also show a security warning when a page connects directly through the extension. The same connection opened from the phone does not raise the caution, because there the hand-off is a deep link into the wallet app itself rather than a browser session asking the extension to talk. The warning is one more reason the money path is kept on the phone.</p>
+
+<h2>The three steps</h2>
+
+<ol>
+  <li>The agent hands the payment URL to the user — into the chat on the phone that will pay, or straight to the phone. The URL is handed over as it is: nothing is wrapped in a redirect, nothing is shortened.</li>
+  <li>The user opens the link on that phone. The card renders with the amount to receive, the token selector (USDT), the network selector and the four-hour countdown, and the whole card is visible without scrolling at phone width.</li>
+  <li>After the receiving address is entered and <em>Receive</em> is pressed, the connect step runs in the wallet's own app: the picker row is a deep link, the message signature and the approve are confirmed inside the app, and the browser never sits between the wallet and the page.</li>
+</ol>
+
+<p>The three values to read on the approve screen — the USDT contract, the spender equal to the address printed on the card, the cap equal to the invoice amount — are listed on <a href="agent-workflow.html">Agent workflow</a>. The capture-by-capture walkthrough of the same screens is on <a href="verify.html">What an archived invoice creation looks like</a>.</p>
+
+<h2>What this changes for the agent</h2>
+
+<p>The deliverable is a link, and the instruction that travels with it is one line: the link is opened on the phone that will pay. A link pasted into a desktop browser still works — the card renders — but the payment itself then crosses to the extension path, with the extra steps and the possible security warning described above.</p>
+
+<ul>
+  <li>The same rule is applied across the pages of this mirror: <a href="payment-testing.html">Payment testing</a> runs its checks on the phone that will pay, and <a href="try.html">Try the build</a> keeps the whole drill on the payer's mobile screen.</li>
+  <li>An invoice created on the phone is tracked the same way as any other: the page tracks the payment status by itself, and the machine-readable side of the lifecycle is on <a href="webhook-events.html">Webhook events</a>.</li>
+</ul>
+
+<footer class="site">
+  <p>Snapshot of 14 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a></p>
+</footer>
+
+</div>
+</body>
+</html>
