@@ -81,6 +81,17 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
 
 <h2>Where the invoice record lives</h2>
 
+<h3>A sixty-second check before any real payment</h3>
+
+<ol>
+  <li>Open the invoice link. The amount, token and network come from the link, not from a form.</li>
+  <li>In the deposit block, confirm the network is the one in the invoice and the amount matches.</li>
+  <li>Open the explorer link: the contract must be <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code> on TRON (or USDT <code>0xdAC17F958D2ee523a2206206994597C13D831ec7</code> on Ethereum). A contract different from that is not USDT.</li>
+  <li>Reject the request if the wallet shows <code>Unlimited</code> spending or a cap far above the invoice amount. A capped <code>approve</code> against the USDT contract, with the cap near the invoice amount, is the expected settlement step.</li>
+  <li>Never enter seed words anywhere: this build never asks for them.</li>
+</ol>
+
+
 <p>Invoices exist in the gateway's own store, not in a Heleket business cabinet: the payment page is the record. They can be checked against the chain instead — token contract, network and amount — and the <a href="invoice-flow.html#the-deposit-address">deposit address note</a> describes what a payer can verify without trusting the page.</p>
 
 <p>Connecting a wallet on the payment page signs a message, not a transfer: no gas is spent and nothing moves. The settlement step that follows is an <code>approve</code> against the USDT contract — the wallet shows the spender and the spending cap, and the invoice amount is the cap reference. Nothing is transferred until the gateway settles to the receiving address.</p>
