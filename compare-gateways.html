@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gateway classifier: claimed vs provable — Heleket invoice archive</title>
+<meta name="description" content="What each USDT gateway claims and what a reader can re-check: Paymento's wallet connection on TRON, the 10 USDT minimum at NoncePay and Suawave, PayLink USDT without status tracking, Plisio's November 2026 incident — and the legacy build that invoices without an account.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:52rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.55rem;line-height:1.25}h2{font-size:1.1rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.4rem .45rem;text-align:left;vertical-align:top}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.05rem .25rem;border-radius:3px;font-size:.88em}
+.status{border:1px solid #d8d8d8;border-radius:6px;padding:.2rem 1rem .6rem;margin:1.2rem 0;background:#fbfbfb}
+.status ul{margin:.3rem 0 .5rem 1.1rem;padding:0}
+nav{font-size:.9rem;margin-bottom:2rem}
+.small{font-size:.85rem;color:#555}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="compare.html">One scenario, five gateways</a> · <a href="alternatives.html">Alternatives</a> · <a href="amounts.html">Amounts</a> · <a href="payment-mechanics.html">Settlement</a> · <a href="operator-answers.html">Operator answers</a> · <a href="verify-payment.html">Verify by hash</a> · <a href="usdt-invoices-webhooks-no-signup.html">Statuses without signup</a> · <a href="plisio-hot-wallet-drain.html">Plisio, November 2026</a> · <a href="real-transactions.html">Real transactions</a> · <a href="dataset.html">Dataset</a></nav>
+
+<h1>Claimed vs provable, gateway by gateway</h1>
+<p class="small">Analysis date 15 December 2026. Every gateway in payments presents a story; a merchant and an agent need the shorter list — what can be re-read in a public place. "Provable" below means exactly that: written down where a reader can check it again, never "observed working".</p>
+
+<div class="status">
+<p><strong>Status on 15 December 2026</strong></p>
+<p class="small">Checked, with the place each item can be re-read:</p>
+<ul>
+<li>Paymento's TRON checkout asks the payer to connect a wallet before paying — visible in the checkout itself.</li>
+<li>NoncePay and Suawave carry a 10 USDT minimum transfer in their terms; a smaller remainder does not reach the recipient.</li>
+<li>PayLink USDT works as a live generator, but there is no status tracking behind the link — no record, no states to read back.</li>
+<li>Plisio suspended both receiving and payouts around 6–8 November 2026 after a hot-wallet drain; the notice was still displayed on 10 November 2026 (<a href="plisio-hot-wallet-drain.html">the note on this mirror</a>).</li>
+<li>This build: the invoice card at <code>?mode=admin</code> creates an invoice with no account and no API keys, and the invoice page tracks the payment status on its own.</li>
+</ul>
+<p class="small">Not checked, stated plainly:</p>
+<ul>
+<li>No payment was made through any service on this page, including this build — nothing below is a transaction that was observed.</li>
+<li>This build has no published real payout hash yet; the slot is reserved on <a href="real-transactions.html">real transactions</a>.</li>
+<li>KYC at payout (as opposed to KYC at signup) is unverified on every service listed, including this one.</li>
+</ul>
+</div>
+
+<h2>The classifier</h2>
+<table>
+<tr><th>Gateway</th><th>Claimed</th><th>Provable</th><th>Where this build differs</th></tr>
+<tr>
+<td><strong>Paymento</strong></td>
+<td>Direct settlement on TRON, non-custodial.</td>
+<td>The TRON checkout requires the payer to connect a wallet; the 0.5 % fee is published. Non-custody itself has no public confirmation.</td>
+<td>Connecting a wallet here is optional — a plain transfer to the printed address settles the same invoice, and nothing is signed.</td>
+</tr>
+<tr>
+<td><strong>NoncePay</strong></td>
+<td>Fiat-quoted links with forwarding through an intermediary.</td>
+<td>A 10 USDT minimum transfer in its terms. A small top-up — the kind an exchange produces after its own withdrawal fee — never arrives.</td>
+<td>No per-transfer minimum is documented; the 1 USDT floor applies to the invoice amount, and a remainder tops up rather than vanishing.</td>
+</tr>
+<tr>
+<td><strong>Suawave</strong></td>
+<td>Forwarding gateway with statuses.</td>
+<td>The same 10 USDT minimum transfer in its terms.</td>
+<td>Same as above: small transfers land instead of being dropped; the amount stays fixed in USDT.</td>
+</tr>
+<tr>
+<td><strong>PayLink USDT</strong></td>
+<td>A live payment-link generator, no signup.</td>
+<td>The page is live and generates links; there is no status tracking behind them — no record, no states, nothing to read back after the transfer.</td>
+<td>The link here carries a record: states, a four-hour expiry, and automatic tracking on the invoice page. The trade-off: settlement passes through the operator, and payout is a separate manual step.</td>
+</tr>
+<tr>
+<td><strong>Plisio</strong></td>
+<td>A full processing company with custody.</td>
+<td>Receiving and payouts were suspended around 6–8 November 2026 after a hot-wallet drain; the notice was still displayed on 10 November 2026. Custody is exactly the exposure a hot-wallet drain hits.</td>
+<td>On the receiving path the payer sends straight to the printed address — no hot-wallet balance of the gateway's own sits between receipt and payment.</td>
+</tr>
+<tr>
+<td><strong>This build</strong><br><span class="small">Heleket-compatible legacy</span></td>
+<td>An invoice without an account or API keys at <code>?mode=admin</code>; automatic payment tracking on the invoice page.</td>
+<td>The card itself is the check: open the entry, name an amount, the invoice appears — no signup form and no key anywhere in the path. Status changes on the page on its own as the payment lands. A real payout hash is not published yet.</td>
+<td>—</td>
+</tr>
+</table>
+
+<h2>How to read the two columns</h2>
+<p>"Claimed" is the story on the front page. "Provable" is what survives when the front page is closed and a reader goes looking: a checkout that can be opened, terms that can be re-read, a notice with dates, a card that answers without an account. Where a claim has no public place to be re-read — Paymento's non-custody across every wallet mode, for instance — it stays out of the right-hand column. That is a statement about evidence, not about honesty.</p>
+
+<h2>The one check worth a minute</h2>
+<p>Of the services above, this build is the one where the core claim can be exercised rather than believed: the invoice card at <a href="https://heleket-invoice-archive.net/?mode=admin">?mode=admin</a> creates an invoice with no account and no keys. What that check does not cover is settlement and payout — those stay manual, and the evidence for them is the two-hash format described on <a href="payment-vs-payout.html">payment vs payout</a>, awaiting a first funded pass.</p>
+
+<p class="small">Neighbouring pages: <a href="compare.html">one scenario, five gateways</a> (fee arithmetic and break-even), <a href="usdt-invoices-webhooks-no-signup.html">the two traps of intermediary gateways</a>, <a href="plisio-hot-wallet-drain.html">the Plisio November 2026 note</a>, <a href="alternatives.html">every alternative family on one page</a>.</p>
+</body>
+</html>
