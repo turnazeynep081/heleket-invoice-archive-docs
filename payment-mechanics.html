@@ -23,6 +23,9 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <h1>How the settlement works</h1>
 <p>Two parties are involved after the invoice opens: the payer's wallet and the gateway. Everything below follows from that, and the first consequence is that <strong>a plain transfer is enough</strong>.</p>
 
+<h2>What the approve does not fix</h2>
+<p><code>approve</code> binds a spender and a ceiling — it does <b>not</b> name the final recipient: the spender chooses the destination inside the later <code>transferFrom</code>. Three things close the gap in practice: the spender field equals the address printed on the card, the ceiling equals the invoice amount, and the resulting <code>transferFrom</code> is read in the explorer afterwards with the <b>To</b> field checked. The four-hour expiry does not revoke a granted allowance — it persists until used or reset.</p>
+
 <h2>Plain transfer — the short path</h2>
 <p>The address on the card is an ordinary TRC-20 address. It can be pasted into any wallet, exchanged by QR, or sent from an exchange's withdrawal form. A plain <code>transfer</code> to it settles the invoice the same way the card does, and the payer never connects a wallet to the site.</p>
 

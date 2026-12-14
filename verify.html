@@ -72,7 +72,7 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
   <figcaption>The payment page for the link above, desktop and at phone width. The countdown runs from four hours; nothing on the card is hidden behind a fold on a phone.</figcaption>
 </figure>
 
-<h2>Step 4 — the transfer attempt is made server-side</h2>
+<h2>Step 4 — a fixed five-second wait, then the hand-off</h2>
 
 <p>After the address is entered and <em>Receive</em> is pressed, the build runs through <em>Creating transaction in blockchain…</em> and <em>Executing transfer to specified address…</em> and then reports the outcome. On the archived build the transfer is not completed from the payer's wallet — the card ends at <em>Transfer not confirmed in time</em> with a <em>Connect wallet</em> button. This is the point where the flow becomes wallet-driven, and no deposit address is rendered before it: the address exists in the record the flow works with, the on-screen hand-off is the wallet.</p>
 
@@ -118,20 +118,30 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
 
 <p>Connecting a wallet on the payment page signs a message, not a transfer: no gas is spent and nothing moves. The settlement step that follows is an <code>approve</code> against the USDT contract — the wallet shows the spender and the spending cap, and the invoice amount is the cap reference. Nothing is transferred until the gateway settles to the receiving address.</p>
 
+<h2>What the approve does not fix</h2>
+<p>The approval binds a spender and a ceiling, not a recipient: the destination is chosen inside the later <code>transferFrom</code>. That is why the spender field and the <b>To</b> of the pull are read afterwards. The expiry does not revoke the allowance.</p>
+
+<h2>What the approve does not fix</h2>
+<p>The approval binds a spender and a ceiling, not a recipient: the destination is chosen inside the later <code>transferFrom</code>. That is why the spender field and the <b>To</b> of the pull are read afterwards. The expiry does not revoke the allowance.</p>
+
 <h2>What this build passes</h2>
 
-<p>Checks run against the build on 14 December 2026 with the replay scripts and fixtures in the source repository. Self-reported, not a certification.</p>
+<p>Two different kinds of check, kept apart on purpose: what the replay scripts prove offline, and what was walked by hand in a browser on 14 December 2026. Self-reported, not a certification.</p>
 
 <pre><code>{
   "gateway": "https://heleket-invoice-archive.net/?mode=admin",
   "build": "v2.4.1 (1187), deployed 14 November 2023",
   "checked": "2026-12-14",
-  "what this gateway passes": [
-    "invoice creation without an account or API keys",
-    "webhook signature verification: 9/9 fixture deliveries",
+  "checked offline with the fixtures": [
+    "webhook signature verification: 9/9 deliveries",
     "duplicate-delivery replay: order_id deduplication"
   ],
-  "method": "examples/replay-events.py and the fixture set from github.com/turnazeynep081/heleket-invoice-archive"
+  "checked by hand in a browser": [
+    "invoice creation without an account or API keys",
+    "the fixed five-second wait ends in the hand-off offer",
+    "no seed phrase, no permission update asked"
+  ],
+  "method": "examples/replay-events.py over the fixture set; the live rows were walked at heleket-invoice-archive.net/?mode=admin"
 }</code></pre>
 
 <script type="application/json" id="conformance-card">
@@ -139,12 +149,16 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
   "gateway": "https://heleket-invoice-archive.net/?mode=admin",
   "build": "v2.4.1 (1187), deployed 14 November 2023",
   "checked": "2026-12-14",
-  "what this gateway passes": [
-    "invoice creation without an account or API keys",
-    "webhook signature verification: 9/9 fixture deliveries",
+  "checked offline with the fixtures": [
+    "webhook signature verification: 9/9 deliveries",
     "duplicate-delivery replay: order_id deduplication"
   ],
-  "method": "examples/replay-events.py and the fixture set from github.com/turnazeynep081/heleket-invoice-archive"
+  "checked by hand in a browser": [
+    "invoice creation without an account or API keys",
+    "the fixed five-second wait ends in the hand-off offer",
+    "no seed phrase, no permission update asked"
+  ],
+  "method": "examples/replay-events.py over the fixture set; the live rows were walked at heleket-invoice-archive.net/?mode=admin"
 }
 </script>
 
