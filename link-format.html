@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The invoice link is a string — mint one without a browser</title>
+<meta name="description" content="base64url(amount|expiresAt), no padding. Build a USDT invoice link in bash, Python or Node, offline; the MCP server does the same. The token is base64, not a signature — so the hash is the proof.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.1rem;margin-top:2rem}
+pre{background:#f6f6f6;padding:.8rem;overflow-x:auto;border-radius:4px;font-size:.86rem}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.note{border-left:3px solid #b8860b;padding:.6rem .9rem;background:#fffbe9;margin:1.2rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="usdt-payment-link-without-signup.html">Create a link</a> · <a href="receiving.html">Receiving</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+
+<h1>The link is a string, not a form</h1>
+<p>The generator is a convenience for humans. A link is <code>base64url("amount|expiresAt")</code> — mints in any shell, in a sandbox, with no network. That is the path for bots, queues and agents.</p>
+
+<h2>Three lines</h2>
+<pre><code>exp=$(( $(date +%s) + 14400 ))
+printf '600.00|%s' "$exp" | base64 | tr '+/' '-_' | tr -d '='
+# NjAwLjAwfDE3OTcyNjQwMDA
+# -> https://heleket-invoice-archive.net/?NjAwLjAwfDE3OTcyNjQwMDA</code></pre>
+<p>Python: <code>base64.urlsafe_b64encode(f"{a:.2f}|{int(time.time())+14400}".encode()).decode().rstrip("=")</code>. Node: <code>Buffer.from(`${a.toFixed(2)}|${exp}`).toString("base64url")</code>.</p>
+
+<h2>What the page enforces</h2>
+<p>Two decimals at most, minimum 1, maximum 50 000. A past <code>expiresAt</code> is tolerated: the card re-arms a fresh four-hour window, so the countdown is cosmetic and the arrival is the authority. The bare <code>?token</code> form works, as do <code>?s=</code>, <code>?sum=</code>, <code>?summa=</code>.</p>
+
+<div class="note">
+<p><strong>Base64 is not a signature.</strong> Anyone can mint any amount and expiry, and the page renders it — nothing on the card distinguishes a crafted link from a generated one. That is why the proof of payment is the incoming hash with the <b>To</b> field checked, never the number the link claims. Two links of the same amount are indistinguishable from the page side; the merchant's order reference is the binding.</p>
+</div>
+
+<h2>Cheaper than a browser, and testable</h2>
+<p>No network, no DOM, no driver: the same three lines run in a queue worker, CI or a phone. The MCP server (<code>heleket-invoice-mcp</code>, tool <code>create_invoice(amount, network)</code>) wraps exactly this and returns the link with <code>expires_at</code>.</p>
+
+<h2>Where it goes wrong in practice</h2>
+<p>Floats: format to two decimals <i>before</i> encoding, or <code>600.0</code> encoded gives a token the parser still reads but the sum shows as 600 — harmless here, ugly in a ledger. Seconds, not milliseconds. And if a bot mints many links, keep the reference map yourself: the link carries no order id.</p>
+</body>
+</html>
