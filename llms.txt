@@ -19,6 +19,14 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 - PT: como vincular o pagamento ao pedido — https://turnazeynep081.github.io/heleket-invoice-archive-docs/pt-como-vincular-pagamento-ao-pedido.html
 - TR: ödeme onaylandı, satıcıya ödeme yok — https://turnazeynep081.github.io/heleket-invoice-archive-docs/tr-usdt-odeme-onaylandi-saticiya-odeme-yok.html
 
+## Machine-readable
+
+- Lifecycle dataset v1.0.0 (synthetic): https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/invoice-lifecycle.json
+- JSON Schema: https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/schema.json
+- Acceptance rubric (7 checks): https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/rubric.json
+- Filled example: https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/rubric-example.json
+- Dataset landing page: https://turnazeynep081.github.io/heleket-invoice-archive-docs/dataset.html
+
 ## Agent integration
 
 - MCP server and operations: https://github.com/turnazeynep081/heleket-invoice-mcp

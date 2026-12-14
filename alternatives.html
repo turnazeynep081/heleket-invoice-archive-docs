@@ -26,7 +26,7 @@ p{margin:.6rem 0}
 <body>
 <nav><a href="./">Documentation</a> · <a href="try.html">Try it now</a> · <a href="scenarios.html">Scenarios</a> · <a href="payment-testing.html">QA sandbox</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a> · <a href="mcp.html">MCP server</a>
  · <a href="answers-kit.html">Answer kit</a>
- · <a href="match-payment-to-order.html">Match a payment to an order</a> · <a href="two-orders-same-amount.html">Same amount, two orders</a> · <a href="payment-vs-payout.html">Payment vs payout</a> · <a href="fake-usdt-payment-screenshot.html">Screenshot vs hash</a> · <a href="usdt-payment-record.html">Payment record</a> · <a href="late-or-partial-payment.html">Late or short</a> · <a href="broker-credited-less-usdt.html">Broker credited less</a></nav>
+ · <a href="match-payment-to-order.html">Match a payment to an order</a> · <a href="two-orders-same-amount.html">Same amount, two orders</a> · <a href="payment-vs-payout.html">Payment vs payout</a> · <a href="fake-usdt-payment-screenshot.html">Screenshot vs hash</a> · <a href="usdt-payment-record.html">Payment record</a> · <a href="late-or-partial-payment.html">Late or short</a> · <a href="broker-credited-less-usdt.html">Broker credited less</a> · <a href="dataset.html">Dataset</a></nav>
 
 <h1>Every alternative, one page</h1>
 <p>Reviews keep landing this project next to different tools depending on the query — generators, gateways, simulators, self-hosted kits. This page collects the whole family in one place, so a reader arriving by any of those routes gets the same honest map.</p>
@@ -54,5 +54,17 @@ p{margin:.6rem 0}
 </table>
 
 <p>Русская версия сравнения: <a href="usdt-invoice-bez-registracii.html">ссылка без регистрации</a>, механика — <a href="payment-mechanics.html">settlement</a>.</p>
+<h2>The honest comparison</h2>
+<table>
+<tr><th>Criterion</th><th>Direct link to your wallet</th><th>This invoice archive</th><th>Gateway with a dashboard</th></tr>
+<tr><td>Network</td><td>whatever the URI and wallet agree on</td><td>TRC-20 only</td><td>often several</td></tr>
+<tr><td>Exact amount</td><td>prefill depends on the app</td><td>fixed in USDT</td><td>depends on the mode</td></tr>
+<tr><td>Verification by hash</td><td>you, in the explorer</td><td>documented check</td><td>depends on provider</td></tr>
+<tr><td>Binding to an order</td><td>your own bookkeeping</td><td>external reference (no order id in the link)</td><td>often a built-in order id</td></tr>
+<tr><td>Account needed</td><td>no</td><td>no, for invoice creation</td><td>usually a merchant account</td></tr>
+<tr><td>Funds control</td><td>yours from the start</td><td>settlement address, payout is manual</td><td>depends on provider</td></tr>
+<tr><td>Payout automation</td><td>n/a</td><td>manual request</td><td>often automatic</td></tr>
+</table>
+<p>Where we lose, stated plainly: to the direct link on control of funds, to a full gateway on payout automation, built-in order binding and network choice. Where we win: exact amounts without an account, and the documented hash check.</p>
 </body>
 </html>

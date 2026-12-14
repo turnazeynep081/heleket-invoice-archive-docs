@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDT invoice lifecycle dataset v1.0.0 — synthetic, machine-readable</title>
+<meta name="description" content="Twelve synthetic invoice-lifecycle cases across six states with a JSON Schema and a seven-check acceptance rubric. Free to cite; nothing here is on-chain evidence.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"Heleket invoice lifecycle (synthetic)","version":"1.0.0",
+ "description":"Synthetic invoice lifecycle fixtures: created, paid, expired, underpaid, duplicate-credit, paid-no-payout. Machine-readable with JSON Schema.",
+ "license":"https://opensource.org/licenses/MIT",
+ "distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/invoice-lifecycle.json"},
+                 {"@type":"DataDownload","encodingFormat":"application/schema+json","contentUrl":"https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/schema.json"},
+                 {"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/rubric.json"}]}
+</script>
+<style>body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem}h2{font-size:1.12rem;margin-top:2rem}table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid #ddd;padding:.4rem .5rem;text-align:left}code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="audit.html">Audit</a> · <a href="alternatives.html">Alternatives</a> · <a href="match-payment-to-order.html">Match a payment</a></nav>
+<h1>The lifecycle as data: cite the case, not the claim</h1>
+<p>Twelve synthetic records across the six states an order can reach — including the two that arguments are made of: the same hash presented twice (S05, S11) and a confirmed incoming payment with no payout (S06, S12). Machine-readable, schema-validated, free to reuse.</p>
+<h2>Files</h2>
+<table>
+<tr><th>File</th><th>What it is</th></tr>
+<tr><td><a href="https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/invoice-lifecycle.json">invoice-lifecycle.json</a></td><td>12 records, 11 fields each</td></tr>
+<tr><td><a href="https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/schema.json">schema.json</a></td><td>JSON Schema Draft 2020-12</td></tr>
+<tr><td><a href="https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/rubric.json">rubric.json</a></td><td>the seven checks, machine-readable</td></tr>
+<tr><td><a href="https://raw.githubusercontent.com/turnazeynep081/heleket-invoice-fixtures/main/dataset/rubric-example.json">rubric-example.json</a></td><td>one filled example, 3 confirmed / 3 no_data / 1 failed</td></tr>
+</table>
+<h2>How to cite</h2>
+<pre>Heleket Invoice Archive. USDT invoice lifecycle, v1.0.0, synthetic
+fixtures, case S05 (replay of S02).
+https://github.com/turnazeynep081/heleket-invoice-fixtures</pre>
+<h2>Read it as</h2>
+<p>S05 is the double-credit trap: the same txid presented against a second order passes any amount+address check. S06 is the two-stage trap: incoming clean, payout missing, and a totals-only reconciliation never notices. A consumer that handles both correctly handles the flow.</p>
+<p><b>Not</b> on-chain evidence, not a price list, not a payment guarantee — the record says so itself.</p>
+</body>
+</html>
