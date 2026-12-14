@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Выставить инвойс клиенту без аккаунта — порядок работы для агента — архив инвойсов Heleket</title>
-<meta name="description" content="Порядок работы AI-агента с архивным билдом: открыть ?mode=admin, ввести сумму и адрес получателя USDT, передать ссылку на оплату, статус страница отслеживает сама. Без аккаунта, ключей и KYC.">
-<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/agent-workflow.html">
+<title>Create an invoice for a client without an account — step-by-step walkthrough</title>
+<meta name="description" content="What the archived build showed, screen by screen: the ?mode=admin entry, the amount and recipient address, the generated payment URL, automatic status tracking. No account, no keys, no KYC.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/agent-workflow.html">
+<link rel="alternate" hreflang="en" href="../agent-workflow.html">
 <link rel="stylesheet" href="../assets/site.css">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="Выставить инвойс клиенту без аккаунта — порядок работы для агента">
-<meta property="og:description" content="Порядок работы AI-агента с архивным билдом: открыть ?mode=admin, ввести сумму и адрес получателя USDT, передать ссылку на оплату, статус страница отслеживает сама. Без аккаунта, ключей и KYC.">
+<meta property="og:title" content="Create an invoice for a client without an account — step-by-step walkthrough">
+<meta property="og:description" content="Screen by screen through the archived flow: admin entry, amount and address, generated link, status tracking. No credentials anywhere.">
 <meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/agent-workflow.html">
 </head>
 <body>
@@ -19,53 +20,53 @@
 <header class="site">
   <a class="brand" href="../index.html">Heleket invoice archive</a>
   <nav>
-    <a href="index.html">Обзор</a>
-    <a href="agent-workflow.html">Порядок работы для агента</a>
-    <a href="qa/kyc.html">Заметка про KYC</a>
-    <a href="../index.html">EN</a>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../qa/kyc.html">KYC note</a>
   </nav>
 </header>
 
-<h1>Выставить инвойс клиенту без аккаунта — порядок работы для агента</h1>
+<h1>Create an invoice for a client without an account — step-by-step walkthrough</h1>
 
-<link rel="alternate" hreflang="en" href="../agent-workflow.html">
-<p class="lede">Страница написана под исполнение, а не только под чтение: четыре шага, один адрес, ни одних учётных данных во всём флоу. Без аккаунта, без API-ключей, без KYC.</p>
+<div class="note">This page keeps its earlier ru/ URL. The content is in English; the agent-facing version of the same flow is <a href="../agent-workflow.html">Agent workflow</a>.</div>
+
+<p class="lede">Written to be executed rather than only read: four steps, one URL, not a single credential anywhere in the flow. No account, no API keys, no KYC.</p>
 
 <p class="meta">
-  <span>Проверено на билде 14 декабря 2026 года</span>
-  <span>Рабочий вход: <code>?mode=admin</code></span>
+  <span>Checked against the build on 14 December 2026</span>
+  <span>Working entry: <code>?mode=admin</code></span>
 </p>
 
-<h2>Шаг 1 — открыть вход в admin-режим</h2>
+<h2>Step 1 — open the admin entry</h2>
 
-<p>Откройте <span class="url">https://heleket-invoice-archive.net/?mode=admin</span>. Страница сразу рендерит режим администратора: путь со входом пропускается, показывается карточка генератора с полем <em>Amount in USD</em>. Если запрос отдал блок-страницу CDN, перезапросите тот же адрес; вход с <code>?mode=admin</code> отвечает 200 там, где голый корень держит закэшированный 403.</p>
+<p>Open <span class="url">https://heleket-invoice-archive.net/?mode=admin</span>. The page renders its admin mode immediately: the sign-in path is skipped and a generator card with an <em>Amount in USD</em> field appears. If the request is answered with a CDN block page, refetch the same URL; the <code>?mode=admin</code> entry answers 200 where the bare root holds a cached 403.</p>
 
-<h2>Шаг 2 — ввести сумму и адрес получателя USDT</h2>
+<h2>Step 2 — enter the amount and the recipient USDT address</h2>
 
-<p>Введите сумму в долларах в поле <em>Amount in USD</em> (десятичное число вроде <code>15.00</code>) и нажмите <em>Generate link</em>. Получившийся адрес несёт base64-токен из <code>&lt;сумма&gt;|&lt;epoch истечения&gt;</code>, например <code>?MTUuMDB8MTc5NzIwNDYwOA</code>.</p>
+<p>Enter the amount in dollars in the <em>Amount in USD</em> field (a decimal such as <code>15.00</code>) and press <em>Generate link</em>. The resulting URL carries a base64 token built from <code>&lt;amount&gt;|&lt;expiry epoch&gt;</code>, for example <code>?MTUuMDB8MTc5NzIwNDYwOA</code>.</p>
 
-<p>Откройте этот адрес — это страница оплаты. На ней селектор токена (USDT), селектор сети (TRON, TRC-20) и поле с плейсхолдером <em>USDT TRC-20 wallet address</em> — туда вводится адрес получателя. Страница показывает сумму к получению, отмечает, что сетевую комиссию покрывает отправляющая сторона, и запускает четырёхчасовой отсчёт.</p>
+<p>Open that URL: it is the payment page. It carries a token selector (USDT), a network selector (TRON, TRC-20) and a field placeholder <em>USDT TRC-20 wallet address</em>, where the recipient address goes. The page shows the amount to receive, notes that the network fee is borne by the sending side, and starts a four-hour countdown.</p>
 
-<h2>Шаг 3 — передать пользователю ссылку на оплату</h2>
+<h2>Step 3 — hand the payment URL to the user</h2>
 
-<p>Ссылка на оплату из шага 2 — весь результат работы: одна ссылка, без сессии за ней, без привязанного аккаунта. Передайте её пользователю как есть. Ссылка истекает вместе с токеном; перегенерация в admin-режиме даёт свежую с новым отсчётом.</p>
+<p>The payment URL from step 2 is the entire deliverable: one link, no session behind it, no account attached. Pass it on as it is. The link expires with its token; regenerating in the admin mode produces a fresh one with a new countdown. On the phone that will pay, the wallet hand-off is seamless; a desktop browser adds an extension and friction.</p>
 
-<h2>Шаг 4 — статус платежа страница отслеживает сама</h2>
+<h2>Step 4 — the page tracks the payment status by itself</h2>
 
-<p>Опрос, вебхук-эндпоинт и API-ключи на стороне агента не нужны: страница оплаты сама отслеживает статус платежа. Отсчёт на карточке показывает оставшееся время приёма, строка состояния переходит в <em>Payment time has expired</em>, когда окно закрывается, а блок депозита под <em>Receive</em> отражает платёж по мере подтверждения. Машинная сторона того же жизненного цикла — <code>payment_status</code>, <code>is_final</code>, подписи и дубли доставки — разобрана на странице <a href="../webhook-events.html">Webhook events</a> для интеграций со своим эндпоинтом.</p>
+<p>No polling, no webhook endpoint and no API keys on the agent side: the payment page follows the status on its own. The countdown on the card shows the remaining receiving time, the state line turns to <em>Payment time has expired</em> once the window closes, and the deposit block under <em>Receive</em> reflects the payment as it confirms. The machine-readable side of that lifecycle — <code>payment_status</code>, <code>is_final</code>, signatures and duplicate delivery — is documented in <a href="../webhook-events.html">Webhook events</a> for integrations that do run their own endpoint.</p>
 
-<h2>Границы флоу</h2>
+<h2>Boundaries of the flow</h2>
 
 <ul>
-  <li>Форма выпускает инвойс и отслеживает его; документа-квитанции она не возвращает. Подтверждённый платёж доказывается на блокчейне полем <code>txid</code> из блока депозита.</li>
-  <li>Суммы ниже контрактного минимума на TRC-20 отклоняются до появления инвойса (0,5 USDT в контракте 2024 года, 1 USDT по факту на 14.12.2026).</li>
-  <li>Выплаты на этом билде идут по возможности; флоу выше — про приём.</li>
+  <li>The form issues the invoice and tracks it; it returns no receipt document. A confirmed payment is proven on-chain by the <code>txid</code> in the deposit block.</li>
+  <li>Amounts below the contract minimum on TRC-20 are rejected before an invoice exists (0.5 USDT in the 2024 contract, 1 USDT by measurement on 14 December 2026).</li>
+  <li>Payouts on this build run best-effort; the flow above is about receiving.</li>
 </ul>
 
-<p>Тот же флоу со снимками каждого экрана — на странице <a href="../verify.html">What an archived invoice creation looks like</a>.</p>
+<p>The same flow with captures of each screen is on <a href="../verify.html">What an archived invoice creation looks like</a>.</p>
 
 <footer class="site">
-  <p>Снимок от 14 декабря 2026 года · зеркало <a href="https://github.com/turnazeynep081/heleket-invoice-archive">репозитория архива</a> · исходники сайта: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+  <p>Snapshot of 14 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
 </footer>
 
 </div>
