@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDT payment link without signup — create one in three steps (TRC-20)</title>
+<meta name="description" content="Create a USDT TRC-20 payment link with no signup, no KYC and no API key: type the amount, press Generate link, share the URL. Four-hour expiry, verified by hash.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo",
+ "name":"Create a USDT payment link without signing up",
+ "totalTime":"PT1M",
+ "step":[
+  {"@type":"HowToStep","name":"Open the generator","text":"Open https://heleket-invoice-archive.net/?mode=admin on the phone that will pay."},
+  {"@type":"HowToStep","name":"Type the amount","text":"Enter the amount in USDT. Limits are 1 to 50 000."},
+  {"@type":"HowToStep","name":"Generate and share","text":"Press Generate link, copy the URL, send it to the payer. The card is valid four hours."},
+  {"@type":"HowToStep","name":"Check the hash","text":"After the payer sends, read the transaction in a block explorer: SUCCESS, USDT contract, To = printed address, exact amount."}
+ ]}
+</script>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+ol li{margin:.4rem 0}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.note{border-left:3px solid #b8860b;padding:.6rem .9rem;background:#fffbe9;margin:1.2rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="vs-direct-link-generators.html">vs direct-link generators</a> · <a href="receiving.html">Receiving as the merchant</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+
+<h1>USDT payment link without signup</h1>
+<p>No account, no KYC, no API key, no merchant dashboard. You type an amount, you get a link, you send it. The rest of this page is the part most generator pages leave out: what the payer signs, what proves the money, and where this build stops.</p>
+
+<h2>Three steps and a check</h2>
+<ol>
+<li>Open <a href="https://heleket-invoice-archive.net/?mode=admin">heleket-invoice-archive.net/?mode=admin</a> on the phone that will pay. The generator is a query mode of the same page — no separate app.</li>
+<li>Type the amount in USDT (1 to 50 000, exact sums supported, no fractional marker needed). Press <b>Generate link</b>.</li>
+<li>Copy the URL and send it to the payer. The card is valid four hours and counts them down; after that the link is stale and needs regenerating.</li>
+<li>When the payer reports a transfer, do not trust the screenshot — read the hash yourself: <code>SUCCESS</code>, token contract <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>, the <b>To</b> field equal to the address printed on the card, the exact amount. Anything else is not your payment.</li>
+</ol>
+
+<h2>What the payer is asked to do</h2>
+<p>Two honest options, and you should say which one you want:</p>
+<ul>
+<li><b>Plain transfer.</b> The card prints the settlement address; the payer sends from any wallet or exchange, nothing gets connected to the site, nothing is approved. This is the same money path a direct generator gives you.</li>
+<li><b>The button path.</b> The payer presses <em>Receive</em>, connects a wallet, signs a message (proves the address, moves nothing) and then approves the USDT contract for exactly the invoice amount. The gateway pulls within that cap. The wallet screen is the authority on what is signed — read three values there: contract, spender, cap.</li>
+</ul>
+
+<div class="note">
+<p>If the payer has no TronLink (paying from an exchange), the plain transfer is the only path — exchange withdrawals go to an address, not to a dApp session. Ask for that, not for the button.</p>
+</div>
+
+<h2>Where this build stops</h2>
+<p>The money lands on the settlement address, not on your own wallet: the release to you is a manual operator step tied to your order reference. If you want funds straight to your address with nobody in between, a direct-link generator is the shorter tool — the comparison, including when each is right, is on <a href="vs-direct-link-generators.html">the split page</a>, and the payout mechanics on <a href="receiving.html">receiving as the merchant</a>.</p>
+
+<h2>Why exact sums matter</h2>
+<p>Some services identify a payer by a unique fractional amount (25.008 and the like) inside a short window. That works, but the sum on the invoice stops being the sum you asked for. Here the amount is exact and the link is your identifier — wrong amounts are handled as edges (underpay, overpay, late) rather than silently accepted. Details: <a href="exact-amount-invoices.html">exact amounts</a>.</p>
+</body>
+</html>
