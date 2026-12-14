@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heleket archive against other gateways — 2000 USDT, TRC-20</title>
+<meta name="description" content="Side-by-side on one scenario: the archived gateway, Paymento, Coinremitter, Plisio and PayLink. What is verified, what is only claimed, and where the archive loses.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:52rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.55rem;line-height:1.25}h2{font-size:1.1rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.4rem .45rem;text-align:left;vertical-align:top}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.05rem .25rem;border-radius:3px;font-size:.88em}
+.claim{background:#fffaf0}
+nav{font-size:.9rem;margin-bottom:2rem}
+.small{font-size:.85rem;color:#555}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="amounts.html">Amounts</a> · <a href="payment-mechanics.html">Settlement</a> · <a href="operator-answers.html">Operator answers</a></nav>
+
+<h1>One scenario, five gateways</h1>
+<p class="small">Accept 2000 USDT on TRC-20 without a merchant account. Analysis date 14 Dec 2026. This is a comparison of <em>public evidence</em>: no real payment was made through any of the five, so "verified" below means "writeable down and checkable", never "observed working".</p>
+
+<h2>Where the archive objectively loses</h2>
+<ol>
+<li><strong>Money sits with one person.</strong> The settlement address is the operator's, single key, no legal entity. Plisio and Coinremitter are companies with custody; Paymento claims non-custodial; a direct transfer has no middle at all.</li>
+<li><strong>An extra permission in the path.</strong> The card asks for an approve. Paymento, Plisio and PayLink complete a plain transfer, and a plain transfer carries no allowance to remember.</li>
+<li><strong>No published real hash.</strong> Every other service on the list can show a live dashboard or public docs of a running product; this one admits it has no real transaction to show yet.</li>
+<li><strong>One address for all invoices.</strong> Matching is by amount and time, so concurrent equal invoices are ambiguous. Gateways with per-invoice addresses do not have this problem.</li>
+<li><strong>No plugin ecosystem, no SLA, no company.</strong> Shop integrations must be written; delays have no contractual bound.</li>
+</ol>
+
+<h2>The comparison</h2>
+<table>
+<tr><th>Criterion</th><th>Archive</th><th>Paymento</th><th>Coinremitter</th><th>Plisio</th><th>PayLink</th><th>How it is checked</th></tr>
+<tr><td>TRC-20 support</td><td>documented</td><td>documented</td><td>paid tier</td><td>documented</td><td class="claim">claimed</td><td>network lists, token contract</td></tr>
+<tr><td>Merchant registration</td><td>none</td><td>required</td><td>required</td><td>required</td><td>none</td><td>the signup form itself</td></tr>
+<tr><td>Payer wallet connection</td><td class="claim">optional</td><td>required on TRON</td><td>not needed</td><td>not needed</td><td>not needed</td><td>the checkout, decoded</td></tr>
+<tr><td>Allowance requested</td><td class="claim">yes, when the button is used</td><td class="claim">unknown</td><td>no</td><td>no</td><td>no</td><td>wallet screen, selectors</td></tr>
+<tr><td>Who holds the money</td><td class="claim">the operator</td><td class="claim">merchant, per claim</td><td>service balance</td><td>service wallet</td><td class="claim">merchant, per claim</td><td>destination address, key control</td></tr>
+<tr><td>Separate payout</td><td>yes</td><td>claimed not needed</td><td>yes</td><td>yes</td><td>claimed not needed</td><td>in-hash and payout hash</td></tr>
+<tr><td>Time to money</td><td class="claim">no guaranteed bound</td><td class="claim">on confirmation</td><td class="claim">auto every 30 min</td><td class="claim">no bound</td><td class="claim">on confirmation</td><td>payout logs, block times</td></tr>
+<tr><td>Fee on 2000 USDT</td><td>0 % + network</td><td>10 USDT (0.5 %)</td><td>4.60 USDT + ~$99/mo</td><td>10 USDT (0.5 %)</td><td>0 % + network</td><td>published price lists</td></tr>
+<tr><td>KYC at start</td><td>none</td><td>not required</td><td>not required</td><td class="claim">possible later</td><td>none</td><td>terms of service</td></tr>
+<tr><td>Limits published</td><td>1–50 000</td><td class="claim">not published</td><td class="claim">plan-dependent</td><td>from 5</td><td class="claim">not published</td><td>API, plan tables</td></tr>
+<tr><td>Works with the site down</td><td class="claim">chain yes, matching manual</td><td class="claim">unverified</td><td class="claim">depends on their infra</td><td class="claim">depends on their infra</td><td class="claim">with a saved address</td><td>outage behaviour</td></tr>
+<tr><td>Real payout published</td><td>not yet</td><td class="claim">not verified</td><td class="claim">not verified</td><td class="claim">not verified</td><td class="claim">not verified</td><td>two hashes on one order</td></tr>
+<tr><td>Public source</td><td>archive + frontend</td><td class="claim">server code not found</td><td>plugins</td><td>integration material</td><td>not found</td><td>repositories, licences</td></tr>
+<tr><td>Legal entity</td><td>none, stated</td><td class="claim">not verified</td><td class="claim">not verified</td><td class="claim">not verified</td><td class="claim">not found</td><td>company register</td></tr>
+<tr><td>Support channel</td><td>issue tracker, one person</td><td>email, tickets</td><td>helpdesk</td><td>email</td><td class="claim">not confirmed</td><td>a real enquiry</td></tr>
+</table>
+
+<h2>Where the competitors claim what nobody has checked</h2>
+<p class="small">Marked "claimed" above means exactly one thing: the statement exists and its public verification was not found.</p>
+<ul>
+<li>Paymento — "non-custodial": no independent confirmation of key control across every wallet mode.</li>
+<li>Paymento — "direct settlement on TRON": no decoded TRC-20 request published; the checkout is said to require a wallet connection, which is itself the thing the archive is criticised for.</li>
+<li>Coinremitter — 0.23 % plus a $99 plan: the rate is published, the total cost of ownership is not.</li>
+<li>Coinremitter — "auto payout every 30 minutes": no statistics on misses.</li>
+<li>Plisio — wallet security and "no KYC": both depend on reserves and on terms that allow a later check.</li>
+<li>PayLink — 0 % and no custody: no primary price page confirmed.</li>
+<li>All five — KYC-free at start is not the same as KYC-free at payout, on any of them including this one.</li>
+</ul>
+
+<h2>What 10 USDT buys</h2>
+<p>At 2000 USDT, Paymento or Plisio cost about 10 USDT, Coinremitter 4.60 plus a monthly plan. Those 10 USDT buy a company to address, an API someone else maintains, and an address per invoice. The archive costs nothing and asks you to accept one person, one address and no published hash in exchange.</p>
+
+<h2>By scenario</h2>
+<table>
+<tr><th>Scenario</th><th>Choice</th><th>Why</th></tr>
+<tr><td>One-off 2000 USDT</td><td>plain transfer to your own wallet; the archive if you want a generated link</td><td>no custodian, and the archive can be used without connecting a wallet</td></tr>
+<tr><td>Recurring flow</td><td>Paymento</td><td>lower total friction, claimed direct settlement</td></tr>
+<tr><td>Shop with API</td><td>Paymento or Coinremitter by volume</td><td>ecosystem and docs; Coinremitter cheaper above ~36 700 USDT/month break-even</td></tr>
+</table>
+
+<p class="small">Break-even between Paymento's 0.5 % and Coinremitter's $99 + 0.23 % sits near 36 700 USDT of monthly volume. Below it the subscription loses on price alone.</p>
+</body>
+</html>
