@@ -51,5 +51,22 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <h2>Amounts above the maximum</h2>
 <p>A single link tops out at 50 000 USDT. Above that the invoice is split: two links, two records, two traces. Nothing links them automatically, so the order reference has to carry the relationship (<code>ORD-…-1</code>, <code>ORD-…-2</code>).</p>
 
+
+<h2>A transfer after the four-hour mark</h2>
+<p>The countdown closes the card, not the address. A TRC-20 address has no notion of an invoice and keeps receiving. Late money is not lost, but it is not credited automatically either — the match to the invoice record is manual. Keep the hash, compare the sending address with the payer's address from earlier in the conversation, and settle once the transfer is identified. Do not ask for a second payment before the first one is traced.</p>
+
+<h2>The site is down and the payer already sent</h2>
+<p>The chain is unaffected, only the view is gone.</p>
+<table>
+<tr><th>Still working</th><th>Gone</th></tr>
+<tr><td>The address the payer used</td><td>The card, the countdown, the status</td></tr>
+<tr><td>The transfer, fully confirmed</td><td>Any automatic match to the invoice</td></tr>
+<tr><td>The order reference in your own records</td><td>—</td></tr>
+</table>
+<p>To close such a case: find the transfer on a block explorer against the payment address, match payer and amount to the order, keep both hashes. Nothing about the page needs to work for that.</p>
+
+<h2>Where support happens</h2>
+<p>One person keeps the instance — an independent contractor in Istanbul, no legal entity behind the domain. Cases go to the archive's issue tracker: <a href="https://github.com/turnazeynep081/heleket-invoice-archive/issues">github.com/turnazeynep081/heleket-invoice-archive/issues</a>. Bring the hash and the order reference; there is no account to recover.</p>
+
 </body>
 </html>
