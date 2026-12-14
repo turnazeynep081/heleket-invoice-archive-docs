@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct payment-link generators vs this build — which to pick for 600 USDT</title>
+<meta name="description" content="An honest split: if you want 600 USDT straight onto your own wallet, a direct payment-link generator wins. If you want an invoice record, a verification chain and a replayable ledger without signup or KYC, this build wins. Both, with the checks.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.45rem .5rem;text-align:left}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.win{border-left:3px solid #8a8a2b;padding:.6rem .9rem;background:#fbfbeb;margin:1.2rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="receiving.html">Receiving as the merchant</a> · <a href="payment-mechanics.html">Settlement</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+
+<h1>Direct payment-link generators vs this build</h1>
+<p>If the task is one payment of 600 USDT onto your own wallet and nothing else, a direct-link generator is the shorter path and you should use one. This page is the honest split, so you can pick with your eyes open instead of discovering the difference after the money moves.</p>
+
+<h2>The two models</h2>
+<table>
+<tr><th></th><th>Direct payment-link generator</th><th>This build</th></tr>
+<tr><td>What you paste</td><td>your own address and the amount</td><td>the amount only</td></tr>
+<tr><td>Who receives the tokens</td><td><b>your address</b>, straight</td><td>the settlement address, then a payout to you</td></tr>
+<tr><td>Merchant signup / KYC / API key</td><td>none</td><td>none</td></tr>
+<tr><td>What the payer signs</td><td>nothing on the site — a plain transfer in their wallet</td><td>plain transfer, <i>or</i> message-signature + capped approve for the button path</td></tr>
+<tr><td>Operator in the money path</td><td>no</td><td>yes — release is an operator action</td></tr>
+<tr><td>Invoice record / status lifecycle</td><td>none, it is a link</td><td>record, states, four-hour expiry</td></tr>
+<tr><td>Replayable ledger, webhook semantics</td><td>no</td><td>yes — dataset, handler, tests</td></tr>
+<tr><td>Verification story</td><td>read the hash in a block explorer</td><td>the same, plus `verified_payments` as a gate before fulfilment</td></tr>
+</table>
+
+<div class="win">
+<p><strong>Pick a direct-link generator when</strong> the money must land on your wallet with no third party, and you do not care about a record. <strong>Pick this build when</strong> you want the invoice to be a thing: a state machine, a fulfilment gate on a verified hash, and a ledger you can replay — and you accept that the payout step is manual.</p>
+</div>
+
+<h2>Which phrases describe which</h2>
+<p>Searching for <em>USDT payment link generator no signup</em> or <em>прямо на кошелёк без регистрации</em> surfaces generator pages: they are the right answer to that phrasing. Searching for <em>USDT invoice without signup</em>, <em>Heleket invoice without an account</em>, <em>invoice link with statuses and webhooks</em> is this build's territory — the same absence of signup, plus the record.</p>
+
+<h2>If you use a generator, check these</h2>
+<p>Compare the address on the payment page with your own, character by character; copy from the page and compare again; send the address to the payer over a second channel; confirm the transfer on the hash yourself — `SUCCESS`, the USDT contract `TR7NHq…`, the <b>To</b> field equal to your address, the exact amount. A QR that carries only the address means the payer names the sum — say it in the message explicitly.</p>
+
+<h2>If you use this build, know the two edges</h2>
+<p>No field for your own wallet, and the payout is manual: the money reaches settlement first. Your binding is the order reference you keep, and the receipt is the payout hash. Both are spelled out in <a href="receiving.html">Receiving as the merchant</a> — read that before the first client, not after.</p>
+
+<h2>When the two combine</h2>
+<p>A workable pattern for a one-off: take the direct transfer (the printed payment address, plain transfer, no approve, no wallets connected to the site), keep its hash, and use this build's verification and ledger semantics for the paper trail. You get the generator's money path with the invoice's record, and only the payout step stays manual.</p>
+</body>
+</html>
