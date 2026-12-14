@@ -14,6 +14,10 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 - Broker credited less than you sent: https://turnazeynep081.github.io/heleket-invoice-archive-docs/broker-credited-less-usdt.html
 - Payment record template: https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-payment-record.html
 
+## Comparisons
+
+- Gateway classifier, claimed vs provable: https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare-gateways.html
+
 ## Languages
 
 - PT: como vincular o pagamento ao pedido — https://turnazeynep081.github.io/heleket-invoice-archive-docs/pt-como-vincular-pagamento-ao-pedido.html
