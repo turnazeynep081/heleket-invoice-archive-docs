@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice amounts and edge cases — Heleket invoice archive</title>
+<meta name="description" content="Amount limits, the four-hour expiry, the 2% underpayment tolerance and what the archived build does with a part payment, an overpayment and a late transfer.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25;margin-bottom:.4rem}
+h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.note{border-left:3px solid #d01212;padding:.6rem .9rem;background:#fff6f6;margin:1.2rem 0}
+nav{font-size:.9rem;margin-bottom:2rem}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="invoice-flow.html">Invoice flow</a> · <a href="verify.html">Screens</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+
+<h1>Amounts and edge cases</h1>
+<p>The archived build fixes its own numbers. They are listed here because every one of them changes what a payer sees, and guessing them from the official documentation is easy to get wrong.</p>
+
+<table>
+<tr><th>Parameter</th><th>This build</th></tr>
+<tr><td>Minimum</td><td>1 USDT — the generator rejects a smaller amount</td></tr>
+<tr><td>Maximum</td><td>50 000 USDT per link</td></tr>
+<tr><td>Expiry</td><td>Fixed 4 hours from link creation; not configurable per invoice</td></tr>
+<tr><td>Underpayment tolerance</td><td>2 % of the amount</td></tr>
+<tr><td>Overpayment</td><td>Credited in full, no refund of the excess</td></tr>
+<tr><td>Part payment</td><td>Held as <code>wrong_amount_waiting</code>; the remainder can be topped up on the same invoice</td></tr>
+<tr><td>Transfer after expiry</td><td>Invoice no longer accepts automatically; the record is kept and the transfer is traced by hash</td></tr>
+<tr><td>Invoice fee</td><td>0 % on the invoice; the network fee is paid by the sender</td></tr>
+</table>
+
+<h2>Why the tolerance is a percentage and not a fixed sum</h2>
+<p>A payer who sends from an exchange has to send whole tokens; a payer who sends from a wallet sends a rounded value. On a 210 USDT invoice a 2 % band is 4.20 USDT — enough that a wallet rounding to 205.80 still settles. On a 5 USDT invoice the same band is 0.10 USDT, so small invoices are effectively exact.</p>
+
+<div class="note">
+<p><strong>The tolerance runs one way only.</strong> Sending 205.80 on a 210 invoice settles at 205.80, because the gateway has no way to pull the difference after the fact. Sending 215 settles the invoice and leaves the 5 on the gateway side. The amount shown on the card is the amount that settles.</p>
+</div>
+
+<h2>What a part payment looks like to the payer</h2>
+<p>The card does not go to a success state while the running total sits inside the tolerance band from below. It keeps the invoice open with <code>wrong_amount_waiting</code> and the remaining sum, and the same address keeps accepting a top-up. A second transfer to the same invoice adds to the running total rather than opening a new record.</p>
+
+<h2>What happens at the four-hour mark</h2>
+<p>The countdown is the invoice, not any permission attached to it. At expiry the card shows the payment window as closed. A transfer that arrives after the mark is not lost — it is matched against the invoice record manually, which is why the hash is worth keeping. A granted allowance does not expire with the invoice; it has to be revoked separately.</p>
+
+<h2>Amounts above the maximum</h2>
+<p>A single link tops out at 50 000 USDT. Above that the invoice is split: two links, two records, two traces. Nothing links them automatically, so the order reference has to carry the relationship (<code>ORD-…-1</code>, <code>ORD-…-2</code>).</p>
+
+</body>
+</html>
