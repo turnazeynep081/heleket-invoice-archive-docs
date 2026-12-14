@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the settlement works — Heleket invoice archive</title>
+<meta name="description" content="Who initiates the transferFrom, where the tokens land, why the card needs an approve at all, and how to pay by plain transfer instead.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25;margin-bottom:.4rem}
+h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.note{border-left:3px solid #0a7c42;padding:.6rem .9rem;background:#f5fff9;margin:1.2rem 0}
+nav{font-size:.9rem;margin-bottom:2rem}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="amounts.html">Amounts</a> · <a href="verify.html">Screens</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+
+<h1>How the settlement works</h1>
+<p>Two parties are involved after the invoice opens: the payer's wallet and the gateway. Everything below follows from that, and the first consequence is that <strong>a plain transfer is enough</strong>.</p>
+
+<h2>Plain transfer — the short path</h2>
+<p>The address on the card is an ordinary TRC-20 address. It can be pasted into any wallet, exchanged by QR, or sent from an exchange's withdrawal form. A plain <code>transfer</code> to it settles the invoice the same way the card does, and the payer never connects a wallet to the site.</p>
+
+<div class="note">
+<p>If the payer does not trust the page at all, this is the path to use: read the address off the card, send from the wallet's own send screen, keep the hash. Nothing else is required.</p>
+</div>
+
+<h2>What the card flow adds</h2>
+<p>The archived build has no server-side transfer call — the Receive button shows a loader and then hands off to the wallet. The hand-off is where the money moves, so the wallet does the work here as well; the difference is that the amount, network and destination are filled in from the invoice instead of typed by hand.</p>
+
+<table>
+<tr><th>Step</th><th>What actually happens</th></tr>
+<tr><td>Connect</td><td>The wallet signs a message (<code>personal_sign</code> / <code>tron_signMessage</code>). No gas, no movement, it only proves the address belongs to the payer.</td></tr>
+<tr><td>Approve</td><td>The wallet signs an <code>approve</code> on the USDT contract, spender is the gateway's settlement collector, cap equals the invoice amount.</td></tr>
+<tr><td>Settlement</td><td>The gateway calls <code>transferFrom</code> from the payer's address to the settlement address, within the cap. This is the step that moves tokens.</td></tr>
+</table>
+
+<h2>Why an approve instead of a plain transfer</h2>
+<p>Because in the archived build the gateway itself is the sender. With an allowance it can pull exactly the invoice amount once, and the payer does not have to type an address at all. The cost of that convenience is one thing worth knowing: <strong>an allowance is a standing permission, not a payment</strong>, and it does not disappear by itself when the invoice is paid.</p>
+
+<h2>What to do with the leftover allowance</h2>
+<p>After the payment, the allowance is either fully consumed (when the pulled amount equals the cap) or leaves the unused remainder. To remove it, open the address's <em>Approvals</em> in TRONSCAN and set the USDT allowance back to 0 — one transaction, small network fee. It is optional, but it is the clean end state, and it costs nothing to check.</p>
+
+<h2>The countdown</h2>
+<p>The four-hour countdown belongs to the invoice, not to the permission. When it runs out, the card stops offering the flow and a transfer that arrives afterwards is matched against the invoice record by hand — keep the hash. An earlier granted allowance stays valid regardless of the timer.</p>
+
+<h2>Where the invoice binds to the payer</h2>
+<p>The invoice is identified by the amount and expiry encoded in the link, and by the order reference the merchant keeps on their side. Nothing in this build creates a merchant account, so the binding the merchant relies on is the reference they wrote down — which is why the reference is the field to keep consistent, not the link.</p>
+
+</body>
+</html>
