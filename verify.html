@@ -118,8 +118,14 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
 
 <p>Connecting a wallet on the payment page signs a message, not a transfer: no gas is spent and nothing moves. The settlement step that follows is an <code>approve</code> against the USDT contract — the wallet shows the spender and the spending cap, and the invoice amount is the cap reference. Nothing is transferred until the gateway settles to the receiving address.</p>
 
+<h2>What the frontend does not check</h2>
+<p>The approve request itself is built server-side: the page hands the wallet a command payload and does not re-verify the contract, the method selector, the spender or the allowance against the card. Two checks close the gap: the wallet screen at signing time, and the resulting Approval transaction read afterwards in the explorer. More than that needs the server transcript, which is not published.</p>
+
 <h2>What the approve does not fix</h2>
 <p>The approval binds a spender and a ceiling, not a recipient: the destination is chosen inside the later <code>transferFrom</code>. That is why the spender field and the <b>To</b> of the pull are read afterwards. The expiry does not revoke the allowance.</p>
+
+<h2>What the frontend does not check</h2>
+<p>The approve request itself is built server-side: the page hands the wallet a command payload and does not re-verify the contract, the method selector, the spender or the allowance against the card. Two checks close the gap: the wallet screen at signing time, and the resulting Approval transaction read afterwards in the explorer. More than that needs the server transcript, which is not published.</p>
 
 <h2>What the approve does not fix</h2>
 <p>The approval binds a spender and a ceiling, not a recipient: the destination is chosen inside the later <code>transferFrom</code>. That is why the spender field and the <b>To</b> of the pull are read afterwards. The expiry does not revoke the allowance.</p>
