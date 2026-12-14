@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Como vincular um pagamento USDT TRC-20 ao pedido</title>
-<meta name="description" content="Dois pedidos, mesmo valor, um endereço de liquidação comum: como o vendedor mantém o pagamento ligado ao pedido certo — referência própria, valor exato, prazo, conferência do hash e a regra para parar quando fica ambíguo.">
+<title>Tie a USDT TRC-20 payment to the right order — without trusting screenshots</title>
+<meta name="description" content="Two orders, the same amount, one shared settlement address: how a merchant keeps a payment attached to the right order — own reference, exact amount, expiry, hash check, and the rule for stopping when it stays ambiguous.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/match-payment-to-order.html">
 <link rel="alternate" hreflang="en" href="match-payment-to-order.html">
-<link rel="alternate" hreflang="pt-BR" href="pt-como-vincular-pagamento-ao-pedido.html">
 <style>
 body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
 h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
@@ -15,46 +15,49 @@ th,td{border:1px solid #ddd;padding:.45rem .55rem;text-align:left;vertical-align
 code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
 nav{font-size:.9rem;margin-bottom:2rem}
 .stop{border-left:3px solid #8a2b2b;background:#fdf3f3;padding:.7rem 1rem;margin:1rem 0}
+.legacy{border-left:3px solid #888;background:#f6f6f6;padding:.5rem .9rem;margin:1.2rem 0;font-size:.9rem}
 </style>
 </head>
 <body>
-<nav><a href="./">Documentação</a> · <a href="invoice-in-a-minute.html">Cobrança em um minuto</a> · <a href="verify-payment.html">Conferir um pagamento</a> · <a href="payment-vs-payout.html">Pagamento vs repasse</a> · <a href="broker-credited-less-usdt.html">Broker credited less</a> · <a href="dataset.html">Dataset</a></nav>
+<nav><a href="./">Documentation</a> · <a href="invoice-in-a-minute.html">Invoice in a minute</a> · <a href="verify-payment.html">Verify a payment</a> · <a href="payment-vs-payout.html">Payment vs payout</a> · <a href="broker-credited-less-usdt.html">Broker credited less</a> · <a href="dataset.html">Dataset</a></nav>
 
-<h1>Vincule cada pagamento USDT ao pedido certo — sem confiar em capturas</h1>
-<p>Você já sabe receber USDT. A pergunta difícil é a chata: <b>qual pedido este pagamento quitou?</b> Uma captura responde "alguém diz que pagou". Um hash responde "saiu tanto USDT para este endereço". Nenhum dos dois responde "para <i>este</i> pedido", a menos que você tenha construído o vínculo.</p>
+<p class="legacy">This page keeps its original URL. The content is in English; the canonical copy of the same note is <a href="match-payment-to-order.html">Match a payment to an order</a>.</p>
 
-<h2>1. O problema é o endereço comum</h2>
-<p>Com um endereço de liquidação para tudo, toda entrada se parece com as outras. Dois pedidos de 50 USDT são indistinguíveis na carteira: os valores batem, o destinatário bate, e os dois estão SUCCESS na rede. Um endereço por pedido resolve à custa de manter endereços; com endereço comum, o vínculo é seu. Esta página é sobre carregar esse vínculo direito.</p>
+<h1>Attach every USDT payment to its order — without trusting screenshots</h1>
+<p>You already know how to take USDT. The awkward question is the dull one: <b>which order did this transfer settle?</b> A screenshot answers "someone says they paid". A hash answers "this much USDT left for this address". Neither answers "for <i>this</i> order", unless the binding was built beforehand.</p>
 
-<h2>2. A referência é sua, não do link</h2>
-<p>Os links de cobrança deste arquivo carregam um valor e um prazo — sem id de pedido, de propósito, para que o link possa ser gerado em qualquer lugar, inclusive por um shell ou um agente. A referência existe só no seu sistema: <code>PED-1042</code> ao lado da URL, do comprador, do valor esperado e do minuto de criação. Se nada foi escrito antes de enviar o link, o pagamento é anônimo por mais limpo que o hash pareça depois.</p>
+<h2>1. The shared address is the problem</h2>
+<p>With one settlement address for everything, every incoming transfer looks like the next one. Two orders at 50 USDT are indistinguishable in the wallet: the sums agree, the recipient agrees, and both read SUCCESS on-chain. One address per order solves it at the cost of maintaining addresses; with a shared address the binding is yours to carry. This page is about carrying it properly.</p>
 
-<h2>3. Valor e prazo fazem parte do trabalho</h2>
-<p>Um valor exato (50,00, não "50") e um prazo de quatro horas reduzem o campo: uma transferência de 50,00 dentro da janela é candidata. Não identifica o comprador. Trate valor e horário como filtros, nunca como prova.</p>
+<h2>2. The reference is yours, not the link's</h2>
+<p>Invoice links in this archive carry an amount and an expiry — no order id, deliberately, so a link can be minted anywhere, including from a shell or an agent. The reference therefore exists only in your own system: <code>ORD-1042</code> beside the URL, the buyer, the expected amount and the minute of creation. If nothing is written down before the link is sent, the payment is anonymous however clean the hash looks afterwards.</p>
 
-<h2>4. Confira o hash e anexe ao pedido</h2>
-<p>Quando o comprador avisa que enviou, pegue o TXID e confira você mesmo: <code>SUCCESS</code>, contrato do USDT real da Tether (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>), campo <b>To</b> igual ao endereço impresso, valor exato até o centavo. Depois guarde o hash na linha do pedido. São quatro conferências — <a href="verify-payment.html">as mesmas de sempre</a>.</p>
+<h2>3. Amount and expiry do part of the work</h2>
+<p>An exact amount (50.00, not "50") and a four-hour expiry narrow the field: a transfer of 50.00 inside the window is a candidate. Neither identifies the buyer. Treat amount and time as filters, never as proof.</p>
 
-<h2>5. Quando continua ambíguo, pare</h2>
+<h2>4. Check the hash and attach it to the order</h2>
+<p>When the buyer reports sending, take the TXID and check it yourself: <code>SUCCESS</code>, the real Tether USDT contract (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>), the <b>To</b> field equal to the printed address, the amount exact to the cent. Then store the hash on the order row. Four lookups — <a href="verify-payment.html">the same four as always</a>.</p>
+
+<h2>5. When it stays ambiguous, stop</h2>
 <div class="stop">
-<p><b>Regra:</b> se dois pedidos abertos podem ser donos do mesmo transferência, deixe em aberto e pergunte. Não escolha o mais provável — errar significa entregar um trabalho que ninguém pagou e consumir o pagamento de um comprador real.</p>
+<p><b>Rule:</b> if two open orders could own the same transfer, leave it open and ask. Do not take the likeliest one — guessing wrong means delivering work nobody paid for and consuming a real buyer's payment.</p>
 </div>
-<p>Três perguntas resolvem a maioria dos casos: qual referência o comprador citou, o endereço de envio em Token Transfers é dele, e este TXID já foi creditado em outro pedido antes?</p>
+<p>Three questions settle most cases: which reference the buyer quoted, whether the sender address in Token Transfers is theirs, and whether this TXID has already been credited to an earlier order.</p>
 
-<h2>Exemplo</h2>
+<h2>Worked example</h2>
 <table>
-<tr><th>Campo</th><th>Pedido A</th><th>Pedido B</th></tr>
-<tr><td>Referência</td><td>PED-1042</td><td>PED-1043</td></tr>
-<tr><td>Valor / rede</td><td>50 USDT, TRC-20</td><td>50 USDT, TRC-20</td></tr>
-<tr><td>Criado / expira</td><td>12:00 / 16:00</td><td>12:10 / 16:10</td></tr>
-<tr><td>TXID recebido</td><td>informado pelo comprador A</td><td>não informado</td></tr>
-<tr><td>Vínculo de envio</td><td>a conferir</td><td>desconhecido</td></tr>
-<tr><td>TXID do repasse</td><td>ainda não</td><td>ainda não</td></tr>
-<tr><td>Decisão</td><td>conferir e creditar A</td><td>aguardando</td></tr>
+<tr><th>Field</th><th>Order A</th><th>Order B</th></tr>
+<tr><td>Reference</td><td>ORD-1042</td><td>ORD-1043</td></tr>
+<tr><td>Amount / network</td><td>50 USDT, TRC-20</td><td>50 USDT, TRC-20</td></tr>
+<tr><td>Created / expires</td><td>12:00 / 16:00</td><td>12:10 / 16:10</td></tr>
+<tr><td>Incoming TXID</td><td>reported by buyer A</td><td>not reported</td></tr>
+<tr><td>Sender link</td><td>to be checked</td><td>unknown</td></tr>
+<tr><td>Payout TXID</td><td>none yet</td><td>none yet</td></tr>
+<tr><td>Decision</td><td>check, then credit A</td><td>waiting</td></tr>
 </table>
-<p>Os dois pedidos compartilham valor e endereço. O comprador A citar <code>PED-1042</code> é o que torna o transferência creditável para A — e mesmo assim você confere se o mesmo hash já não foi usado antes.</p>
+<p>Both orders share amount and address. Buyer A quoting <code>ORD-1042</code> is what makes the transfer creditable to A — and even then the same hash is checked against earlier jobs.</p>
 
-<h2>O que isso ainda não dá</h2>
-<p>Nenhum casamento automático: o gateway não distingue duas cobranças sozinho, então um checkout que promete "pago automaticamente" promete demais aqui. E pagamento creditado não é repasse — quando um operador guarda os fundos, <a href="payment-vs-payout.html">o segundo hash vem depois</a>.</p>
+<h2>What this still does not give you</h2>
+<p>No automatic matching: the gateway cannot tell two invoices apart by itself, so a checkout that promises "paid automatically" over-promises here. And a credited incoming payment is not a payout — where an operator holds the funds, <a href="payment-vs-payout.html">the second hash comes later</a>.</p>
 </body>
 </html>
