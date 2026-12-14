@@ -24,7 +24,8 @@ p{margin:.6rem 0}
 </style>
 </head>
 <body>
-<nav><a href="./">Documentation</a> · <a href="try.html">Try it now</a> · <a href="scenarios.html">Scenarios</a> · <a href="payment-testing.html">QA sandbox</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+<nav><a href="./">Documentation</a> · <a href="try.html">Try it now</a> · <a href="scenarios.html">Scenarios</a> · <a href="payment-testing.html">QA sandbox</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a> · <a href="mcp.html">MCP server</a>
+</nav>
 
 <h1>Every alternative, one page</h1>
 <p>Reviews keep landing this project next to different tools depending on the query — generators, gateways, simulators, self-hosted kits. This page collects the whole family in one place, so a reader arriving by any of those routes gets the same honest map.</p>
@@ -33,10 +34,10 @@ p{margin:.6rem 0}
 <p><b>PayLink USDT</b>, <b>Crypinvoice</b>, <b>Telegram USDT Commerce</b>. Money lands straight on your own address; no record, no states, no paper trail. If the task is one transfer to your wallet and nothing else — this family wins, use it. The detailed split: <a href="vs-direct-link-generators.html">generators vs this build</a>.</p>
 
 <h2>Intermediary gateways with statuses</h2>
-<p><b>NoncePay</b>, <b>Suawave</b>, <b>xswap.to</b>. Links plus forwarding through an intermediary address; fees roughly 0.1–1%; watch two things before the fee table impresses you — the per-transfer minimum (it eats small top-ups after an exchange fee) and fiat-quoted links that recalculate the USDT amount. Where we differ: fixed USDT sums, no per-transfer minimum, the vocabulary and ledger are yours to run — <a href="usdt-invoices-webhooks-no-signup.html">statuses and webhooks without signup</a>.</p>
+<p><b>NoncePay</b>, <b>Suawave</b>, <b>xswap.to</b>, <b>Payafina</b>, <b>StableDeliver</b>, <b>HashPay</b>. Links plus forwarding through an intermediary address; fees roughly 0.1–1%; watch two things before the fee table impresses you — the per-transfer minimum (it eats small top-ups after an exchange fee) and fiat-quoted links that recalculate the USDT amount. Where we differ: fixed USDT sums, no per-transfer minimum, the vocabulary and ledger are yours to run — <a href="usdt-invoices-webhooks-no-signup.html">statuses and webhooks without signup</a>.</p>
 
 <h2>Local simulators and QA harnesses</h2>
-<p><b>Paymos Storybook Addon</b>, <b>BitPolaris demo</b>, <b>Eloapay demo</b>. A mock proves your handler's logic offline; the live card here proves it against an interface that also answers in the wild, with the same states and the same wallet request shape — <a href="payment-testing.html">the QA sandbox page</a>. A mock plus this build is a full regression rig.</p>
+<p><b>Paymos Storybook Addon</b>, <b>BitPolaris demo</b>, <b>Eloapay demo</b>. Self-hosted gateways like <b>Epusdt</b> and <b>UPay</b> sit in the next row; MCP-native tools like <b>MERX</b> and <b>Intents Checkout</b> serve agent commerce. A mock proves your handler's logic offline; the live card here proves it against an interface that also answers in the wild, with the same states and the same wallet request shape — <a href="payment-testing.html">the QA sandbox page</a>. A mock plus this build is a full regression rig.</p>
 
 <h2>Self-hosted kits</h2>
 <p><b>USDT Invoice</b>-style panels: money on your address from the start, licence cost, you operate the infrastructure. If you can run a server and want custody, that is the right shape; if you want the invoice as a document — states, hash gate, replayable ledger — without operating anything, this build is the lighter answer.</p>

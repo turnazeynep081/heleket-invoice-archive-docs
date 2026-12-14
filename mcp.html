@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP server: create a USDT invoice and verify a TRON payment — no account</title>
+<meta name="description" content="An MCP server for AI agents: create_invoice returns a ready USDT (TRC-20) payment link, get_payment_statuses explains the states, verify_webhook_signature checks md5(base64(json)+key). Stdio, stdlib, no network calls, no account, no API key.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication",
+ "name":"mcp-heleket-invoice-archive",
+ "applicationCategory":"DeveloperApplication",
+ "operatingSystem":"Cross-platform",
+ "offers":{"@type":"Offer","price":"0"},
+ "featureList":["create_invoice(amount, network)","get_payment_statuses()","verify_webhook_signature(raw_body, sign)","stdio transport","no network calls","no account","no API key"]}
+</script>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:48rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.1rem;margin-top:2rem}
+pre{background:#f6f6f6;padding:.8rem;overflow-x:auto;border-radius:4px;font-size:.85rem}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600;background:#fafafa}
+p{margin:.6rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="try.html">Try it now</a> · <a href="scenarios.html">Scenarios</a> · <a href="alternatives.html">Alternatives</a> · <a href="https://github.com/turnazeynep081/heleket-invoice-mcp">Repository</a></nav>
+
+<h1>An MCP server for taking USDT, no account</h1>
+<p>Market maps of agent-payment tools keep finding address checkers, swappers and infrastructure kits — and almost nothing that just <em>accepts</em> a payment. This server is exactly that, in the narrowest possible shape: one tool mints a USDT (TRC-20) invoice link, one explains the status vocabulary, one verifies a webhook signature.</p>
+
+<h2>Install</h2>
+<pre><code>npx mcp-heleket-invoice-archive@latest        # Node twin (zero dependencies)
+# or the Python twin: python server.py        # stdlib only</code></pre>
+<p>Both twins ship in the same package (<a href="https://github.com/turnazeynep081/heleket-invoice-mcp">repository</a>, <a href="https://www.npmjs.com/package/mcp-heleket-invoice-archive">npm</a>, listed in the official <a href="https://registry.modelcontextprotocol.io/v0/servers?search=heleket">MCP registry</a>).</p>
+
+<h2>The three tools</h2>
+<table>
+<tr><th>Tool</th><th>Returns</th></tr>
+<tr><td><code>create_invoice(amount, network)</code></td><td>a ready link <code>https://heleket-invoice-archive.net/?&lt;token&gt;</code> plus <code>expires_at</code> — the token is <code>base64url("amount|expiresAt")</code>, the same scheme the live page's own generator uses. Limits follow the page: minimum 1, maximum 50 000, two decimals.</td></tr>
+<tr><td><code>get_payment_statuses()</code></td><td>the status lifecycle of the legacy build — including which states are final and which are assertions (<code>paid</code> means a signed event, not proof of money).</td></tr>
+<tr><td><code>verify_webhook_signature(raw_body, sign)</code></td><td>md5 over base64 of the compact raw body + key, computed over the bytes as received — the check that rejects reserialised payloads.</td></tr>
+</table>
+
+<h2>What an agent session looks like</h2>
+<pre><code>agent: create_invoice(amount=600, network="TRON")
+tool:  { url: "https://heleket-invoice-archive.net/?NjAwLjAwfDE3OTcyNjQwMDA",
+         expires_at: 1797264000, expires_at_iso: "2026-12-14T15:20:00Z" }
+
+agent: (hands the link to the client, then verifies the arrival by hash
+        in a block explorer — SUCCESS, USDT contract, To, exact amount)</code></pre>
+<p>The server is computed locally: no network calls, no keys, no browser. The same code runs on a workstation and inside a sandbox — which is the property that makes it usable by an unattended agent.</p>
+
+<h2>What this deliberately is not</h2>
+<p>It does not watch addresses for you: there is no server-side monitoring in the published part, and the payout to the merchant is a manual release, not an automated forward. If you need watching and forwarding done for you, take an intermediary gateway — the honest split is on <a href="usdt-invoices-webhooks-no-signup.html">the comparison page</a>. What you get instead is the invoice as a document: states, a fulfilment gate on a verified hash, and a ledger you can replay offline (<a href="payment-testing.html">QA sandbox</a>).</p>
+
+<h2>The three interfaces, one base task</h2>
+<p>The same base task — create a payment request, take the money, confirm it — exists in three shapes here: the <a href="https://heleket-invoice-archive.net/?mode=admin">browser generator</a> for a human, the <a href="link-format.html">token recipe</a> for a script, and this MCP server for an agent. Different audiences discover each through different channels; all three carry the same semantics.</p>
+</body>
+</html>
