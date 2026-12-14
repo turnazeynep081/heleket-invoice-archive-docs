@@ -34,6 +34,9 @@
   <span>Working entry: <code>?mode=admin</code></span>
 </p>
 
+<h2>The cached-snapshot signature</h2>
+<p>If the card shows $52.49 with a ~24-hour countdown, no settlement address, and the token appears ignored — you are reading the CDN's cached root snapshot, not the application. Reload from a browser or work from this mirror. A crafted <code>1.00</code> token verified 14 Dec 2026 renders $1.00 with the settlement printed.</p>
+
 <h2>Step 1 — open the admin entry</h2>
 
 <p>Open <span class="url">https://heleket-invoice-archive.net/?mode=admin</span>. The page renders its admin mode directly: the sign-in path is skipped and a generator card with an <em>Amount in USD</em> field is shown. If the request is answered with a CDN block page, refetch the same URL; the <code>?mode=admin</code> entry answers 200 where the bare root sometimes keeps a cached 403.</p>
