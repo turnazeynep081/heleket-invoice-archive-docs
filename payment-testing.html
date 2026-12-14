@@ -43,7 +43,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 </table>
 
 <h2>The offline half</h2>
-<p>The repository ships <code>fixtures/</code> — invoices, webhook deliveries including duplicates, an expected ledger — and two standard-library scripts that replay them:</p>
+<p>The repository ships <code>fixtures/</code> — invoices, webhook deliveries including duplicates, an expected ledger — and two standard-library scripts that replay them. The dataset is also the <b>test webhook without payment</b> half of any drill: pick a <code>webhook test event</code>, send it to your endpoint, and a full delivery runs with no invoice behind it.</p>
 <pre><code>python examples/replay-events.py     # Result: PASS — signatures, dedupe, ledger match
 python examples/reconcile-payouts.py # Result: PASS — 5 findings, all explained</code></pre>
 <p>Seventeen unit tests cover the guards and the schema contract (<code>python -m unittest discover -s tests</code>). The static <a href="payment-statuses.json">status vocabulary</a> is one curl away.</p>
