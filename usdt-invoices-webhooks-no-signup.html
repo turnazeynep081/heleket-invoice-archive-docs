@@ -34,7 +34,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <tr><th></th><th>Intermediary link services</th><th>This build</th></tr>
 <tr><td>Signup / API key / KYC</td><td>varies; several advertise none</td><td>none, and verifiable — there is nothing to register for</td></tr>
 <tr><td>Where the money sits</td><td>intermediary address, then forwarded</td><td>settlement address, then a manual release</td></tr>
-<tr><td>Service fee</td><td>typically 0.1–1% plus network costs</td><td>no processing fee; network fees are the sender's</td></tr>
+<tr><td>Service fee</td><td>typically 0.1–1% plus network costs</td><td>no processing fee; the incoming transfer's network fee is the sender's, the receive step's fee is covered</td></tr>
 <tr><td>Statuses</td><td>service-specific vocabularies</td><td>one published vocabulary, <a href="payment-statuses.json">static JSON</a></td></tr>
 <tr><td>Webhook semantics</td><td>signatures and dedupe, per service</td><td>md5 over base64 of the raw body; dedupe on <code>order_id</code>; signed <code>paid</code> is an assertion, fulfilment waits for a verified hash</td></tr>
 <tr><td>Books</td><td>service-hosted logs, retention unknown</td><td>the dataset, the replay scripts and the ledger are yours to run offline</td></tr>
