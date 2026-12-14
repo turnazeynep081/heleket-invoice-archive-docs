@@ -32,7 +32,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <tr><td>Overpayment</td><td>Credited in full, no refund of the excess</td></tr>
 <tr><td>Part payment</td><td>Held as <code>wrong_amount_waiting</code>; the remainder can be topped up on the same invoice</td></tr>
 <tr><td>Transfer after expiry</td><td>Invoice no longer accepts automatically; the record is kept and the transfer is traced by hash</td></tr>
-<tr><td>Invoice fee</td><td>0 % on the invoice; the network fee is paid by the sender</td></tr>
+<tr><td>Invoice fee</td><td>0 % on the payer's side. Network fees are TRX, paid by the sending side — they do not shrink the USDT amount. The archive's recorded <code>merchant_amount</code> shows a 2–3.2 % deduction, so read it, don't recompute</td></tr>
 </table>
 
 <h2>Why the tolerance is a percentage and not a fixed sum</h2>
@@ -43,7 +43,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 </div>
 
 <h2>What a part payment looks like to the payer</h2>
-<p>The card does not go to a success state while the running total sits inside the tolerance band from below. It keeps the invoice open with <code>wrong_amount_waiting</code> and the remaining sum, and the same address keeps accepting a top-up. A second transfer to the same invoice adds to the running total rather than opening a new record.</p>
+<p>Inside the band the invoice settles at what arrived — the card does not keep asking for the rest. Below it, the invoice stays open as <code>wrong_amount_waiting</code> with the outstanding sum, and the same address keeps accepting a top-up. A second transfer to the same invoice adds to the running total rather than opening a new record.</p>
 
 <h2>What happens at the four-hour mark</h2>
 <p>The countdown is the invoice, not any permission attached to it. At expiry the card shows the payment window as closed. A transfer that arrives after the mark is not lost — it is matched against the invoice record manually, which is why the hash is worth keeping. A granted allowance does not expire with the invoice; it has to be revoked separately.</p>
