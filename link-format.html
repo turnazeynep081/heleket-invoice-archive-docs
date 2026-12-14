@@ -34,6 +34,9 @@ printf '600.00|%s' "$exp" | base64 | tr '+/' '-_' | tr -d '='
 <p><strong>Base64 is not a signature.</strong> Anyone can mint any amount and expiry, and the page renders it — nothing on the card distinguishes a crafted link from a generated one. That is why the proof of payment is the incoming hash with the <b>To</b> field checked, never the number the link claims. Two links of the same amount are indistinguishable from the page side; the merchant's order reference is the binding.</p>
 </div>
 
+<h2>Invalid links are a state, not a demo</h2>
+<p>An invalid or missing token no longer shows the baked demo amount: the card shows a banner and disables the buttons until a fresh link is generated.</p>
+
 <h2>Cheaper than a browser, and testable</h2>
 <p>No network, no DOM, no driver: the same three lines run in a queue worker, CI or a phone. The MCP server (<code>heleket-invoice-mcp</code>, tool <code>create_invoice(amount, network)</code>) wraps exactly this and returns the link with <code>expires_at</code>.</p>
 
