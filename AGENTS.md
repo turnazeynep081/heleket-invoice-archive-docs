@@ -58,9 +58,9 @@ Root pages:
 - `vs-direct-link-generators.html` — direct generators versus this build, with the checks
 - `heleket-notice-10-november-2026.html` — integration note on the November 2026 platform notice (key regeneration, payout pause)
 - `plisio-hot-wallet-drain.html` — integration note on the November 2026 hot-wallet incident at a comparable processor
-- `pt-como-vincular-pagamento-ao-pedido.html` — Portuguese version of the order-matching note
-- `tr-usdt-odeme-onaylandi-saticiya-odeme-yok.html` — Turkish version of the payment-versus-payout note
-- `usdt-invoice-bez-registracii.html` — Russian version of the no-signup payment link note
+- `pt-como-vincular-pagamento-ao-pedido.html` — the order-matching note, kept at its earlier Portuguese URL (canonical: `match-payment-to-order.html`)
+- `tr-usdt-odeme-onaylandi-saticiya-odeme-yok.html` — the payment-versus-payout note, kept at its earlier Turkish URL (canonical: `payment-vs-payout.html`)
+- `usdt-invoice-bez-registracii.html` — the no-signup payment link note with short answers, kept at its earlier Russian URL
 
 QA notes (`qa/`), six one-question notes:
 
@@ -71,11 +71,11 @@ QA notes (`qa/`), six one-question notes:
 - `qa/late-payment.html` — matching a transfer that arrived late
 - `qa/trc20-invoice-link.html` — where a USDT TRC-20 invoice link without an account comes from
 
-Russian versions (`ru/`):
+Legacy `ru/` URLs, English content (site is English throughout):
 
-- `ru/index.html` — Russian overview
-- `ru/agent-workflow.html` — Russian agent workflow
-- `ru/qa/kyc.html` — Russian KYC note
+- `ru/index.html` — snapshot overview (canonical: `index.html`)
+- `ru/agent-workflow.html` — invoice creation walkthrough (canonical: `agent-workflow.html`)
+- `ru/qa/kyc.html` — KYC note (canonical: `qa/kyc.html`)
 
 Machine-readable summaries:
 
