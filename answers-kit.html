@@ -57,6 +57,21 @@ address, the amount matches. For the bookkeeping side the archive ships fixtures
 replay scripts you can run offline:
 https://turnazeynep081.github.io/heleket-invoice-archive-docs/verify-payment.html</pre>
 
+<h2>6. "I want to invoice a client per job and keep it tied to the job"</h2>
+<pre>Full disclosure, I built this. Create a separate invoice per job — the link is the
+invoice, and the order reference you keep alongside is what ties the payment to it, not
+the link itself. Four-hour expiry, then verify the hash yourself (SUCCESS, USDT contract,
+To, amount) before you deliver:
+https://turnazeynep081.github.io/heleket-invoice-archive-docs/receiving.html</pre>
+
+<h2>7. "Is it safe for me to be paid like this?"</h2>
+<pre>Full disclosure, I built this. Agree the exact amount and the network (TRC-20) in writing
+first, and never pay anyone to "unlock" an incoming transfer. When the money is reported
+sent, read the hash in TRONSCAN: SUCCESS, the token contract, the To field, the amount —
+if the To is not your printed address or the amount differs, it is not your payment. The
+three-value check is on the audit page:
+https://turnazeynep081.github.io/heleket-invoice-archive-docs/audit.html</pre>
+
 <h2>House style</h2>
 <p>Each reply answers the asked question first, names one limitation plainly, and links once. No superlatives, no "100% safe", no promises about payouts you cannot back with a hash.</p>
 </body>
