@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to Check When a USDT Payment Is Late or Short</title>
+<meta name="description" content="Expiry rules, underpayment and overpayment, and the evidence to collect before deciding: regenerate or wait, credit partially or not at all, and how to keep the case resolvable by a person.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid #ddd;padding:.4rem .5rem;text-align:left;vertical-align:top}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="match-payment-to-order.html">Match a payment to an order</a> · <a href="usdt-payment-record.html">Payment record</a> · <a href="two-orders-same-amount.html">Same amount, two orders</a> · <a href="payment-vs-payout.html">Payment vs payout</a> · <a href="fake-usdt-payment-screenshot.html">Screenshot vs hash</a></nav>
+
+<h1>Late, short, or over — what to check before deciding</h1>
+<p>Exceptions are the part most guides skip. Three cases, three different answers, one rule that holds: collect evidence first, decide second.</p>
+
+<h2>1. Late: the window closed</h2>
+<p>An invoice link is valid four hours. The link expiring does not cancel a transfer already in flight — a payment sent at 15:58 that confirms at 16:02 is still a candidate inside the same session. What the expiry does mean: the next buyer needs a fresh link, because the old one now shows a restored four hours from the moment it is opened.</p>
+<p>So check the chain timestamps, not the card: when the transfer was broadcast and when it confirmed.</p>
+
+<h2>2. Short: underpaid</h2>
+<p>A transfer of 49.10 against a 50.00 invoice is not a payment of the order as agreed. Verify it fully anyway (SUCCESS, contract, To, amount), record it, then choose:</p>
+<table>
+<tr><th>Option</th><th>When it is honest</th><th>What it costs</th></tr>
+<tr><td>Ask for the difference</td><td>buyer is reachable and the job is unchanged</td><td>a second transfer, a second hash</td></tr>
+<tr><td>Credit partially</td><td>the shortfall is a fee the buyer chose to pass on</td><td>the gap, stated in writing</td></tr>
+<tr><td>Refund and restart</td><td>too far off, or a new price was agreed</td><td>a payout back out</td></tr>
+</table>
+<p>Network fees are the usual cause: a buyer sending "exactly 50" from an exchange can land 49.x if the exchange deducts. Say the amount is net of fees in the request when that matters.</p>
+
+<h2>3. Over: overpaid</h2>
+<p>Verify and credit the order amount; the surplus is a decision, not a bonus — refund it or carry it explicitly as a credit on the record. Silent surplus becomes a dispute two weeks later.</p>
+
+<h2>4. Evidence list, in order</h2>
+<ol>
+<li>Reference and both timestamps (broadcast, confirmed).</li>
+<li>TXID with the four checks written down.</li>
+<li>What was asked for, verbatim: amount, network, address, expiry.</li>
+<li>The message where the buyer reported sending, untouched.</li>
+</ol>
+
+<h2>5. Keeping it resolvable by a person</h2>
+<p>Here payouts are manual, so an exception handled by you in chat is already the mechanism — do not wait for an automatic one. Keep the case in one thread, one record row, state the outcome in writing, and mark it unresolved until the money side is settled rather than until the message is answered.</p>
+
+<h2>The limit</h2>
+<p>Nothing refunds itself and nothing reconciles itself: the amounts live in your sheet, the hashes in the explorer, and the decision in your hands. Template for the row: <a href="usdt-payment-record.html">payment record</a>.</p>
+</body>
+</html>

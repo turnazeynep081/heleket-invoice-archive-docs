@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Match a USDT TRC-20 Payment to an Order</title>
+<meta name="description" content="Two orders, same amount, one shared settlement address — how a merchant keeps the payment tied to the right order: own reference, exact amount, expiry, hash check, and the rule for stopping when it is ambiguous.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid #ddd;padding:.45rem .55rem;text-align:left;vertical-align:top}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.stop{border-left:3px solid #8a2b2b;background:#fdf3f3;padding:.7rem 1rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="invoice-in-a-minute.html">Invoice in a minute</a> · <a href="verify-payment.html">Verify a payment</a> · <a href="payment-vs-payout.html">Payment vs payout</a> · <a href="two-orders-same-amount.html">Same amount, two orders</a> · <a href="fake-usdt-payment-screenshot.html">Screenshot vs hash</a> · <a href="usdt-payment-record.html">Payment record</a> · <a href="late-or-partial-payment.html">Late or short</a></nav>
+
+<h1>Match each USDT payment to the right order — without trusting screenshots</h1>
+<p>You already know how to accept USDT. The harder question is the boring one: <b>which order did this transfer pay?</b> A screenshot answers "someone says they paid". A hash answers "this much USDT moved to this address". Neither answers "to <i>this</i> order", unless you built the binding yourself.</p>
+
+<h2>1. The problem is the shared address</h2>
+<p>With one settlement address for everything, every incoming transfer looks like every other one. Two orders at 50 USDT are indistinguishable in the wallet — the sums match, the recipient matches, and both are SUCCESS on-chain. An address-per-order setup solves this at the cost of maintaining addresses; with a shared address the merchant has to carry the binding. This page is about carrying it properly.</p>
+
+<h2>2. The reference is yours, not the link's</h2>
+<p>Invoice links in this archive carry an amount and an expiry — no order id, on purpose, so a link can be minted anywhere, including from a shell or an agent. That means the reference exists only in your system: <code>ORD-1042</code> next to the invoice URL, the buyer, the expected amount and the minute it was created. If it is not written down before you share the link, the payment is anonymous no matter how clean the hash looks later.</p>
+
+<h2>3. Amount and expiry do part of the work</h2>
+<p>An exact amount (50.00, not "50") plus a four-hour expiry narrows the field: a transfer of 50.00 arriving inside the window is a candidate. It does not identify the buyer. Treat amount and time as filters, never as the proof.</p>
+
+<h2>4. Verify the hash, then attach it</h2>
+<p>When the buyer reports sending, take the TXID and check it yourself: <code>SUCCESS</code>, the token contract is Tether's USDT (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>), the <b>To</b> field is the printed address, the amount matches to the cent. Then store the hash on the order row. The check takes four lookups — <a href="verify-payment.html">the same four as always</a>.</p>
+
+<h2>5. When it stays ambiguous, stop</h2>
+<div class="stop">
+<p><b>Rule:</b> if two open orders could own the same transfer, leave it unresolved and ask. Do not pick the most likely one — the cost of guessing wrong is a delivered job nobody paid for, plus a real customer whose payment got credited elsewhere.</p>
+</div>
+<p>Three questions resolve most cases: which order reference did the buyer quote, does the sender address in Token Transfers belong to that buyer, and has this exact TXID already been credited to an earlier order?</p>
+
+<h2>Worked example</h2>
+<table>
+<tr><th>Field</th><th>Order A</th><th>Order B</th></tr>
+<tr><td>Reference</td><td>ORD-1042</td><td>ORD-1043</td></tr>
+<tr><td>Amount / network</td><td>50 USDT, TRC-20</td><td>50 USDT, TRC-20</td></tr>
+<tr><td>Created / expires</td><td>12:00 / 16:00</td><td>12:10 / 16:10</td></tr>
+<tr><td>Incoming TXID</td><td>reported by buyer A</td><td>not reported</td></tr>
+<tr><td>Sender link</td><td>to be checked</td><td>unknown</td></tr>
+<tr><td>Payout TXID</td><td>none yet</td><td>none yet</td></tr>
+<tr><td>Decision</td><td>verify, then credit A</td><td>waiting</td></tr>
+</table>
+<p>Both orders share amount and address. Buyer A quoting <code>ORD-1042</code> is what makes the transfer creditable to A — and even then you check that the same hash was not already used on an earlier job.</p>
+
+<h2>What this still does not give you</h2>
+<p>No automatic matching: the gateway cannot tell two invoices apart on its own, so a checkout that promises "paid automatically" is over-promising here. And a credited incoming payment is not a payout — when an operator holds the funds, <a href="payment-vs-payout.html">the second hash comes later</a>.</p>
+</body>
+</html>

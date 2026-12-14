@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDT Payment Confirmed but the Merchant Was Not Paid — Why</title>
+<meta name="description" content="An incoming USDT transfer and a payout to the merchant are two different events. What each hash proves, what the card status does not prove, and what to request when the first hash exists and the second does not.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid #ddd;padding:.45rem .55rem;text-align:left;vertical-align:top}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.note{border-left:3px solid #2b6b8a;background:#f2f8fb;padding:.7rem 1rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="match-payment-to-order.html">Match a payment to an order</a> · <a href="verify-payment.html">Verify a payment</a> · <a href="receiving.html">Receiving as the merchant</a> · <a href="two-orders-same-amount.html">Same amount, two orders</a> · <a href="fake-usdt-payment-screenshot.html">Screenshot vs hash</a> · <a href="usdt-payment-record.html">Payment record</a> · <a href="late-or-partial-payment.html">Late or short</a></nav>
+
+<h1>"Payment confirmed" and "merchant paid" are two different sentences</h1>
+<p>When funds land on a settlement address instead of straight on your wallet, one transfer becomes two: the buyer's incoming payment, and the payout to you. They have different senders, different recipients and different hashes — and only the second one puts money where you can spend it.</p>
+
+<h2>1. The incoming transfer ends at the operator</h2>
+<p>Checking it is worth doing: <code>SUCCESS</code>, real USDT contract, the settlement address as <b>To</b>, the exact amount. That proves the buyer paid. It does not prove you were paid — the USDT is sitting on an address you do not control.</p>
+
+<h2>2. The card status is not the payout</h2>
+<p>A card can show "paid" the moment the incoming transfer confirms. If the page offers no settlement address, this is also the signature of a cached snapshot rather than the live app; reload before drawing conclusions. Either way, status describes the invoice, not your balance.</p>
+
+<h2>3. The payout is a separate, manual request</h2>
+<p>Here the payout is requested from the operator with the order reference and your wallet address, and it is manual in this archive — no scheduled sweep, no published timing. So the honest expectation is "later, and by a person", not "instant".</p>
+
+<h2>4. What to actually ask for</h2>
+<div class="note">
+<p>Ask for the <b>payout transaction hash</b> and check it the same way you checked the incoming one: SUCCESS, USDT contract, <b>To</b> = your address, exact amount. Two hashes on one order is not redundancy — it is the only record that both halves happened.</p>
+</div>
+
+<h2>5. The comparison</h2>
+<table>
+<tr><th></th><th>Incoming payment</th><th>Payout</th></tr>
+<tr><td>Sender → recipient</td><td>buyer → settlement address</td><td>operator → your wallet</td></tr>
+<tr><td>What it proves</td><td>the buyer paid</td><td>you received</td></tr>
+<tr><td>Trigger</td><td>buyer sends</td><td>you request, with reference</td></tr>
+<tr><td>Timing</td><td>minutes</td><td>manual, no published SLA</td></tr>
+<tr><td>If missing</td><td>order stays unpaid</td><td>funds sit with the operator</td></tr>
+</table>
+
+<h2>What to do when only the first hash exists</h2>
+<p>Do not release the goods a second time, do not re-invoice the buyer, and do not treat the difference as a loss yet. Request the payout with the order reference, keep both timestamps, and if the second hash does not appear, that gap — not the invoice — is what you escalate with. A record template for both hashes is in <a href="usdt-payment-record.html">the payment record</a>.</p>
+
+<h2>Honest limit</h2>
+<p>No confirmed pair of incoming and payout hashes is published for this archive yet, so "payouts happen" is documentation here, not a verified fact. What can be verified by anyone is the shape of the two stages and the four checks on each hash.</p>
+</body>
+</html>

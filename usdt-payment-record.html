@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDT Payment Record Template for Freelancers</title>
+<meta name="description" content="A copy-paste payment record: order fields, expected requisites, incoming hash, payout hash. One row per order, filled example included — the record that makes a shared address workable.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid #ddd;padding:.4rem .5rem;text-align:left;vertical-align:top}
+code,pre{background:#f4f4f4;border-radius:3px}code{padding:.1rem .3rem;font-size:.9em}
+pre{padding:.8rem;overflow:auto;font-size:.82rem}
+nav{font-size:.9rem;margin-bottom:2rem}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="match-payment-to-order.html">Match a payment to an order</a> · <a href="payment-vs-payout.html">Payment vs payout</a> · <a href="two-orders-same-amount.html">Same amount, two orders</a> · <a href="fake-usdt-payment-screenshot.html">Screenshot vs hash</a> · <a href="late-or-partial-payment.html">Late or short</a></nav>
+
+<h1>The payment record: one row per order, two hashes, no guessing</h1>
+<p>On a shared settlement address the record is the only thing separating orders. It takes ninety seconds per job and settles every later dispute. Keep it in a sheet, a ticket or a note — anywhere you can search.</p>
+
+<h2>Fields</h2>
+<table>
+<tr><th>Group</th><th>Field</th><th>Why</th></tr>
+<tr><td>Order</td><td>reference, buyer, item, agreed amount</td><td>the binding the link cannot carry</td></tr>
+<tr><td>Requisites</td><td>invoice URL, printed settlement address, created, expires</td><td>what you actually told the buyer</td></tr>
+<tr><td>Incoming</td><td>TXID, sender address, amount, status checked</td><td>the first hash and its four checks</td></tr>
+<tr><td>Payout</td><td>requested at, payout TXID, amount, checked</td><td>the second hash, separately</td></tr>
+<tr><td>Decision</td><td>credited / unresolved / refunded, note</td><td>why the order closed</td></tr>
+</table>
+
+<h2>Filled example (synthetic)</h2>
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td>Reference / buyer</td><td>ORD-1042 / client A (Telegram @a)</td></tr>
+<tr><td>Item / amount</td><td>logo, 2 variants / 50.00 USDT TRC-20</td></tr>
+<tr><td>Invoice</td><td>…/?NTAuMDB8MTc5NzI4MTg0Ng, printed TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR</td></tr>
+<tr><td>Created / expires</td><td>12:00 / 16:00 (four hours)</td></tr>
+<tr><td>Incoming TXID</td><td>reported 12:46 — SUCCESS, USDT contract, To = printed, 50.000000 ✔</td></tr>
+<tr><td>Sender</td><td>TYd… (matches client A's wallet, quoted ORD-1042)</td></tr>
+<tr><td>Payout</td><td>requested 12:50, TXID pending, amount 50.00</td></tr>
+<tr><td>Decision</td><td>credited; delivered after incoming check, payout pending</td></tr>
+</table>
+
+<h2>Rules that make it work</h2>
+<ul>
+<li>Write the reference <b>before</b> sharing the link. A record written after the hash is a reconstruction, not evidence.</li>
+<li>Hash unique per row — the same transfer can be presented twice.</li>
+<li>Two hashes, dated: incoming and payout. A single hash proves the buyer paid, not that you were paid.</li>
+<li>Amounts exact to six decimals; 50 and 50.000000 are the same, 50 and 49.9 are not.</li>
+<li>Unresolved is a real state — use it instead of guessing.</li>
+</ul>
+
+<h2>Copy-paste header</h2>
+<pre>reference | buyer | item | amount | invoice_url | address_on_card | created | expires |
+incoming_txid | sender | incoming_checks | payout_requested | payout_txid | decision | note</pre>
+<p>What to do with each hash: <a href="verify-payment.html">the four checks</a>. Why the second hash exists at all: <a href="payment-vs-payout.html">payment vs payout</a>.</p>
+</body>
+</html>

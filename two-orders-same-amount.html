@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two USDT Orders, Same Amount — Which One Was Paid?</title>
+<meta name="description" content="Identical amounts are the normal case, not the exception. Why the shared address cannot separate them, what a reference does, and the double-credit trap the hash check alone will not catch.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.stop{border-left:3px solid #8a2b2b;background:#fdf3f3;padding:.7rem 1rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="match-payment-to-order.html">Match a payment to an order</a> · <a href="verify-payment.html">Verify a payment</a> · <a href="payment-vs-payout.html">Payment vs payout</a> · <a href="fake-usdt-payment-screenshot.html">Screenshot vs hash</a> · <a href="usdt-payment-record.html">Payment record</a> · <a href="late-or-partial-payment.html">Late or short</a></nav>
+
+<h1>Two orders, same amount — so which one did the transfer pay?</h1>
+<p>Identical prices are everyday: two logo variants at 30 USDT, two seats at 40, two hours of the same rate. On-chain, both transfers look the same — same token, same settlement address, same SUCCESS, same amount. The chain will never answer this for you.</p>
+
+<h2>1. What the shared address cannot do</h2>
+<p>One address for many orders means the recipient field stops discriminating. An address-per-order design does discriminate, at the cost of tracking addresses; on a shared address the separation has to come from data you keep.</p>
+
+<h2>2. The reference decides, and only you hold it</h2>
+<p>Attach <code>ORD-1042</code> to the invoice before sharing it, note the buyer and the minute. When a hash arrives, the reference the buyer quotes plus the sender address in Token Transfers is the discrimination — not the amount.</p>
+
+<h2>3. The double-credit trap</h2>
+<div class="stop">
+<p>An identical hash can be presented twice, against two orders. Verification passes both times: same SUCCESS, same To, same amount. Only a lookup of "has this TXID already been credited" catches it.</p>
+</div>
+<p>Keep the hash on the order row with a uniqueness rule, and check the hash against earlier rows before crediting.</p>
+
+<h2>4. Order of operations that holds</h2>
+<ol>
+<li>Reference written down → link shared.</li>
+<li>Hash received → four checks (SUCCESS, contract, To, amount).</li>
+<li>Hash not seen before → credit <b>that</b> reference.</li>
+<li>Reference unknown, or hash already used → unresolved, ask.</li>
+</ol>
+
+<h2>5. When to stop matching</h2>
+<p>Stop when two open orders both remain candidates and no sender link exists. Ask the buyer for the reference and the sending wallet, wait — do not credit the nearest guess. One wrong credit means one delivered job unpaid and one real buyer whose transfer got consumed.</p>
+
+<h2>The remaining gap</h2>
+<p>Nothing here is automatic: the gateway cannot distinguish two invoices by itself, so a duplicate-amount workflow is a discipline, not a feature. The record for keeping reference and both hashes side by side is <a href="usdt-payment-record.html">here</a>.</p>
+</body>
+</html>

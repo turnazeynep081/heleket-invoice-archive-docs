@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Payment Screenshot Is Not Proof — Check USDT Before Delivery</title>
+<meta name="description" content="A screenshot is an image, an approve is neither transfer nor payment, and a cached card shows a status. The four fields that settle it, and what an approval does or does not mean.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.warn{border-left:3px solid #8a2b2b;background:#fdf3f3;padding:.7rem 1rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="verify-payment.html">Verify a payment</a> · <a href="match-payment-to-order.html">Match a payment to an order</a> · <a href="audit.html">Audit</a> · <a href="two-orders-same-amount.html">Same amount, two orders</a> · <a href="payment-vs-payout.html">Payment vs payout</a> · <a href="usdt-payment-record.html">Payment record</a> · <a href="late-or-partial-payment.html">Late or short</a></nav>
+
+<h1>A screenshot is a picture. The hash is the payment.</h1>
+<p>Three things get confused in a hurry: an image of a wallet, an approval, and a transfer. Only the last one moves money.</p>
+
+<h2>1. Why the image fails</h2>
+<p>A screenshot proves nothing the sender chose to show. Cropped, older, another network, another token, another recipient, edited — it survives all of these. The standard request is two words: <b>send the TXID</b>.</p>
+
+<h2>2. An approve is not a payment</h2>
+<div class="warn">
+<p><code>approve</code> grants an allowance: the spender may move up to the approved amount, and the funds stay on the buyer's wallet. Nothing has arrived. A verified approval means the buyer authorised a limit — not that they paid, and not that the limit was used.</p>
+</div>
+<p>An approval also exists without the invoice behind it. The order stays open until a <code>transferFrom</code> or an incoming transfer actually lands.</p>
+
+<h2>3. The cached card</h2>
+<p>A page that loads from a cache can show a stale amount and a status that is minutes or days old. If the numbers look wrong against what you just created, reload once before treating the screen as evidence.</p>
+
+<h2>4. The four fields that settle it</h2>
+<ol>
+<li><b>Status</b> — <code>SUCCESS</code>. Failed is failed, pending is not paid.</li>
+<li><b>Contract</b> — <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>. A lookalike USDT token on another contract is not Tether's.</li>
+<li><b>To</b> — the address printed on your card, character for character.</li>
+<li><b>Amount</b> — exact, in USDT with six decimals (50 USDT = 50.000000).</li>
+</ol>
+<p>All four, or it is not your payment. The step-by-step walk through those fields is <a href="verify-payment.html">here</a>; the three-value check is on the <a href="audit.html">audit page</a>.</p>
+
+<h2>5. Releasing the order</h2>
+<p>Then attach the hash to the order and check it has not been used before — the same transfer can be shown twice. Only after that do you deliver. If the client insists on a screenshot, take it, but verify anyway.</p>
+
+<h2>Honest limit</h2>
+<p>The checks are on-chain and available to anyone with the hash; they say nothing about the seller's custody or the payout. On a settlement-address flow, the incoming transfer is only the first half — <a href="payment-vs-payout.html">the payout is separate</a>.</p>
+</body>
+</html>
