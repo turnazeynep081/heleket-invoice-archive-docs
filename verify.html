@@ -79,6 +79,12 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
 
 <p>The statuses, the <code>order_id</code> reuse property and the amount minimums on the API side are on the <a href="invoice-flow.html">Invoice flow</a> page.</p>
 
+<h2>Where the invoice record lives</h2>
+
+<p>Invoices exist in the gateway's own store, not in a Heleket business cabinet: the payment page is the record. They can be checked against the chain instead — token contract, network and amount — and the <a href="invoice-flow.html#the-deposit-address">deposit address note</a> describes what a payer can verify without trusting the page.</p>
+
+<p>Connecting a wallet on the payment page signs a message, not a transfer: no gas is spent and nothing moves. The settlement step that follows is an <code>approve</code> against the USDT contract — the wallet shows the spender and the spending cap, and the invoice amount is the cap reference. Nothing is transferred until the gateway settles to the receiving address.</p>
+
 <h2>What this build passes</h2>
 
 <p>Checks run against the build on 14 December 2026 with the replay scripts and fixtures in the source repository. Self-reported, not a certification.</p>

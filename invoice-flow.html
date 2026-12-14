@@ -51,6 +51,10 @@
   <tr><td><code>merchant_amount</code></td><td>the amount credited to the merchant side after commission</td></tr>
 </table>
 
+<h2 id="the-deposit-address">The deposit address</h2>
+
+<p>The address in the deposit block is the settlement address the gateway attached to that invoice — the payer sends the network transfer there and the gateway settles to the receiving address. Before paying, a payer can check three things without trusting the page: the network matches the invoice, the token is the real USDT contract (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code> on TRON, behind the explorer link), and the amount matches. The address changes per invoice; it is not the receiving wallet.</p>
+
 <h2>order_id reuse</h2>
 
 <p>Creating an invoice with an <code>order_id</code> that already exists returns the existing invoice instead of a second one. <code>order_id</code> was treated as unique per merchant and no new invoice was generated for a live order. A matching behaviour is documented for merchant payouts, where repeating an <code>order_id</code> returns the existing payout. The two flows are not assumed to behave identically beyond that reuse property.</p>
