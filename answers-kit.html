@@ -73,6 +73,19 @@ if the To is not your printed address or the amount differs, it is not your paym
 three-value check is on the audit page:
 https://turnazeynep081.github.io/heleket-invoice-archive-docs/audit.html</pre>
 
+<h2>8. Technical replies without a link (P1–P5)</h2>
+<pre>P1 matching: keep the order↔invoice binding on your side; on confirmation compare network,
+token contract, recipient and amount; put a unique constraint on order fulfilment so a
+duplicate notification cannot re-issue the goods.
+P2 screenshot: a screenshot is not proof — ask for the transaction id and check it in the
+explorer of that network; recipient, token, amount and final status must match.
+P3 "no account": absence of signup says nothing about custody or payout — ask who controls
+the receiving address, how withdrawal works, and where you go when a payment is disputed.
+P4 first integration: replay success, expiry and failure on synthetic data; also replay the
+duplicate delivery and the "confirmed incoming, payout not yet made" state.
+P5 bot: the bot needs its own order journal — order id, expected amount, verification result;
+handle redeliveries idempotently; never release goods on a screenshot alone.</pre>
+
 <h2>House style</h2>
 <p>Each reply answers the asked question first, names one limitation plainly, and links once. No superlatives, no "100% safe", no promises about payouts you cannot back with a hash.</p>
 </body>
