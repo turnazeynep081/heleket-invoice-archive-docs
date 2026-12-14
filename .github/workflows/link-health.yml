@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Fetch both entries with a browser user agent
+      - name: Fetch both entries, status code and generator marker
         run: |
           set -u
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
@@ -25,20 +25,27 @@ jobs:
             url="$1"
             code=000
             for attempt in 1 2 3; do
-              code=$(curl -sS -o /dev/null -L \
+              body=$(mktemp)
+              code=$(curl -sS -o "$body" -L \
                 --max-time 20 --connect-timeout 10 \
                 -A "$UA" \
                 -H 'Accept: text/html,application/xhtml+xml' \
                 -H 'Accept-Language: en-GB,en;q=0.9' \
                 -w '%{http_code}' "$url") || code=000
-              echo "attempt $attempt: $url -> $code"
-              [ "$code" = "200" ] && break
+              echo "attempt $attempt: $url -> $code ($(wc -c < "$body") bytes)"
+              if [ "$code" = "200" ]; then break; fi
               sleep 20
             done
             if [ "$code" != "200" ]; then
               echo "::error title=non-200::$url returned $code"
               fail=1
+            elif ! grep -q 'affiliateGenerateBtn' "$body"; then
+              # A 200 block page from the CDN also passes the status check;
+              # only the real card carries the generator markup.
+              echo "::error title=no-generator-marker::$url answered 200 but the body is not the invoice card (likely a CDN block page)"
+              fail=1
             fi
+            rm -f "$body"
           }
 
           check 'https://heleket-invoice-archive.net/'
@@ -48,7 +55,12 @@ jobs:
 
       - name: Mirror page
         run: |
-          code=$(curl -sS -o /dev/null -L --max-time 20 -A 'curl/8' -w '%{http_code}' \
+          body=$(mktemp)
+          code=$(curl -sS -o "$body" -L --max-time 20 -A 'curl/8' -w '%{http_code}' \
             'https://turnazeynep081.github.io/heleket-invoice-archive-docs/') || code=000
-          echo "mirror -> $code"
-          [ "$code" = "200" ] || { echo "::error title=non-200::mirror returned $code"; exit 1; }
+          echo "mirror -> $code ($(wc -c < "$body") bytes)"
+          if [ "$code" != "200" ]; then
+            echo "::error title=non-200::mirror returned $code"; exit 1
+          elif ! grep -q 'heleket-invoice-archive' "$body"; then
+            echo "::error title=no-marker::mirror answered 200 but the body looks wrong"; exit 1
+          fi
