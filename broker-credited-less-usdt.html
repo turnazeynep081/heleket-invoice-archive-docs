@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broker Credited Less USDT Than You Sent</title>
+<meta name="description" content="Two cases that end at 98 USDT: the network took the difference, or the broker did. How to tell which, from the hash alone, before you open a dispute.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid #ddd;padding:.4rem .5rem;text-align:left;vertical-align:top}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.k{border-left:3px solid #2b6b8a;background:#f2f8fb;padding:.7rem 1rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="verify-payment.html">Verify a payment</a> · <a href="late-or-partial-payment.html">Late or short</a> · <a href="usdt-payment-record.html">Payment record</a></nav>
+
+<h1>You sent 100, 98 arrived. Which side took it?</h1>
+<p>Two identical outcomes, two different culprits: the fee on the way out, or the counterparty's books on the way in. The hash tells them apart in a minute — the ticket thread usually never does.</p>
+
+<h2>1. Case A — the network took it</h2>
+<p>A TRC-20 transfer has an energy/bandwidth cost. When a sender pays that cost out of the transferred amount (common from exchanges and some wallets), the recipient sees less than the sender typed. In the hash: <b>one</b> transaction, the amount on-chain is already 98, and the sender's screen still said 100.</p>
+
+<h2>2. Case B — the broker took it</h2>
+<p>This is a two-stage flow. Buyer pays 100 to a settlement address; the broker later pays you. In the hash pair: the incoming transaction is <b>100</b> — full amount, clean recipient — and only the payout transaction is 98. The difference lives between the two hashes, which means it is a books problem, not a chain problem.</p>
+
+<h2>3. Distinguishing them</h2>
+<table>
+<tr><th>What you check</th><th>Case A (network)</th><th>Case B (counterparty)</th></tr>
+<tr><td>Incoming amount on-chain</td><td>98</td><td>100</td></tr>
+<tr><td>Fee visible as a separate movement</td><td>no</td><td>no — the fee shows in the <b>gap</b> between stages</td></tr>
+<tr><td>Number of relevant transactions</td><td>one</td><td>two</td></tr>
+<tr><td>Who to argue with</td><td>nobody — it is the price of sending</td><td>the counterparty, with two hashes</td></tr>
+</table>
+<div class="k"><p>Rule: if the incoming hash already shows the short amount, the network did it. If the incoming hash is full and only the payout is short, you have a counterparty problem and <b>two hashes</b> to prove it.</p></div>
+
+<h2>4. What "98" costs you in an argument</h2>
+<p>A 2% shortfall looks like nothing until it repeats. State the amount as <em>net of fees</em> in the request ("100 USDT net, sender pays the network cost") and check the first payment fully before accepting a flow that loses a bit each time. On under-delivery in this archive the options are: ask for the difference, credit partially in writing, or refund and restart — <a href="late-or-partial-payment.html">laid out here</a>.</p>
+
+<h2>5. The evidence to keep</h2>
+<p>Both transactions if there are two, the exact request text with the amount and the word "net", and the moment the shortfall was noticed. Written into the order row, that is a resolvable case; kept in chat, it is an opinion. Fields: <a href="usdt-payment-record.html">the record</a>.</p>
+
+<h2>Honest limit</h2>
+<p>This page tells you which side is short, not who is right. Fee policies differ per wallet and exchange, and a "net" agreement means nothing if the buyer's app silently deducts anyway — which is exactly why the first two payments get checked in full.</p>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDT ödemesi onaylandı ama satıcıya ödeme yok</title>
+<meta name="description" content="Gelen USDT transferi ile satıcıya yapılan ödeme iki ayrı olaydır. Her hash neyi kanıtlar, kart durumu neyi kanıtlamaz ve ilk hash varken ikincisi yoksa ne istenir.">
+<link rel="alternate" hreflang="en" href="payment-vs-payout.html">
+<link rel="alternate" hreflang="tr" href="tr-usdt-odeme-onaylandi-saticiya-odeme-yok.html">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid #ddd;padding:.45rem .55rem;text-align:left;vertical-align:top}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.note{border-left:3px solid #2b6b8a;background:#f2f8fb;padding:.7rem 1rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Belgeler</a> · <a href="match-payment-to-order.html">Ödemeyi siparişle eşleştir</a> · <a href="verify-payment.html">Ödemeyi doğrula</a> · <a href="receiving.html">Satıcı olarak tahsilat</a> · <a href="broker-credited-less-usdt.html">Broker credited less</a></nav>
+
+<h1>"Ödeme onaylandı" ile "satıcıya ödendi" iki ayrı cümledir</h1>
+<p>Para doğrudan cüzdanınıza değil bir tahsilat adresine düştüğünde, tek transfer ikiye ayrılır: alıcının gelen ödemesi ve size yapılan ödeme. Gönderenleri, alıcıları ve hash'leri farklıdır — ve yalnızca ikincisi parayı harcayabileceğiniz yere koyar.</p>
+
+<h2>1. Gelen transfer operatörde biter</h2>
+<p>Kontrol etmeye değer: <code>SUCCESS</code>, gerçek USDT sözleşmesi, <b>To</b> alanında tahsilat adresi, tam tutar. Bu, alıcının ödediğini kanıtlar. Size ödendiğini kanıtlamaz — USDT, kontrol etmediğiniz bir adreste duruyordur.</p>
+
+<h2>2. Kart durumu ödeme değildir</h2>
+<p>Gelen transfer onaylandığı anda kart "ödendi" gösterebilir. Sayfa bir tahsilat adresi göstermiyorsa bu aynı zamanda canlı uygulama değil önbellek alıntısı işaretidir; sonuç çıkarmadan önce yeniden yükleyin. Her durumda durum, faturayı anlatır, bakiyenizi değil.</p>
+
+<h2>3. Ödeme ayrı ve elle istenir</h2>
+<p>Burada ödeme, sipariş referansı ve cüzdan adresinizle operatörden istenir ve elle yapılır — planlı bir süpürme, yayınlanmış bir süre yok. Dürüst beklenti "sonra ve bir insan tarafından", "anında" değil.</p>
+
+<h2>4. Ne istenmeli</h2>
+<div class="note">
+<p><b>Ödeme işlem hash'ini</b> isteyin ve gelen transferi nasıl kontrol ettiyseniz aynı şekilde kontrol edin: SUCCESS, USDT sözleşmesi, <b>To</b> = sizin adresiniz, tam tutar. Tek siparişte iki hash fazlalık değil — iki yarısının da olduğunun tek kaydıdır.</p>
+</div>
+
+<h2>5. Karşılaştırma</h2>
+<table>
+<tr><th></th><th>Gelen ödeme</th><th>Ödeme (payout)</th></tr>
+<tr><td>Gönderen → alıcı</td><td>alıcı → tahsilat adresi</td><td>operatör → sizin cüzdanınız</td></tr>
+<tr><td>Neyi kanıtlar</td><td>alıcının ödediğini</td><td>sizin aldığınızı</td></tr>
+<tr><td>Tetikleyici</td><td>alıcı gönderir</td><td>siz referansla istersiniz</td></tr>
+<tr><td>Süre</td><td>dakikalar</td><td>elle, yayınlanmış SLA yok</td></tr>
+<tr><td>Yoksa</td><td>sipariş ödenmemiş kalır</td><td>para operatörde durur</td></tr>
+</table>
+
+<h2>Yalnızca ilk hash varsa</h2>
+<p>Malı ikinci kez teslim etmeyin, alıcıya yeniden fatura kesmeyin, farkı henüz zarar saymayın. Ödemeyi sipariş referansıyla isteyin, iki zaman damgasını tutun; ikinci hash gelmezse büyütülecek şey fatura değil bu boşluktur. İki hash için kayıt şablonu <a href="usdt-payment-record.html">burada</a>.</p>
+
+<h2>Dürüst sınır</h2>
+<p>Bu arşiv için yayınlanmış onaylı bir gelen-ödeme ve payout hash çifti yok; yani "ödemeler yapılıyor" burada belge, doğrulanmış gerçek değil. Herkesin doğrulayabildiği şey iki aşamanın şekli ve her hash'teki dört kontroldür.</p>
+</body>
+</html>

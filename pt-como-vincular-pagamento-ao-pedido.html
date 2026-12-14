@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como vincular um pagamento USDT TRC-20 ao pedido</title>
+<meta name="description" content="Dois pedidos, mesmo valor, um endereço de liquidação comum: como o vendedor mantém o pagamento ligado ao pedido certo — referência própria, valor exato, prazo, conferência do hash e a regra para parar quando fica ambíguo.">
+<link rel="alternate" hreflang="en" href="match-payment-to-order.html">
+<link rel="alternate" hreflang="pt-BR" href="pt-como-vincular-pagamento-ao-pedido.html">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.12rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid #ddd;padding:.45rem .55rem;text-align:left;vertical-align:top}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.stop{border-left:3px solid #8a2b2b;background:#fdf3f3;padding:.7rem 1rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentação</a> · <a href="invoice-in-a-minute.html">Cobrança em um minuto</a> · <a href="verify-payment.html">Conferir um pagamento</a> · <a href="payment-vs-payout.html">Pagamento vs repasse</a> · <a href="broker-credited-less-usdt.html">Broker credited less</a></nav>
+
+<h1>Vincule cada pagamento USDT ao pedido certo — sem confiar em capturas</h1>
+<p>Você já sabe receber USDT. A pergunta difícil é a chata: <b>qual pedido este pagamento quitou?</b> Uma captura responde "alguém diz que pagou". Um hash responde "saiu tanto USDT para este endereço". Nenhum dos dois responde "para <i>este</i> pedido", a menos que você tenha construído o vínculo.</p>
+
+<h2>1. O problema é o endereço comum</h2>
+<p>Com um endereço de liquidação para tudo, toda entrada se parece com as outras. Dois pedidos de 50 USDT são indistinguíveis na carteira: os valores batem, o destinatário bate, e os dois estão SUCCESS na rede. Um endereço por pedido resolve à custa de manter endereços; com endereço comum, o vínculo é seu. Esta página é sobre carregar esse vínculo direito.</p>
+
+<h2>2. A referência é sua, não do link</h2>
+<p>Os links de cobrança deste arquivo carregam um valor e um prazo — sem id de pedido, de propósito, para que o link possa ser gerado em qualquer lugar, inclusive por um shell ou um agente. A referência existe só no seu sistema: <code>PED-1042</code> ao lado da URL, do comprador, do valor esperado e do minuto de criação. Se nada foi escrito antes de enviar o link, o pagamento é anônimo por mais limpo que o hash pareça depois.</p>
+
+<h2>3. Valor e prazo fazem parte do trabalho</h2>
+<p>Um valor exato (50,00, não "50") e um prazo de quatro horas reduzem o campo: uma transferência de 50,00 dentro da janela é candidata. Não identifica o comprador. Trate valor e horário como filtros, nunca como prova.</p>
+
+<h2>4. Confira o hash e anexe ao pedido</h2>
+<p>Quando o comprador avisa que enviou, pegue o TXID e confira você mesmo: <code>SUCCESS</code>, contrato do USDT real da Tether (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>), campo <b>To</b> igual ao endereço impresso, valor exato até o centavo. Depois guarde o hash na linha do pedido. São quatro conferências — <a href="verify-payment.html">as mesmas de sempre</a>.</p>
+
+<h2>5. Quando continua ambíguo, pare</h2>
+<div class="stop">
+<p><b>Regra:</b> se dois pedidos abertos podem ser donos do mesmo transferência, deixe em aberto e pergunte. Não escolha o mais provável — errar significa entregar um trabalho que ninguém pagou e consumir o pagamento de um comprador real.</p>
+</div>
+<p>Três perguntas resolvem a maioria dos casos: qual referência o comprador citou, o endereço de envio em Token Transfers é dele, e este TXID já foi creditado em outro pedido antes?</p>
+
+<h2>Exemplo</h2>
+<table>
+<tr><th>Campo</th><th>Pedido A</th><th>Pedido B</th></tr>
+<tr><td>Referência</td><td>PED-1042</td><td>PED-1043</td></tr>
+<tr><td>Valor / rede</td><td>50 USDT, TRC-20</td><td>50 USDT, TRC-20</td></tr>
+<tr><td>Criado / expira</td><td>12:00 / 16:00</td><td>12:10 / 16:10</td></tr>
+<tr><td>TXID recebido</td><td>informado pelo comprador A</td><td>não informado</td></tr>
+<tr><td>Vínculo de envio</td><td>a conferir</td><td>desconhecido</td></tr>
+<tr><td>TXID do repasse</td><td>ainda não</td><td>ainda não</td></tr>
+<tr><td>Decisão</td><td>conferir e creditar A</td><td>aguardando</td></tr>
+</table>
+<p>Os dois pedidos compartilham valor e endereço. O comprador A citar <code>PED-1042</code> é o que torna o transferência creditável para A — e mesmo assim você confere se o mesmo hash já não foi usado antes.</p>
+
+<h2>O que isso ainda não dá</h2>
+<p>Nenhum casamento automático: o gateway não distingue duas cobranças sozinho, então um checkout que promete "pago automaticamente" promete demais aqui. E pagamento creditado não é repasse — quando um operador guarda os fundos, <a href="payment-vs-payout.html">o segundo hash vem depois</a>.</p>
+</body>
+</html>

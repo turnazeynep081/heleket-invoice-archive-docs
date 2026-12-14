@@ -11,7 +11,13 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 - A screenshot is not proof: https://turnazeynep081.github.io/heleket-invoice-archive-docs/fake-usdt-payment-screenshot.html
 - Incoming payment vs merchant payout: https://turnazeynep081.github.io/heleket-invoice-archive-docs/payment-vs-payout.html
 - Late or short payments: https://turnazeynep081.github.io/heleket-invoice-archive-docs/late-or-partial-payment.html
+- Broker credited less than you sent: https://turnazeynep081.github.io/heleket-invoice-archive-docs/broker-credited-less-usdt.html
 - Payment record template: https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-payment-record.html
+
+## Languages
+
+- PT: como vincular o pagamento ao pedido — https://turnazeynep081.github.io/heleket-invoice-archive-docs/pt-como-vincular-pagamento-ao-pedido.html
+- TR: ödeme onaylandı, satıcıya ödeme yok — https://turnazeynep081.github.io/heleket-invoice-archive-docs/tr-usdt-odeme-onaylandi-saticiya-odeme-yok.html
 
 ## Agent integration
 
