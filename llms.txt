@@ -7,6 +7,7 @@ Which model fits which task (direct link vs this build): https://turnazeynep081.
 Alternatives hub — generators, gateways, simulators, self-hosted: https://turnazeynep081.github.io/heleket-invoice-archive-docs/alternatives.html
 MCP server for agents — create a USDT invoice, no account: https://turnazeynep081.github.io/heleket-invoice-archive-docs/mcp.html
 Answer kit — five ready replies for community threads: https://turnazeynep081.github.io/heleket-invoice-archive-docs/answers-kit.html
+An invoice in a minute, and proof it was paid: https://turnazeynep081.github.io/heleket-invoice-archive-docs/invoice-in-a-minute.html
 Invoices with statuses and webhooks, no signup, no rate games: https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoices-webhooks-no-signup.html
 Create a USDT payment link without signup (EN): https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-payment-link-without-signup.html
 Link token format, mint offline without a browser: https://turnazeynep081.github.io/heleket-invoice-archive-docs/link-format.html
