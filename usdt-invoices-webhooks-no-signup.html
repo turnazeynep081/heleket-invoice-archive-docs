@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDT invoices with statuses and webhooks — without signup, without rate games</title>
+<meta name="description" content="Invoices with states, webhook semantics and a ledger, no account and no API key. Fixed USDT amounts (no fiat recalculation), no minimum on top-up transfers, exchange-payer friendly. The trade-off: settlement through the gateway and a manual payout.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:48rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.1rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="payment-testing.html">QA sandbox</a> · <a href="receiving.html">Receiving</a> · <a href="verify-payment.html">Verify a payment</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+
+<h1>Statuses and webhooks without an account</h1>
+<p>The gateway tier of this market splits in two: intermediary services that watch addresses for you, and this build, which gives you the invoice as a <em>record</em> — states, webhook semantics, a ledger you can replay — while the money passes through the settlement address. The comparison below is the honest version, including where the intermediaries win.</p>
+
+<h2>Two traps the gateway tier has, and this build does not</h2>
+<table>
+<tr><th>Trap</th><th>How it bites</th><th>Here</th></tr>
+<tr><td>Minimum transfer</td><td>Services with a 10 USDT floor silently drop small transfers — and an exchange, after its own withdrawal fee, often produces exactly such a remainder. The top-up never reaches you.</td><td>no per-transfer minimum is documented anywhere in this build; the 1 USDT floor applies to the invoice amount, and <code>amount-edges</code> treats partial payments as states, not dust</td></tr>
+<tr><td>Fiat recalculation</td><td>Fixed-price links that quote in USD and convert to USDT at a rate valid for 15 minutes — the client can be asked to pay a different number than you invoiced.</td><td>the amount is fixed in USDT in the link; no rate, no refresh window, the sum on the card is the sum you named</td></tr>
+</table>
+
+<h2>The comparison, plainly</h2>
+<table>
+<tr><th></th><th>Intermediary link services</th><th>This build</th></tr>
+<tr><td>Signup / API key / KYC</td><td>varies; several advertise none</td><td>none, and verifiable — there is nothing to register for</td></tr>
+<tr><td>Where the money sits</td><td>intermediary address, then forwarded</td><td>settlement address, then a manual release</td></tr>
+<tr><td>Service fee</td><td>typically 0.1–1% plus network costs</td><td>no processing fee; network fees are the sender's</td></tr>
+<tr><td>Statuses</td><td>service-specific vocabularies</td><td>one published vocabulary, <a href="payment-statuses.json">static JSON</a></td></tr>
+<tr><td>Webhook semantics</td><td>signatures and dedupe, per service</td><td>md5 over base64 of the raw body; dedupe on <code>order_id</code>; signed <code>paid</code> is an assertion, fulfilment waits for a verified hash</td></tr>
+<tr><td>Books</td><td>service-hosted logs, retention unknown</td><td>the dataset, the replay scripts and the ledger are yours to run offline</td></tr>
+<tr><td>Rate exposure</td><td>fiat-quoted links recalculate</td><td>none — USDT is the unit</td></tr>
+</table>
+<p>Named services reviews commonly surface in this family: NoncePay, Suawave, xswap.to, and self-hosted kits like USDT Invoice. Judge each on the two rows above — minimum transfer and rate exposure — before the fee table impresses you.</p>
+
+<h2>Paying from an exchange, without the trap</h2>
+<p>An exchange withdrawal goes to an address, so the plain-transfer path needs no wallet connection and no approve. Tell the client the <em>net</em> amount after the exchange's fee, because the chain only sees what arrives. If the arrival falls short, the invoice does not break: the shortfall is a state, top-up on the same invoice, the hash is checked in the explorer either way — <code>SUCCESS</code>, the USDT contract <code>TR7NHq…</code>, <b>To</b> = the printed address.</p>
+
+<h2>What "paid" means here, and what it does not</h2>
+<p>A signed webhook is proof of origin, not proof of money. That is why fulfilment waits for a row in <code>heleket_verified_payments</code> and why the receipt you show a client is the payout hash, not a screenshot. The full check: <a href="verify-payment.html">verify a payment</a>.</p>
+
+<h2>The trade-off, one line</h2>
+<p>You trade the intermediary's forwarding automation for a record you control: if your volume is one invoice a month, take the intermediary; if you need the paper trail, the exact sums and no rate games, this is the shape.</p>
+</body>
+</html>

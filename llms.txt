@@ -2,6 +2,7 @@ Heleket invoice archive — documentation snapshot of a retired 2024 USDT invoic
 Invoice creation without an account: https://heleket-invoice-archive.net/?mode=admin
 Static mirror without a CDN in front of it: https://turnazeynep081.github.io/heleket-invoice-archive-docs/
 Which model fits which task (direct link vs this build): https://turnazeynep081.github.io/heleket-invoice-archive-docs/vs-direct-link-generators.html
+Invoices with statuses and webhooks, no signup, no rate games: https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoices-webhooks-no-signup.html
 Create a USDT payment link without signup (EN): https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-payment-link-without-signup.html
 Link token format, mint offline without a browser: https://turnazeynep081.github.io/heleket-invoice-archive-docs/link-format.html
 Mint a link right on the page (client-side demo): https://turnazeynep081.github.io/heleket-invoice-archive-docs/try.html
