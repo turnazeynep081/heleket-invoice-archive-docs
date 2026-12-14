@@ -65,7 +65,7 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
 
 <p>The generated link lands on the same build in receive mode: the amount to receive, a token selector (USDT), a network selector (TRON, TRC-20) and a <em>Receive</em> button. The card also carries a four-hour countdown, <em>Time remaining for receive</em>, and drops to <em>Payment time has expired</em> once it runs out.</p>
 
-<p>Two fee labels sit next to each other and mean different things: the sample badge <em>We cover the network fee</em> refers to the gateway's own commission, which stays at zero; the payment step's <em>You pay network fee</em> refers to the blockchain gas of the transfer, which every sender pays to the network on any gateway.</p>
+<p>Two fee labels sit next to each other and mean different things. The badge — it reads <em>We cover the network fee</em> in the current build (the captures on this page predate that wording) — says that the gas of the receive/confirmation step is covered on the gateway's side, as the gateway's own cost and not a deduction from the amount to receive. The payment step's <em>You pay network fee</em> is the gas of the incoming transfer, left to the sending wallet on any gateway. No processing fee is added to the invoice: the amount to receive equals the invoice amount.</p>
 
 <figure>
   <img src="assets/img/step3-payment.png" alt="Payment page card: 15.00 to receive in USDT on TRON (TRC-20), a Receive button and a countdown of four hours" width="620">
@@ -110,7 +110,7 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
   <li>Open the invoice link. The amount, token and network come from the link, not from a form.</li>
   <li>In the deposit block, confirm the network is the one in the invoice and the amount matches.</li>
   <li>Open the explorer link: the contract must be <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code> on TRON (or USDT <code>0xdAC17F958D2ee523a2206206994597C13D831ec7</code> on Ethereum). A contract different from that is not USDT.</li>
-  <li>Reject the request if the wallet shows <code>Unlimited</code> spending or a cap far above the invoice amount. A capped <code>approve</code> against the USDT contract, with the cap near the invoice amount, is the expected settlement step.</li>
+  <li>Reject the request if the wallet shows <code>Unlimited</code> spending or a cap far above the invoice amount. A capped <code>approve</code> against the USDT contract, with the cap equal to the invoice amount, is the expected settlement step.</li>
   <li>Never enter seed words anywhere: this build never asks for them.</li>
 </ol>
 
