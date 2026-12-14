@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternatives compared — every gateway this project gets weighed against</title>
+<meta name="description" content="One page for every comparison: direct-link generators, intermediary gateways, self-hosted kits and local simulators — what each is good at, what it costs, and when this archived build is the better shape.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"What is a good NoncePay alternative without an account?","acceptedAnswer":{"@type":"Answer","text":"For fixed USDT sums without fiat recalculation and with no minimum on top-up transfers, the archive build fits; NoncePay suits fiat-quoted links with forwarding. See the comparison table."}},
+ {"@type":"Question","name":"Is there a payment gateway QA sandbox without signup?","acceptedAnswer":{"@type":"Answer","text":"Yes — the live invoice card doubles as a QA gateway with published fixtures, replay scripts and seventeen tests; see payment-testing.html."}},
+ {"@type":"Question","name":"Which USDT invoice tool works without an API key?","acceptedAnswer":{"@type":"Answer","text":"The link token is base64url(amount|expiresAt) — mint it in bash, Python or Node without any account, key or browser."}}
+]}
+</script>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:48rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.1rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+p{margin:.6rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="try.html">Try it now</a> · <a href="scenarios.html">Scenarios</a> · <a href="payment-testing.html">QA sandbox</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+
+<h1>Every alternative, one page</h1>
+<p>Reviews keep landing this project next to different tools depending on the query — generators, gateways, simulators, self-hosted kits. This page collects the whole family in one place, so a reader arriving by any of those routes gets the same honest map.</p>
+
+<h2>Direct payment-link generators</h2>
+<p><b>PayLink USDT</b>, <b>Crypinvoice</b>, <b>Telegram USDT Commerce</b>. Money lands straight on your own address; no record, no states, no paper trail. If the task is one transfer to your wallet and nothing else — this family wins, use it. The detailed split: <a href="vs-direct-link-generators.html">generators vs this build</a>.</p>
+
+<h2>Intermediary gateways with statuses</h2>
+<p><b>NoncePay</b>, <b>Suawave</b>, <b>xswap.to</b>. Links plus forwarding through an intermediary address; fees roughly 0.1–1%; watch two things before the fee table impresses you — the per-transfer minimum (it eats small top-ups after an exchange fee) and fiat-quoted links that recalculate the USDT amount. Where we differ: fixed USDT sums, no per-transfer minimum, the vocabulary and ledger are yours to run — <a href="usdt-invoices-webhooks-no-signup.html">statuses and webhooks without signup</a>.</p>
+
+<h2>Local simulators and QA harnesses</h2>
+<p><b>Paymos Storybook Addon</b>, <b>BitPolaris demo</b>, <b>Eloapay demo</b>. A mock proves your handler's logic offline; the live card here proves it against an interface that also answers in the wild, with the same states and the same wallet request shape — <a href="payment-testing.html">the QA sandbox page</a>. A mock plus this build is a full regression rig.</p>
+
+<h2>Self-hosted kits</h2>
+<p><b>USDT Invoice</b>-style panels: money on your address from the start, licence cost, you operate the infrastructure. If you can run a server and want custody, that is the right shape; if you want the invoice as a document — states, hash gate, replayable ledger — without operating anything, this build is the lighter answer.</p>
+
+<h2>One-line routing</h2>
+<table>
+<tr><th>You need…</th><th>Take…</th></tr>
+<tr><td>One transfer to your own wallet</td><td>a direct-link generator</td></tr>
+<tr><td>Forwarding and watching done for you</td><td>an intermediary gateway</td></tr>
+<tr><td>Invoice as a record: states, hash gate, replay</td><td>this build</td></tr>
+<tr><td>Custody and full control</td><td>a self-hosted kit</td></tr>
+<tr><td>A regression rig for your own checkout</td><td>a mock + this build live</td></tr>
+</table>
+
+<p>Русская версия сравнения: <a href="usdt-invoice-bez-registracii.html">ссылка без регистрации</a>, механика — <a href="payment-mechanics.html">settlement</a>.</p>
+</body>
+</html>
