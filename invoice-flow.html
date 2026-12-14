@@ -73,7 +73,7 @@
 
 <h2>Amounts and expiry</h2>
 
-<p>The 0.5 USDT floor on TRC-20 came out of the contract's own minimum rather than the client: an amount below it was rejected before an invoice existed. Expiry is server-side and short — the browser flow shows a four-hour countdown, the API record carries its own expiry field. A payment that arrives after expiry lands in <code>wrong_amount_waiting</code> and settles late or not at all, which is why late payments were reconciled by hand rather than accepted by the worker.</p>
+<p>The floor on TRC-20 came out of the contract's own minimum rather than the client (0.5 USDT in the 2024 contract, 1 USDT as enforced on 14 Dec 2026): an amount below it was rejected before an invoice existed. Expiry is server-side and short — the browser flow shows a four-hour countdown, the API record carries its own expiry field. A payment that arrives after expiry lands in <code>wrong_amount_waiting</code> and settles late or not at all, which is why late payments were reconciled by hand rather than accepted by the worker.</p>
 
 <h2>Dataset assumptions</h2>
 
