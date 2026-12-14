@@ -97,4 +97,4 @@ Machine-readable summaries:
 
 Dataset, fixtures, replay and reconciler: `https://github.com/turnazeynep081/heleket-invoice-archive`. Contract terms follow the public Heleket pages as read at `doc.heleket.hk` during the 2024 project.
 
-Snapshot taken 14 December 2026. Upstream link health is checked every 15 minutes by `.github/workflows/link-health.yml`.
+Snapshot taken 14 December 2026. Upstream link health is checked every 30 minutes by `.github/workflows/link-health.yml`.
