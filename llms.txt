@@ -85,6 +85,12 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 - Payment after the invoice expires: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/payment-after-expiry.html
 - Matching a payment that arrived late: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/late-payment.html
 
+## Landing notes
+
+- A USDT TRC-20 invoice link for a one-off client: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/trc20-invoice-link.html
+- A crypto invoice for freelancers, without an account: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/crypto-invoice-for-freelancers.html
+- Heleket webhook duplicate deliveries and the offline replay: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/heleket-webhook-duplicate.html
+
 ## Languages
 
 - PT: como vincular o pagamento ao pedido — https://turnazeynep081.github.io/heleket-invoice-archive-docs/pt-como-vincular-pagamento-ao-pedido.html

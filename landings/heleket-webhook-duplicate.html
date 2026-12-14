@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heleket webhook duplicate deliveries — detect, deduplicate, replay — Heleket invoice archive</title>
+<meta name="description" content="Why a Heleket webhook can arrive twice, why event_id dedupe fails, how the raw-body signature check works, and the offline replay of a double-fulfilment case.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/heleket-webhook-duplicate.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Heleket webhook duplicate deliveries">
+<meta property="og:description" content="Why a Heleket webhook can arrive twice, why event_id dedupe fails, how the raw-body signature check works, and the offline replay of a double-fulfilment case.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/heleket-webhook-duplicate.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../scenarios.html">Scenarios</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../compare-gateways.html">Gateways compared</a>
+  </nav>
+</header>
+
+<h1>Heleket webhook duplicate deliveries</h1>
+
+<p class="meta">
+  <span>Landing note</span>
+  <span>Checked 15 December 2026</span>
+</p>
+
+<p>A Heleket webhook can arrive twice for one payment: the same delivery resent after a timeout, or two deliveries with different event ids for the same order. The practical damage is not the noise — it is double fulfilment, an order that ships once per delivery because the handler treats each arrival as new.</p>
+
+<p>The dedupe key that holds is order_id, not event_id: event_id alone misses concurrent duplicates that carry a fresh event id. The signature check comes first, and it is computed over the raw body before JSON parsing — md5(base64(compact JSON body) + api_key); a signature taken over re-serialised JSON does not match. And is_final: true means finished, not successful; success is payment_status == "paid" with is_final true.</p>
+
+<p>The case is reproduced offline in <a href="https://github.com/turnazeynep081/heleket-duplicate-webhooks">heleket-duplicate-webhooks</a>: the same final paid delivery resent and delivered concurrently with a fresh event_id, where no dedupe fulfils three times, dedupe on event_id twice, and dedupe on order_id once. The recorded stream replays against a handler through <a href="https://github.com/turnazeynep081/webhook-replay-harness">webhook-replay-harness</a> without a live gateway, and the signature edge cases — escaped slashes, a duplicated sign key, proxy re-encoding — are collected in <a href="https://github.com/turnazeynep081/heleket-webhook-signature">heleket-webhook-signature</a>.</p>
+
+<p>Related: the delivery model behind all of this — statuses, finality, signature, deduplication — is documented on <a href="../webhook-events.html">webhook events</a> of this mirror, with the machine-readable reference in <a href="../payment-statuses.json">payment-statuses.json</a>.</p>
+
+<footer class="site">
+  <p>Snapshot of 15 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

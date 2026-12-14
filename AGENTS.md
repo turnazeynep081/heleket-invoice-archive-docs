@@ -71,6 +71,12 @@ QA notes (`qa/`), six one-question notes:
 - `qa/late-payment.html` — matching a transfer that arrived late
 - `qa/trc20-invoice-link.html` — where a USDT TRC-20 invoice link without an account comes from
 
+Landing notes (`landings/`), intent-by-case pages:
+
+- `landings/trc20-invoice-link.html` — a USDT TRC-20 invoice link for a one-off client
+- `landings/crypto-invoice-for-freelancers.html` — a crypto invoice for freelancers, without an account
+- `landings/heleket-webhook-duplicate.html` — duplicate deliveries, order_id dedupe, offline replay
+
 Legacy `ru/` URLs, English content (site is English throughout):
 
 - `ru/index.html` — snapshot overview (canonical: `index.html`)
