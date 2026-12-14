@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an auditor can check here, item by item</title>
+<meta name="description" content="The complete audit surface of this build: pinned frontend hash, wallet request shapes, exact mitigate of the approve cap, schema gate, seventeen tests, monitoring that reads the body. What each check can and cannot prove.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:48rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.1rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.cant{color:#8a2b2b}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="verify-payment.html">Verify a payment</a> · <a href="payment-mechanics.html">Settlement</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a></nav>
+
+<h1>What an auditor can check here</h1>
+<p>Ordered from strongest to weakest, with the honest verdict on each: what it proves, and what it cannot. This page exists because "trust me" is not a check — a list of real ones is.</p>
+
+<table>
+<tr><th>Check</th><th>What it proves</th><th>What it cannot prove</th></tr>
+<tr>
+<td>The frontend file is hash-pinned in a separate repository and served unchanged<br><a href="https://github.com/turnazeynep081/heleket-invoice-archive-frontend">frontend repo</a></td>
+<td>the bytes answering your browser are the bytes published — no silent substitution of the page</td>
+<td class="cant">anything about the answers the closed backend returns</td>
+</tr>
+<tr>
+<td>The wallet request shape is documented and finite: message signature, then approve capped at the invoice amount, then a pull by the gateway<br><a href="payment-mechanics.html">settlement page</a></td>
+<td>what a legitimate request looks like; anything outside this shape is provably off-script</td>
+<td class="cant">that the server will always produce that shape — the page cannot police the backend, your wallet screen can</td>
+</tr>
+<tr>
+<td>The cap is bounded to one invoice, not a balance-wide approval; the spender is the printed settlement address</td>
+<td>the maximum damage of a compromised session is the invoice amount, not the wallet</td>
+<td class="cant">that the cap will be small on <i>your</i> invoice if the amount is large — the cap equals the invoice</td>
+</tr>
+<tr>
+<td>A signed <code>paid</code> event is not trusted for fulfilment: goods wait for a matching row in <code>heleket_verified_payments</code><br><a href="https://github.com/turnazeynep081/heleket-invoice-archive/blob/main/docs/schema.sql">schema.sql</a> · <a href="https://github.com/turnazeynep081/heleket-invoice-archive/blob/main/tests/test_schema_contract.py">contract test</a></td>
+<td>the design refuses to treat a webhook assertion as money</td>
+<td class="cant">that the production filler of that table exists in the repository — it does not; the gate's filler is not published</td>
+</tr>
+<tr>
+<td>Seventeen standard-library tests over the guards, the replay and the schema<br><code>python -m unittest discover -s tests</code></td>
+<td>the offline logic runs, the guards are real code, not prose</td>
+<td class="cant">live processing — the tests exercise the exported dataset</td>
+</tr>
+<tr>
+<td>Monitoring reads the body, not just the status code: a CDN block page with HTTP 200 fails the check on a missing marker<br><a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs/blob/main/.github/workflows/link-health.yml">link-health.yml</a></td>
+<td>"200" in the run log is the application, not a challenge page</td>
+<td class="cant">that the generator produces a working invoice on your network</td>
+</tr>
+<tr>
+<td>The dataset, the archived logs and the payout journal are published as-is, discrepancies included<br><a href="https://github.com/turnazeynep081/heleket-invoice-archive">repository</a></td>
+<td>the bookkeeping problems are named and reproducible</td>
+<td class="cant">that they are real payments — the operator says plainly they are synthetic</td>
+</tr>
+</table>
+
+<h2>The three checks that need money</h2>
+<p>Only an actual transfer closes the gap: the incoming hash, the payout hash, and the pair tied to one order reference. Until then any verdict — including "not a drainer" — rests on the items above, which is why the honest classification is a high-risk unverified gateway with a checkable surface.</p>
+
+<h2>How to read the append-only record</h2>
+<p>The order of steps in a legitimate flow is fixed: signature, then capped approve, then the transfer. If a page asks for the approve <i>before</i> showing you the amount and spender, or asks for a permission update or a seed phrase, it is off-script. If it asks for an approval larger than the invoice, the cap story is broken. If the spender differs from the address printed on the card, stop.</p>
+</body>
+</html>
