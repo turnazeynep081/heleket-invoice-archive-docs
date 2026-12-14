@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real transactions — the on-chain proof page</title>
+<meta name="description" content="The page that ends the synthetic-data question: real approve, incoming and payout hashes for one order, verified in the explorer. Published the moment the first funded pass completes.">
+<style>
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
+h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.1rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border-bottom:1px solid #e3e3e3;padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600;background:#fafafa}
+code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+nav{font-size:.9rem;margin-bottom:2rem}
+.wait{border-left:3px solid #b8860b;padding:.6rem .9rem;background:#fffbe9;margin:1.2rem 0}
+</style>
+</head>
+<body>
+<nav><a href="./">Documentation</a> · <a href="audit.html">What an auditor can check</a> · <a href="verify-payment.html">Verify a payment</a> · <a href="https://github.com/turnazeynep081/heleket-invoice-archive/issues">Issue tracker</a></nav>
+
+<h1>Real transactions</h1>
+<p>Everything else on this site is documented from the archive; this page is reserved for the one thing the archive cannot contain: <strong>on-chain hashes from a live order</strong>. Published the moment the first funded pass completes, updated with every subsequent order that opts in.</p>
+
+<div class="wait">
+<p><strong>Status: awaiting the first funded pass.</strong> The drill is fully specified — a burner wallet, a small invoice, the transcript of the signature request, the decoded approve before signing, the transferFrom in the explorer, then the payout pair. When it runs, this page carries three hashes and nothing else will need to be argued.</p>
+</div>
+
+<h2>The commitment, made in advance</h2>
+<table>
+<tr><th>Row</th><th>What will be published</th><th>Checked how</th></tr>
+<tr><td>Approve</td><td>txid, decoded contract, selector, spender, value</td><td>TRONSCAN, decoder; spender must equal the printed settlement address, value must equal the invoice amount</td></tr>
+<tr><td>Incoming</td><td>txid, token contract, To, amount, result</td><td>TRONSCAN; To must equal the printed address, amount must match</td></tr>
+<tr><td>Payout</td><td>txid, To (the merchant's address as named in the request), amount</td><td>TRONSCAN; tied to the order reference from the tracker issue</td></tr>
+</table>
+
+<h2>Why promise it in advance</h2>
+<p>Because a proof published after a dispute is worth less than a format promised before it. The three-row table above is the commitment; when the hashes land, they land into this exact shape, and any reviewer can re-walk every link. The project's own <a href="https://github.com/turnazeynep081/heleket-invoice-archive/blob/main/docs/integration-limits.md">integration limits</a> say the same thing in prose — this page is its live counterpart.</p>
+
+<h2>For reviewers who want to run it themselves</h2>
+<p>The drill is reproducible: mint a small invoice (<a href="link-format.html">token recipe</a>), walk the card, and — if you opt in — send your own pair of hashes for publication under your reference. The tracker is the contact surface; there is no form and no account.</p>
+</body>
+</html>

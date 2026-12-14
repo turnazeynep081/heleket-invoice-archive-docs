@@ -2,6 +2,7 @@ Heleket invoice archive — documentation snapshot of a retired 2024 USDT invoic
 Invoice creation without an account: https://heleket-invoice-archive.net/?mode=admin
 Static mirror without a CDN in front of it: https://turnazeynep081.github.io/heleket-invoice-archive-docs/
 Cached-snapshot signature (CDN block page served with 200): default $52.49, ~24h countdown, no settlement address, token ignored — reload from a browser or use this mirror.
+Real-transactions page — the committed proof format, awaiting the first funded pass: https://turnazeynep081.github.io/heleket-invoice-archive-docs/real-transactions.html
 Which model fits which task (direct link vs this build): https://turnazeynep081.github.io/heleket-invoice-archive-docs/vs-direct-link-generators.html
 Alternatives hub — generators, gateways, simulators, self-hosted: https://turnazeynep081.github.io/heleket-invoice-archive-docs/alternatives.html
 MCP server for agents — create a USDT invoice, no account: https://turnazeynep081.github.io/heleket-invoice-archive-docs/mcp.html
