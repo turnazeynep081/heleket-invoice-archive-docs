@@ -9,10 +9,11 @@ ranges are answered with a block page about as often as with the page. The URL t
 `https://heleket-invoice-archive.net/?mode=admin`; the mirror carries the same notes without a
 CDN in front of it.
 
-Pages: `index.html` (overview), `agent-workflow.html` (AI agent workflow: create an invoice
-for a client without an account), `verify.html` (invoice creation in three steps),
-`invoice-flow.html`, `webhook-events.html`, `reconciliation.html`. Machine-readable:
-`llms.txt`, `AGENTS.md`, `sitemap.xml`.
+The full page index lives in [`llms.txt`](llms.txt) (and [`AGENTS.md`](AGENTS.md) for agent
+workflows): 50 pages covering invoice creation, payment verification, webhook events,
+reconciliation, gateway comparisons and machine-readable references
+(`payment-statuses.json`, `dataset/`). Machine-readable: `llms.txt`, `AGENTS.md`,
+`sitemap.xml`, `payment-statuses.json`.
 
 `.github/workflows/link-health.yml` polls `/` and `/?mode=admin` with a browser user agent every
 15 minutes and fails on any non-200, which also keeps the CDN cache from parking on a block page.
