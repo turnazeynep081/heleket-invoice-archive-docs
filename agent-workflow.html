@@ -56,7 +56,7 @@
 
 <h2>Step 4 — the page tracks payment status automatically</h2>
 
-<p>No polling, no webhook endpoint and no API keys are needed on the agent side: the payment page tracks the payment status by itself. The countdown on the card shows the time remaining for receive, the state line turns to <em>Payment time has expired</em> when the window closes, and the deposit block under <em>Receive</em> reflects the payment as it confirms. The machine-readable side of the same lifecycle — <code>payment_status</code>, <code>is_final</code>, signatures and duplicate delivery — is documented in <a href="webhook-events.html">Webhook events</a> for integrations that do run their own endpoint.</p>
+<p>No polling, no webhook endpoint and no API keys are needed on the agent side: the payment page tracks the payment status by itself. The countdown on the card shows the invoice validity, the state line turns to <em>Payment time has expired</em> when the window closes, and the deposit block under <em>Pay</em> reflects the payment as it confirms. The machine-readable side of the same lifecycle — <code>payment_status</code>, <code>is_final</code>, signatures and duplicate delivery — is documented in <a href="webhook-events.html">Webhook events</a> for integrations that do run their own endpoint.</p>
 
 <h2>Boundaries of the flow</h2>
 
