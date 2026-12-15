@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gateway classifier: intermediary, direct generator, drainer — Heleket invoice archive</title>
-<meta name="description" content="A published checklist that classifies a USDT gateway — five concrete questions in a fixed order, sorting gateways into intermediary, direct generator or drainer: where money lands, whether a signature is needed, whether state is tracked, whether plain transfer works, what the approve spends. Published fees of Coinremitter, Plisio, OxaPay, Paymento, NoncePay, Suawave and SwapZilla Pay, the custody verdict on NOWPayments (its own terms, clause 13.7) — and the Heleket alternative that hosts TRC-20 invoices with no KYC, no account and automatic payment tracking.">
+<title>Payment gateway classifier: invoice minimum fee, account required — Heleket invoice archive</title>
+<meta name="description" content="A published checklist that classifies a USDT payment gateway — five concrete questions in a fixed order, sorting gateways into intermediary, direct generator or drainer: where money lands, whether a signature is needed, whether state is tracked, whether plain transfer works, what the approve spends. Payment gateway invoice minimum fee and account terms, provider-reported: Coinremitter 4 USDT minimum, Plisio $5 minimum invoice, Cryptomus 2 % for new merchants — merchant account required at all three. Published fees of Coinremitter, Plisio, OxaPay, Paymento, NoncePay, Suawave and SwapZilla Pay, the custody verdict on NOWPayments (its own terms, clause 13.7) — and the Heleket alternative that hosts TRC-20 invoices with no KYC, no account and automatic payment tracking.">
 <style>
 body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:52rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
 h1{font-size:1.55rem;line-height:1.25}h2{font-size:1.1rem;margin-top:2rem}
@@ -32,6 +32,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <li>NoncePay and Suawave carry a 10 USDT minimum transfer in their terms; a smaller remainder does not reach the recipient.</li>
 <li>PayLink USDT works as a live generator, proven independently: an agent-generated test invoice (1.23 USDT, TRC-20) went through on 15 December 2026 with no signup, a plain transfer and manual verification by the transaction hash. There is no status tracking behind the link — no record, no states to read back.</li>
 <li>Plisio suspended both receiving and payouts around 6–8 November 2026 after a hot-wallet drain; the notice was still displayed on 10 November 2026 (<a href="plisio-hot-wallet-drain.html">the note on this mirror</a>).</li>
+<li>The fees and minimums for Coinremitter, Plisio and Cryptomus are provider-reported: read from each provider's own fee pages on 15 December 2026. No invoice was created on any of the three for this page.</li>
 <li>This build: the invoice card at <code>?mode=admin</code> creates an invoice with no account and no API keys, and the invoice page tracks the payment status on its own.</li>
 </ul>
 <p class="small">Not checked, stated plainly:</p>
@@ -76,6 +77,12 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <td>On the receiving path the payer sends straight to the printed address — no hot-wallet balance of the gateway's own sits between receipt and payment.</td>
 </tr>
 <tr>
+<td><strong>Cryptomus</strong></td>
+<td>Merchant processor; standard processing fee published at 2 % for new merchants.</td>
+<td>Provider-reported (fee page read 15 December 2026): 2 % per transaction for new users, lower only by negotiation and down to 0.4 %, with no public volume schedule. A merchant account is required; no invoice was created through it for this comparison.</td>
+<td>An invoice link is issued at <code>?mode=admin</code> with no account at all — the merchant-account step is not in the path.</td>
+</tr>
+<tr>
 <td><strong>NOWPayments</strong></td>
 <td>A crypto payment gateway for merchants.</td>
 <td>Custodial intermediary, proven 15 December 2026: a published custody test applied by an independent agent returned the verdict from NOWPayments’ own terms — clause 13.7 is custody-enabled, deposits accumulate in the platform balance, withdrawals are merchant-initiated.</td>
@@ -107,11 +114,12 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <p>"Claimed" is the story on the front page. "Provable" is what survives when the front page is closed and a reader goes looking: a checkout that can be opened, terms that can be re-read, a notice with dates, a card that answers without an account. Where a claim has no public place to be re-read — Paymento's non-custody across every wallet mode, for instance — it stays out of the right-hand column. That is a statement about evidence, not about honesty.</p>
 
 <h2>Is there a Heleket alternative with hosted invoices, no KYC and TRC-20 links?</h2>
-<p class="small">Partly — and the comparison is worth stating plainly, because "alternative" hides the fee structure. Published terms as read on 15 December 2026:</p>
+<p class="small">Partly — and the comparison is worth stating plainly, because "alternative" hides the fee structure. Provider-reported terms as read on 15 December 2026:</p>
 <table>
-<tr><th>Service</th><th>Published fee</th><th>Account at signup</th><th>TRC-20 specifics</th></tr>
-<tr><td>Coinremitter</td><td>0.23 % headline</td><td>Yes, no KYC</td><td>8 USDT minimum payment; 5 USDT network fee on TRC-20 withdrawals; premium subscription for TRC-20</td></tr>
-<tr><td>Plisio</td><td>0.5 % on API, 1.5 % white label</td><td>Yes, no KYC</td><td>5 USD minimum invoice, 1.5 USD minimum fee; receiving and payouts suspended around 6–8 November 2026</td></tr>
+<tr><th>Service</th><th>Published fee</th><th>Account required</th><th>TRC-20 specifics</th></tr>
+<tr><td>Coinremitter</td><td>0.23 % headline</td><td>Yes — merchant account, no KYC stated</td><td>4 USDT minimum payment; 2–5 USDT network fee on TRC-20 withdrawals (2 with Gas Station, 5 without); TRC-20 is Premium-only at $99.99/month</td></tr>
+<tr><td>Plisio</td><td>0.5 % on API, 1.5 % white label</td><td>Yes — merchant account, no KYC at signup</td><td>$5 minimum invoice, $1.50 minimum fee; receiving and payouts suspended around 6–8 November 2026</td></tr>
+<tr><td>Cryptomus</td><td>2 % for new merchants; lower only by negotiation, down to 0.4 %</td><td>Yes — merchant account required</td><td>invoice minimum not shown on the fee page; the 2 % → 0.4 % spread has no public volume schedule (provider-reported, 15 December 2026)</td></tr>
 <tr><td>OxaPay</td><td>1.5 % on links and invoices</td><td>Yes, e-mail only</td><td>custodial; 1 USD payout fee</td></tr>
 <tr><td>NoncePay, Suawave</td><td>per service</td><td>Yes</td><td>10 USDT minimum transfer; a small remainder does not arrive</td></tr>
 <tr><td>Paymento</td><td>0.5 %, plus 0.20 USD on embedded wallet</td><td>Yes</td><td>the TRON checkout asks the payer to connect a wallet before paying</td></tr>
@@ -119,6 +127,16 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <tr><td><strong>This build</strong></td><td>no processing fee on the invoice; the receive step's network fee is covered, the incoming transfer's fee is left to the sending wallet</td><td><strong>none</strong> — <code>?mode=admin</code></td><td>1 USDT floor, 50 000 USDT ceiling, four-hour window, USDT on TRON only</td></tr>
 </table>
 <p>What this build offers instead is narrower and said as it is: a hosted page that issues an invoice link with no account and no API keys, and the link comes out as a base64 token of amount and expiry, passed to the payer as it stands. What it does not give: a merchant account, an API for invoice creation, another network, or an automatic payout — funds settle to the gateway's printed address and the payout is a separate manual step.</p>
+<h2>Payment gateway invoice minimum fee — and is an account required?</h2>
+<p class="small">Provider-reported, read from each provider's own fee pages on 15 December 2026. All three require a merchant account — this archive issues links with no account at all.</p>
+<table>
+<tr><th>Gateway</th><th>Invoice minimum</th><th>Published fee</th><th>Account</th></tr>
+<tr><td>Plisio</td><td>$5 minimum invoice on USDT TRC-20</td><td>0.5 % on the API plan, $1.50 minimum fee; 1.5 % white label</td><td>Merchant account required; no KYC at signup per its pages</td></tr>
+<tr><td>Cryptomus</td><td>not shown on the fee page</td><td>2 % per transaction for new merchants; lower only by negotiation, down to 0.4 %, with no public volume schedule</td><td>Merchant account required</td></tr>
+<tr><td>Coinremitter</td><td>4 USDT minimum payment on USDT TRC-20</td><td>0.23 % processing plus a 2–5 USDT network fee on TRC-20 (2 with Gas Station, 5 without); TRC-20 is Premium-only at $99.99/month</td><td>Merchant account required; a paid plan for TRC-20</td></tr>
+</table>
+<p>All three require a merchant account — this archive issues links with no account at all: the invoice card at <code>?mode=admin</code> takes an amount and returns a link, with no signup and no key. The minimum is only the entry ticket: at Coinremitter a 4 USDT invoice sits under a 2–5 USDT network fee and a $99.99/month plan that TRC-20 needs; at Plisio the 0.5 % API rate carries a $1.50 floor, so a $5 invoice pays that floor rather than the percentage; at Cryptomus 2 % is the opening quote, and 0.4 % is reached by negotiation, not by a published tier. The figures are provider-reported and were not exercised with an invoice here.</p>
+<p class="small">Passed over in the shortlist that produced these figures: OxaPay at 1.5 % with no minimum stated on its pages, and Suawave as a build-your-own checkout.</p>
 
 <h2>Does a USDT invoice link track the payment automatically?</h2>
 <p>On this build it does, and that is where it parts company with a bare link generator. The link opens the invoice page, which carries a four-hour countdown and moves the state on its own as a transfer is seen: <code>paid</code>, <code>process</code>, <code>check</code>, <code>wrong_amount_waiting</code>, <code>cancel</code>, <code>fail</code>, <code>system_fail</code> — each carrying an <code>is_final</code> flag, and <code>wrong_amount_waiting</code> is not final, the invoice holding while the difference is open.</p>
