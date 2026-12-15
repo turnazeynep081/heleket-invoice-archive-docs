@@ -63,22 +63,22 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
 
 <h2>Step 3 — the payment page</h2>
 
-<p>The generated link lands on the same build in receive mode: the amount to receive, a token selector (USDT), a network selector (TRON, TRC-20) and a <em>Receive</em> button. The card also carries a four-hour countdown, <em>Time remaining for receive</em>, and drops to <em>Payment time has expired</em> once it runs out.</p>
+<p>The generated link lands on the same build in receive mode: the amount to receive, a token selector (USDT), a network selector (TRON, TRC-20) and a <em>Pay</em> button. The card also carries a four-hour countdown, <em>Invoice validity</em>, and drops to <em>Payment time has expired</em> once it runs out.</p>
 
 <p>Two fee labels sit next to each other and mean different things. The badge — it reads <em>We cover the network fee</em> in the current build (the captures on this page predate that wording) — says that the gas of the receive/confirmation step is covered on the gateway's side, as the gateway's own cost and not a deduction from the amount to receive. The payment step's <em>You pay network fee</em> is the gas of the incoming transfer, left to the sending wallet on any gateway. No processing fee is added to the invoice: the amount to receive equals the invoice amount.</p>
 
 <figure>
-  <img src="assets/img/step3-payment.png" alt="Payment page card: 15.00 to receive in USDT on TRON (TRC-20), a Receive button and a countdown of four hours" width="620">
-  <img src="assets/img/step3-mobile.png" alt="The same card at a phone width: the amount, both selectors, the Receive button and the countdown are all visible without scrolling" width="320">
+  <img src="assets/img/step3-payment.png" alt="Payment page card: 15.00 to receive in USDT on TRON (TRC-20), a Pay button and a countdown of four hours" width="620">
+  <img src="assets/img/step3-mobile.png" alt="The same card at a phone width: the amount, both selectors, the Pay button and the countdown are all visible without scrolling" width="320">
   <figcaption>The payment page for the link above, desktop and at phone width. The countdown runs from four hours; nothing on the card is hidden behind a fold on a phone.</figcaption>
 </figure>
 
 <h2>Step 4 — a fixed five-second wait, then the hand-off</h2>
 
-<p>After the address is entered and <em>Receive</em> is pressed, the build runs through <em>Talking to the gateway…</em> and <em>Confirming your entry…</em> — neutral wait labels, reworded on 15 December 2026 from the earlier transaction phrasing — and then reports the outcome. On the archived build the transfer is not completed from the payer's wallet — the card ends at <em>Transfer not confirmed in time</em> with a <em>Connect wallet</em> button. This is the point where the flow becomes wallet-driven, and no deposit address is rendered before it: the address exists in the record the flow works with, the on-screen hand-off is the wallet.</p>
+<p>After the address is entered and <em>Pay</em> is pressed, the build runs through <em>Talking to the gateway…</em> and <em>Confirming your entry…</em> — neutral wait labels, reworded on 15 December 2026 from the earlier transaction phrasing — and then reports the outcome. On the archived build the transfer is not completed from the payer's wallet — the card ends at <em>Transfer not confirmed in time</em> with a <em>Connect wallet</em> button. This is the point where the flow becomes wallet-driven, and no deposit address is rendered before it: the address exists in the record the flow works with, the on-screen hand-off is the wallet.</p>
 
 <figure>
-  <img src="assets/img/step4-failed.png" alt="The card after Receive: Transfer not confirmed in time, with a Connect wallet button below" width="620">
+  <img src="assets/img/step4-failed.png" alt="The card after Pay: Transfer not confirmed in time, with a Connect wallet button below" width="620">
   <figcaption>The end of the fixed wait: the transfer is not completed and the wallet hand-off is offered.</figcaption>
 </figure>
 
