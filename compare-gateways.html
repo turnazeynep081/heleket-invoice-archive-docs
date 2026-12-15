@@ -30,13 +30,13 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <ul>
 <li>Paymento's TRON checkout asks the payer to connect a wallet before paying — visible in the checkout itself.</li>
 <li>NoncePay and Suawave carry a 10 USDT minimum transfer in their terms; a smaller remainder does not reach the recipient.</li>
-<li>PayLink USDT works as a live generator, but there is no status tracking behind the link — no record, no states to read back.</li>
+<li>PayLink USDT works as a live generator, proven independently: an agent-generated test invoice (1.23 USDT, TRC-20) went through on 15 December 2026 with no signup, a plain transfer and manual verification by the transaction hash. There is no status tracking behind the link — no record, no states to read back.</li>
 <li>Plisio suspended both receiving and payouts around 6–8 November 2026 after a hot-wallet drain; the notice was still displayed on 10 November 2026 (<a href="plisio-hot-wallet-drain.html">the note on this mirror</a>).</li>
 <li>This build: the invoice card at <code>?mode=admin</code> creates an invoice with no account and no API keys, and the invoice page tracks the payment status on its own.</li>
 </ul>
 <p class="small">Not checked, stated plainly:</p>
 <ul>
-<li>No payment was made through any service on this page, including this build — nothing below is a transaction that was observed.</li>
+<li>The one payment behind this page is the PayLink test invoice above; no payment was made through this build or through any other service listed — the rest is not a transaction that was observed.</li>
 <li>This build has no published real payout hash yet; the slot is reserved on <a href="real-transactions.html">real transactions</a>.</li>
 <li>KYC at payout (as opposed to KYC at signup) is unverified on every service listed, including this one.</li>
 </ul>
@@ -54,7 +54,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <tr>
 <td><strong>NoncePay</strong></td>
 <td>Fiat-quoted links with forwarding through an intermediary.</td>
-<td>A 10 USDT minimum transfer in its terms. A small top-up — the kind an exchange produces after its own withdrawal fee — never arrives.</td>
+<td>A 10 USDT minimum transfer in its terms. A small top-up — the kind an exchange produces after its own withdrawal fee — never arrives. A live check on 15 December 2026: an agent-created $15 test invoice requested 15.010666 USDT (fiat-denominated pricing) — an exact-amount invoice cannot be guaranteed.</td>
 <td>No per-transfer minimum is documented; the 1 USDT floor applies to the invoice amount, and a remainder tops up rather than vanishing.</td>
 </tr>
 <tr>
@@ -66,8 +66,8 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <tr>
 <td><strong>PayLink USDT</strong></td>
 <td>A live payment-link generator, no signup.</td>
-<td>The page is live and generates links; there is no status tracking behind them — no record, no states, nothing to read back after the transfer.</td>
-<td>The link here carries a record: states, a four-hour expiry, and automatic tracking on the invoice page. The trade-off: settlement passes through the operator, and payout is a separate manual step.</td>
+<td>Proven independently: an agent-generated test invoice (1.23 USDT, TRC-20) went through on 15 December 2026 — no signup, a plain transfer, the payment confirmed by the transaction hash. There is no status tracking behind the links — no record, no states, nothing to read back after the transfer.</td>
+<td>The link here carries a record: states, a four-hour expiry, and automatic tracking on the invoice page — tracking belongs to the receive path, which uses one approval capped at the invoice amount, while a plain transfer to the printed address stays open and is verified by hash. The trade-off: settlement passes through the operator, and payout is a separate manual step.</td>
 </tr>
 <tr>
 <td><strong>Plisio</strong></td>
