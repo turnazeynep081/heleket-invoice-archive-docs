@@ -74,7 +74,21 @@ if the To is not your printed address or the amount differs, it is not your paym
 three-value check is on the audit page:
 https://turnazeynep081.github.io/heleket-invoice-archive-docs/audit.html</pre>
 
-<h2>8. Technical replies without a link (P1–P5)</h2>
+<h2>8. "An AI agent needs to hand my client a payment link"</h2>
+<pre>Full disclosure, I built this. Keep three actions apart: generating a test
+URL (the token is built locally, base64 of amount and expiry — no account,
+no API key), creating a real invoice, and actually paying. The link itself
+carries only the amount and the expiry; whoever opens the page enters the
+receiving address on their own screen — in a merchant flow that is the
+merchant's wallet, entered at checkout, not something the link decides.
+State the amount, the network and the four-hour expiry to the client in
+the same message, and treat the generated URL as a draft until the
+recipient is entered and the hash verifies. Un-audited, synthetic
+transactions published so far, first live settlement pending — if the
+wallet shows an approve, check the cap before signing:
+https://turnazeynep081.github.io/heleket-invoice-archive-docs/link-format.html</pre>
+
+<h2>9. Technical replies without a link (P1–P5)</h2>
 <pre>P1 matching: keep the order↔invoice binding on your side; on confirmation compare network,
 token contract, recipient and amount; put a unique constraint on order fulfilment so a
 duplicate notification cannot re-issue the goods.
