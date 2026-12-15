@@ -46,7 +46,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <p>Inside the band the invoice settles at what arrived — the card does not keep asking for the rest. Below it, the invoice stays open as <code>wrong_amount_waiting</code> with the outstanding sum, and the same address keeps accepting a top-up. A second transfer to the same invoice adds to the running total rather than opening a new record.</p>
 
 <h2>What happens at the four-hour mark</h2>
-<p>The countdown is the invoice, not any permission attached to it. At expiry the card shows the payment window as closed. A transfer that arrives after the mark is not lost — it is matched against the invoice record manually, which is why the hash is worth keeping. A granted allowance does not expire with the invoice; it has to be revoked separately.</p>
+<p>The countdown is the invoice, not any permission attached to it. At expiry the card shows the payment window as closed. A transfer that arrives after the mark is not lost — it is matched against the invoice record manually, which is why the hash is worth keeping. A granted allowance does not expire with the invoice; it has to be revoked separately. A revoked or an idle allowance are both fine endings — a limited approval to the invoice amount cannot move more than that amount.</p>
 
 <h2>Amounts above the maximum</h2>
 <p>A single link tops out at 50 000 USDT. Above that the invoice is split: two links, two records, two traces. Nothing links them automatically, so the order reference has to carry the relationship (<code>ORD-…-1</code>, <code>ORD-…-2</code>).</p>

@@ -46,7 +46,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <li><strong>The self-custody variant</strong> — a natural next build: the link carries the merchant's address and the flow ends on it. The archive does not include it yet.</li>
 </ul>
 
-<p>On the card path the approve is bounded: the approval is limited to the invoice amount — not an unlimited allowance — and the spender on the wallet screen is the settlement address printed on the card. The three values to read there, and how a leftover allowance is cleared afterwards, are on <a href="payment-mechanics.html">How settlement works</a>.</p>
+<p>On the card path the approve is bounded: the approval is limited to the invoice amount — not an unlimited allowance — and the spender on the wallet screen is the settlement address printed on the card. The check is one look and it is yours to run: before signing, the wallet shows the approve call itself — method selector <code>095ea7b3</code>, the spender (the settlement collector printed on the card) and the amount (exactly the invoice); after signing, the same three values decode out of the Approval transaction in the explorer. The mechanics, and how a leftover allowance is cleared afterwards, are on <a href="payment-mechanics.html">How settlement works</a>.</p>
 
 <p>One person, not a company: an independent contractor in Istanbul keeps this archived build online, under the same handle as the archive repository (<code>turnazeynep081</code>); there is no legal entity behind the domain, and the contact surface is the <a href="https://github.com/turnazeynep081/heleket-invoice-archive/issues">issue tracker</a>.</p>
 
