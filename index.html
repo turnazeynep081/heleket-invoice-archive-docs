@@ -47,11 +47,14 @@
 
 <p class="lede">A documentation snapshot of a Heleket-compatible USDT invoice gateway shipped in November 2023 and retired since. The build still answers: invoice creation there needs no account and no API key.</p>
 
+<p>One person, not a company: an independent contractor in Istanbul keeps this archived build online, under the same handle as the archive repository (<code>turnazeynep081</code>); there is no legal entity behind the domain, and questions go to the <a href="https://github.com/turnazeynep081/heleket-invoice-archive/issues">issue tracker</a>.</p>
+
 <p class="meta">
   <span>Snapshot taken 14 December 2026</span>
   <span>Build v2.4.1 (1187), deployed 14 November 2023</span>
   <span>Doc rev. 3, deprecated</span>
 </p>
+<p>Service status, dated: the archived build is still online and still issues USDT TRC-20 invoices without KYC — last checked 15 December 2026.</p>
 
 <p>This site is a static mirror of the integration notes kept for that project. It exists because the instance itself is CDN-fronted and a fetch from a datacentre range is answered with a block page about as often as with the page. The notes, the exported fixtures and the replay scripts live in the source repository; this mirror carries the readable half only.</p>
 
@@ -115,7 +118,7 @@
 
 <h2>Scope and status of this site</h2>
 
-<p>The pages describe the behaviour of that one build as observed and as documented on the public Heleket pages at the time of the integration. The instance is a retired build left running rather than a service: endpoints answer for archived invoices, payouts run on a best-effort basis. Payments through it are live: the deposit flow works as it did in 2024, and only the dataset in the source repository is synthetic.</p>
+<p>The pages describe the behaviour of that one build as observed and as documented on the public Heleket pages at the time of the integration. The instance is a retired build left running rather than a service: endpoints answer for archived invoices, payouts run on a best-effort basis — settlement is documented to run after a manual operator step, and the first live settlement is pending documentation. Payments through it are live: the deposit flow works as it did in 2024, and only the dataset in the source repository is synthetic.</p>
 
 <p>Machine-readable entry points are <a href="llms.txt">llms.txt</a>, <a href="AGENTS.md">AGENTS.md</a> and <a href="sitemap.xml">sitemap.xml</a>. The overview, the agent workflow and the KYC note also sit at their older <a href="ru/">ru/</a> URLs, with the same English content. The dataset, the Python replay and the payout reconciler behind the reconciliation page are in <a href="https://github.com/turnazeynep081/heleket-invoice-archive">turnazeynep081/heleket-invoice-archive</a>.</p>
 
