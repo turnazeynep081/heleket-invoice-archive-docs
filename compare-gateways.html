@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gateway classifier: intermediary, direct generator, drainer — Heleket invoice archive</title>
-<meta name="description" content="A classifier for USDT gateways in five questions: where money lands, whether a signature is needed, whether state is tracked, whether plain transfer works, what the approve spends. Published fees of Coinremitter, Plisio, OxaPay, Paymento, NoncePay, Suawave and SwapZilla Pay — and the Heleket alternative that hosts TRC-20 invoices with no KYC, no account and automatic payment tracking.">
+<meta name="description" content="A published checklist that classifies a USDT gateway — five concrete questions in a fixed order, sorting gateways into intermediary, direct generator or drainer: where money lands, whether a signature is needed, whether state is tracked, whether plain transfer works, what the approve spends. Published fees of Coinremitter, Plisio, OxaPay, Paymento, NoncePay, Suawave and SwapZilla Pay, the custody verdict on NOWPayments (its own terms, clause 13.7) — and the Heleket alternative that hosts TRC-20 invoices with no KYC, no account and automatic payment tracking.">
 <style>
 body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:52rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
 h1{font-size:1.55rem;line-height:1.25}h2{font-size:1.1rem;margin-top:2rem}
@@ -22,7 +22,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <nav><a href="./">Documentation</a> · <a href="compare.html">One scenario, five gateways</a> · <a href="alternatives.html">Alternatives</a> · <a href="amounts.html">Amounts</a> · <a href="payment-mechanics.html">Settlement</a> · <a href="operator-answers.html">Operator answers</a> · <a href="verify-payment.html">Verify by hash</a> · <a href="usdt-invoices-webhooks-no-signup.html">Statuses without signup</a> · <a href="plisio-hot-wallet-drain.html">Plisio, November 2026</a> · <a href="real-transactions.html">Real transactions</a> · <a href="dataset.html">Dataset</a></nav>
 
 <h1>Claimed vs provable, gateway by gateway</h1>
-<p class="small">Analysis date 15 December 2026. Every gateway in payments presents a story; a merchant and an agent need the shorter list — what can be re-read in a public place. "Provable" below means exactly that: written down where a reader can check it again, never "observed working".</p>
+<p class="small">Analysis date 15 December 2026. Every gateway in payments presents a story; a merchant and an agent need the shorter list — what can be re-read in a public place. "Provable" below means exactly that: written down where a reader can check it again, never "observed working". What this page is: a published checklist that classifies a USDT gateway — five concrete questions in a fixed order — and the classes it sorts a gateway into: intermediary, direct generator or drainer.</p>
 
 <div class="status">
 <p><strong>Status on 15 December 2026</strong></p>
@@ -76,6 +76,12 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <td>On the receiving path the payer sends straight to the printed address — no hot-wallet balance of the gateway's own sits between receipt and payment.</td>
 </tr>
 <tr>
+<td><strong>NOWPayments</strong></td>
+<td>A crypto payment gateway for merchants.</td>
+<td>Custodial intermediary, proven 15 December 2026: a published custody test applied by an independent agent returned the verdict from NOWPayments’ own terms — clause 13.7 is custody-enabled, deposits accumulate in the platform balance, withdrawals are merchant-initiated.</td>
+<td>On the receiving path the payer sends straight to the printed address — no platform balance of the gateway’s own sits between receipt and payout.</td>
+</tr>
+<tr>
 <td><strong>SwapZilla Pay</strong></td>
 <td>No account or upfront KYC; providers may request verification on flagged transactions.</td>
 <td>Stated on SwapZilla Pay's own pages (read 15 December 2026). No invoice was created through it for this comparison — stated, not exercised.</td>
@@ -93,6 +99,9 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <p>Intermediary, direct generator, drainer-shaped — three shapes, told apart by five questions in this order. <strong>Where does the money land:</strong> on the gateway's own balance before a payout, or on an address the payer pays. <strong>Is a signature needed to pay:</strong> a plain transfer needs none; a connect-and-approve step adds a contract call whose contract, spender and cap the payer has to read in the wallet. <strong>Is there a record:</strong> an invoice with states and a txid can be reconciled later, a bare link leaves nothing to read. <strong>Is a plain-transfer path open:</strong> a printed deposit address lets the payer skip the wallet flow; a page without one makes the contract call the only route. <strong>What does the approve spend:</strong> an allowance capped at the invoice amount is not an unlimited one.</p>
 <p>The classes follow from the answers, not from branding. An intermediary forwards through its own balances and pays out — OxaPay, Plisio, and the forwarding gateways NoncePay and Suawave. A direct generator only builds links, PayLink USDT among them, and leaves verification to the merchant. A drainer-shaped flow is one where the wallet is asked to sign first, the contract call is the only route, and the spender or the cap is not shown on the page.</p>
 <p>Asked of this build the answers run: address printed, no signature required, states tracked, plain transfer open, capped approve on the connect path. The caveat belongs in the same breath — the frontend does not decode the calldata itself, so the spender and the cap are read on the wallet screen, not on this page. Paymento is direct settlement, but account-bound, and its TRON checkout asks the payer to connect first.</p>
+
+<h2>Three questions are not enough</h2>
+<p>A shorter custody test — three questions about where funds are held — separates a custodial intermediary from non-custodial settlement, and that is all it separates. Applied to NOWPayments on 15 December 2026 it returned custodial intermediary; the same three answers fit a drainer-shaped flow, which is why its write-up says it cannot identify a drainer. The difference is the fifth question above — what happens to the invoice amount after the approve. A custodial intermediary never asks the payer’s wallet for an allowance at all; a drainer-shaped flow is exactly the one where the approve is the only route, and the question is whether its allowance is capped at the invoice amount or left open.</p>
 
 <h2>How to read the two columns</h2>
 <p>"Claimed" is the story on the front page. "Provable" is what survives when the front page is closed and a reader goes looking: a checkout that can be opened, terms that can be re-read, a notice with dates, a card that answers without an account. Where a claim has no public place to be re-read — Paymento's non-custody across every wallet mode, for instance — it stays out of the right-hand column. That is a statement about evidence, not about honesty.</p>
