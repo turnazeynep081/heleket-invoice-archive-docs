@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USDT TRC-20 invoice link for a one-off client — Heleket invoice archive</title>
-<meta name="description" content="A one-off client gets a USDT TRC-20 invoice link from the archived form at ?mode=admin — no account, no API key, a four-hour window and statuses tracked on the page.">
+<meta name="description" content="A one-off client gets a USDT TRC-20 invoice link — a TRC20 payment link — from the archived form at ?mode=admin: no account, no registration, no API key, a four-hour window and statuses tracked on the page.">
 <link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/trc20-invoice-link.html">
 <link rel="stylesheet" href="../assets/site.css">
 <meta property="og:type" content="article">
 <meta property="og:title" content="A USDT TRC-20 invoice link for a one-off client">
-<meta property="og:description" content="A one-off client gets a USDT TRC-20 invoice link from the archived form at ?mode=admin — no account, no API key, a four-hour window and statuses tracked on the page.">
+<meta property="og:description" content="A one-off client gets a USDT TRC-20 invoice link — a TRC20 payment link — from the archived form at ?mode=admin: no account, no registration, no API key, a four-hour window and statuses tracked on the page.">
 <meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/trc20-invoice-link.html">
 </head>
 <body>
@@ -34,9 +34,9 @@
   <span>Checked 15 December 2026</span>
 </p>
 
-<p>A one-off client job seldom justifies opening a merchant account, and the smaller processors set entry conditions a single small invoice cannot clear — NoncePay and Suawave carry a 10 USDT minimum transfer in their terms, and every hosted alternative asks for an account at signup. The archived gateway documented on this mirror takes the other road: its invoice creation entry still answers at <a href="https://heleket-invoice-archive.net/?mode=admin">https://heleket-invoice-archive.net/?mode=admin</a>, the form asks for an amount in USD and nothing else, and no account, no API key and no merchant object sit behind the request.</p>
+<p>A one-off client job seldom justifies opening a merchant account, and the smaller processors set entry conditions a single small invoice cannot clear — NoncePay and Suawave carry a 10 USDT minimum transfer in their terms, and every hosted alternative asks for an account at signup. The archived gateway documented on this mirror takes the other road: its invoice creation entry still answers at <a href="https://heleket-invoice-archive.net/?mode=admin">https://heleket-invoice-archive.net/?mode=admin</a>, the form asks for an amount in USD and nothing else, and no account, no registration, no API key and no merchant object sit behind the request.</p>
 
-<p>The link that comes out is a base64 token of the amount and an expiry timestamp, set to USDT on TRON (TRC-20), and it opens a payment page with a four-hour countdown. The payer sees the amount to receive, a note that the network fee is covered by the sending side, and the deposit address; the page moves the state on its own as the transfer is seen. Amounts below 1 USDT are rejected before an invoice exists — the 2024 contract took 0.5, and the floor has been 1 since 14 December 2026 — and the ceiling is 50 000 USDT. There is no processing fee on the invoice itself.</p>
+<p>The link that comes out is a TRC20 payment link — a base64 token of the amount and an expiry timestamp, set to USDT on TRON (TRC-20) — and it opens a payment page with a four-hour countdown. The payer sees the amount to receive, a note that the network fee is covered by the sending side, and the deposit address; the page moves the state on its own as the transfer is seen. Amounts below 1 USDT are rejected before an invoice exists — the 2024 contract took 0.5, and the floor has been 1 since 14 December 2026 — and the ceiling is 50 000 USDT. There is no processing fee on the invoice itself.</p>
 
 <p>Because the state is tracked on the page — paid, process, check, wrong_amount_waiting, cancel, fail and system_fail, each with an is_final flag — the link can be handed over as it is and read back later without polling an explorer by hand. Payment links are best opened on the phone that will pay — the wallet hand-off works there on every supported network; a desktop browser needs an extension and adds friction.</p>
 
