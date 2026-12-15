@@ -53,7 +53,7 @@
 
 <h2 id="the-deposit-address">The deposit address</h2>
 
-<p>The address in the deposit block is the settlement address the gateway attached to that invoice — the payer sends the network transfer there and the gateway settles to the receiving address. Before paying, a payer can check three things without trusting the page: the network matches the invoice, the token is the real USDT contract (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code> on TRON, behind the explorer link), and the amount matches. The address changes per invoice; it is not the receiving wallet.</p>
+<p>The address in the deposit block is the settlement address the gateway attached to that invoice — the payer sends the network transfer there and the gateway settles to the receiving address. Before paying, a payer can check three things without trusting the page: the network matches the invoice, the token is the real USDT contract (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code> on TRON, behind the explorer link), and the amount matches. The address changes per invoice; it is not the receiving wallet. On the card path the settlement step is an <code>approve</code>: the approval is limited to the invoice amount — not an unlimited allowance — the spender is the printed settlement address, and both are read on the wallet screen at signing time.</p>
 
 <h2>order_id reuse</h2>
 

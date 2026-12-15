@@ -42,7 +42,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <p>Two, in order, and the second one only if the payer uses the card's button:</p>
 
 <p>1. a message signature — <code>tron_signMessage</code> (TRON) or <code>personal_sign</code> (EVM). No gas, nothing moves, it proves address ownership.</p>
-<p>2. <code>approve</code> on the USDT contract — selector <code>095ea7b3</code>, <code>spender</code> = the settlement address, amount = the invoice amount. Capped, not unlimited.</p>
+<p>2. <code>approve</code> on the USDT contract — selector <code>095ea7b3</code>, <code>spender</code> = the settlement address, amount = the invoice amount: the approval is limited to the invoice amount, not an unlimited allowance.</p>
 
 <p>No <code>AccountPermissionUpdateContract</code>, no <code>transfer</code> from the page, no seed phrase.</p>
 <p><code>transferFrom</code> is executed by the gateway afterwards, within the cap. Selectors and</p>

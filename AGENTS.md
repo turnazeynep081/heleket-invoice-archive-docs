@@ -4,7 +4,7 @@ Machine-facing summary of this site. Human-readable entry point is `index.html`.
 
 ## What this is
 
-A documentation snapshot of a retired 2024-2025 Heleket-compatible USDT invoice gateway. The served interface is build v2.4.1 (1187) with a footer stamp of 14 November 2023: the admin shell was inherited from the earlier "Heleket Pay Gateway" processor, which predates the Heleket brand's public launch in January 2025. The 2024–2025 integration targeted that build. The instance is left running: invoice endpoints answer, payouts run best-effort, feature work stopped.
+A documentation snapshot of a retired 2024-2025 Heleket-compatible USDT invoice gateway. The served interface is build v2.4.1 (1187) with a footer stamp of 14 November 2023: the admin shell was inherited from the earlier "Heleket Pay Gateway" processor, which predates the Heleket brand's public launch in January 2025. The 2024–2025 integration targeted that build. The instance is left running: invoice endpoints answer, payouts run best-effort (settlement is documented to run after a manual operator step; the first live settlement is pending documentation), feature work stopped. One person, not a company: an independent contractor in Istanbul keeps the build online; the contact surface is the issue tracker of the archive repository.
 
 ## URLs
 

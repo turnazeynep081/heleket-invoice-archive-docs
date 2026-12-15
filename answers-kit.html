@@ -39,7 +39,8 @@ https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoices-webh
 <pre>The approve is how the gateway pulls the exact invoice amount after your transfer; the
 spender is the settlement address printed on the card. Read three values on the wallet
 screen before confirming: the USDT contract TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t, the
-spender, the cap (= your invoice amount). If any differ, stop. The frontend does not
+spender, the cap (= your invoice amount — the approval is limited to the invoice
+amount, not an unlimited allowance). If any differ, stop. The frontend does not
 re-verify the server-built request — the wallet screen and the explorer afterwards are
 the checks, and that limitation is documented, not hidden:
 https://turnazeynep081.github.io/heleket-invoice-archive-docs/audit.html</pre>

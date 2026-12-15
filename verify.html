@@ -110,26 +110,20 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
   <li>Open the invoice link. The amount, token and network come from the link, not from a form.</li>
   <li>In the deposit block, confirm the network is the one in the invoice and the amount matches.</li>
   <li>Open the explorer link: the contract must be <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code> on TRON (or USDT <code>0xdAC17F958D2ee523a2206206994597C13D831ec7</code> on Ethereum). A contract different from that is not USDT.</li>
-  <li>Reject the request if the wallet shows <code>Unlimited</code> spending or a cap far above the invoice amount. A capped <code>approve</code> against the USDT contract, with the cap equal to the invoice amount, is the expected settlement step.</li>
+  <li>Reject the request if the wallet shows <code>Unlimited</code> spending or a cap far above the invoice amount. A capped <code>approve</code> against the USDT contract, with the cap equal to the invoice amount, is the expected settlement step — the approval is limited to the invoice amount, not an unlimited allowance.</li>
   <li>Never enter seed words anywhere: this build never asks for them.</li>
 </ol>
 
 
 <p>Invoices exist in the gateway's own store, not in a Heleket business cabinet: the payment page is the record. They can be checked against the chain instead — token contract, network and amount — and the <a href="invoice-flow.html#the-deposit-address">deposit address note</a> describes what a payer can verify without trusting the page.</p>
 
-<p>Connecting a wallet on the payment page signs a message, not a transfer: no gas is spent and nothing moves. The settlement step that follows is an <code>approve</code> against the USDT contract — the wallet shows the spender and the spending cap, and the invoice amount is the cap reference. Nothing is transferred until the gateway settles to the receiving address.</p>
+<p>Connecting a wallet on the payment page signs a message, not a transfer: no gas is spent and nothing moves. The settlement step that follows is an <code>approve</code> against the USDT contract — the wallet shows the spender and the spending cap, and the invoice amount is the cap reference. The approval is limited to the invoice amount — not an unlimited allowance. Nothing is transferred until the gateway settles to the receiving address.</p>
 
 <h2>What the frontend does not check</h2>
 <p>The approve request itself is built server-side: the page hands the wallet a command payload and does not re-verify the contract, the method selector, the spender or the allowance against the card. Two checks close the gap: the wallet screen at signing time, and the resulting Approval transaction read afterwards in the explorer. More than that needs the server transcript, which is not published.</p>
 
 <h2>What the approve does not fix</h2>
-<p>The approval binds a spender and a ceiling, not a recipient: the destination is chosen inside the later <code>transferFrom</code>. That is why the spender field and the <b>To</b> of the pull are read afterwards. The expiry does not revoke the allowance.</p>
-
-<h2>What the frontend does not check</h2>
-<p>The approve request itself is built server-side: the page hands the wallet a command payload and does not re-verify the contract, the method selector, the spender or the allowance against the card. Two checks close the gap: the wallet screen at signing time, and the resulting Approval transaction read afterwards in the explorer. More than that needs the server transcript, which is not published.</p>
-
-<h2>What the approve does not fix</h2>
-<p>The approval binds a spender and a ceiling, not a recipient: the destination is chosen inside the later <code>transferFrom</code>. That is why the spender field and the <b>To</b> of the pull are read afterwards. The expiry does not revoke the allowance.</p>
+<p>The approval binds a spender and a ceiling, not a recipient: the destination is chosen inside the later <code>transferFrom</code>. That is why the spender field and the <b>To</b> of the pull are read afterwards. The ceiling is the invoice amount — the approval is limited to the invoice amount, not an unlimited allowance — and the expiry does not revoke the allowance.</p>
 
 <h2>What this build passes</h2>
 

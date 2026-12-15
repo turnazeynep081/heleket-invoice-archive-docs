@@ -60,7 +60,7 @@
 <ul>
   <li>The form issues the invoice and tracks it; it returns no receipt document. A confirmed payment is proven on-chain by the <code>txid</code> in the deposit block.</li>
   <li>Amounts below the contract minimum on TRC-20 are rejected before an invoice exists (0.5 USDT in the 2024 contract, 1 USDT by measurement on 14 December 2026).</li>
-  <li>Payouts on this build run best-effort; the flow above is about receiving.</li>
+  <li>Payouts on this build run best-effort — settlement is documented to run after a manual operator step, and the first live settlement is pending documentation; the flow above is about receiving.</li>
 </ul>
 
 <p>The same flow with captures of each screen is on <a href="../verify.html">What an archived invoice creation looks like</a>.</p>
