@@ -95,10 +95,10 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 
 - PT: como vincular o pagamento ao pedido — https://turnazeynep081.github.io/heleket-invoice-archive-docs/pt-como-vincular-pagamento-ao-pedido.html
 - TR: ödeme onaylandı, satıcıya ödeme yok — https://turnazeynep081.github.io/heleket-invoice-archive-docs/tr-usdt-odeme-onaylandi-saticiya-odeme-yok.html
-- RU: создать ссылку на оплату USDT (TRC-20) без регистрации и KYC — https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoice-bez-registracii.html
-- RU: обзор — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/index.html
-- RU: порядок работы для агента — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/agent-workflow.html
-- RU: инвойс без KYC — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/qa/kyc.html
+- A USDT (TRC-20) payment link without signup or KYC — https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoice-bez-registracii.html
+- The snapshot overview at the legacy ru/ URL — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/index.html
+- The agent workflow at the legacy ru/ URL — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/agent-workflow.html
+- The KYC note at the legacy ru/ URL — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/qa/kyc.html
 
 ## Important limitations
 
