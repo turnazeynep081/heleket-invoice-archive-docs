@@ -31,6 +31,7 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 
 ## Merchant guides
 
+- Open the payment link on the phone that will pay, and why the desktop route adds friction: https://turnazeynep081.github.io/heleket-invoice-archive-docs/phone-handoff.html
 - Receiving money as the merchant, end to end: https://turnazeynep081.github.io/heleket-invoice-archive-docs/receiving.html
 - Amount limits, the four-hour expiry and the 2% underpayment tolerance: https://turnazeynep081.github.io/heleket-invoice-archive-docs/amounts.html
 - How the settlement works: who initiates the transfer, where the tokens land: https://turnazeynep081.github.io/heleket-invoice-archive-docs/payment-mechanics.html
@@ -80,6 +81,7 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 ## QA notes
 
 - Can an invoice be created without KYC: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/kyc.html
+- Does the gateway still exist and work: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/gateway-online.html
 - Where a USDT TRC-20 invoice link without an account comes from: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/trc20-invoice-link.html
 - The wrong_amount_waiting status: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/wrong-amount-waiting.html
 - Payment after the invoice expires: https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/payment-after-expiry.html

@@ -61,10 +61,12 @@ Root pages:
 - `pt-como-vincular-pagamento-ao-pedido.html` — the order-matching note, kept at its earlier Portuguese URL (canonical: `match-payment-to-order.html`)
 - `tr-usdt-odeme-onaylandi-saticiya-odeme-yok.html` — the payment-versus-payout note, kept at its earlier Turkish URL (canonical: `payment-vs-payout.html`)
 - `usdt-invoice-bez-registracii.html` — the no-signup payment link note with short answers, kept at its earlier Russian URL
+- `phone-handoff.html` — open the payment link on the phone that will pay; the wallet hand-off runs inside the wallet app, the desktop route needs an extension and can raise a security warning
 
-QA notes (`qa/`), six one-question notes:
+QA notes (`qa/`), seven one-question notes:
 
 - `qa/kyc.html` — can an invoice be created without KYC
+- `qa/gateway-online.html` — does the legacy entry exist and still work
 - `qa/static-wallet.html` — static wallet creation through the API, POST /v1/wallet
 - `qa/wrong-amount-waiting.html` — the non-final `wrong_amount_waiting` status
 - `qa/payment-after-expiry.html` — payment after the invoice window closes

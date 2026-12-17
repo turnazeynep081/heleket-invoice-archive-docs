@@ -31,7 +31,7 @@
 <url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/audit.html</loc></url>
 <url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/link-format.html</loc></url>
 <url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/try.html</loc></url>
-<url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/scenarios.html</loc></url>
+<url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/scenarios.html</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/payment-testing.html</loc></url>
 <url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoices-webhooks-no-signup.html</loc></url>
 <url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/alternatives.html</loc></url>
@@ -53,4 +53,6 @@
   <url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/trc20-invoice-link.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/crypto-invoice-for-freelancers.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/heleket-webhook-duplicate.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/phone-handoff.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://turnazeynep081.github.io/heleket-invoice-archive-docs/qa/gateway-online.html</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>

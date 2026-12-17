@@ -59,7 +59,7 @@ done &lt; orders.csv</code></pre>
 
 <h2>4. QA drill (the case set)</h2>
 <pre><code># cases: (amount, expectation)
-0.5        -> generator rejects; a crafted token still renders (client courtesy)
+0.5        -> generator rejects (the floor has been 1 since 14 December 2026); a crafted token still renders (client courtesy)
 15,50      -> comma is accepted, parsed as 15.50
 50001      -> rejected
 expiry-past -> card re-arms a fresh 4-hour window; the token is the authority
