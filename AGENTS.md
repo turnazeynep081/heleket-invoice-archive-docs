@@ -52,6 +52,7 @@ Root pages:
 - `dataset.html` — landing page of the synthetic invoice-lifecycle dataset v1.0.0
 - `audit.html` — the audit surface item by item: pinned frontend hash, wallet request shapes, schema gate, tests, monitoring
 - `real-transactions.html` — real approve, incoming and payout hashes for one order
+- `reference-cycle.html` — a real approve 095ea7b3 and its matching USDT transfer, decoded byte by byte (reference cycle, dated 18 December 2026)
 - `compare.html` — the archived gateway against Paymento, Coinremitter, Plisio and PayLink on one scenario
 - `compare-gateways.html` — claimed versus provable, gateway by gateway, with the one check worth a minute
 - `alternatives.html` — direct-link generators, intermediary gateways, self-hosted kits and local simulators
