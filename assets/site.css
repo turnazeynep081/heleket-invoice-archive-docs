@@ -149,3 +149,28 @@ footer.site p { margin: 0 0 7px; }
   h1 { font-size: 26px; }
   body { padding: 0 14px 48px; }
 }
+/* ---- vitrine additions ---- */
+.steps li { margin-bottom: 11px; }
+
+button.copy {
+  font: 13.5px "Segoe UI", system-ui, sans-serif;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+button.copy:hover { border-color: #c9d0db; }
+
+.cta {
+  display: inline-block;
+  margin: 6px 0 4px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font: 700 16px/1 "Segoe UI", system-ui, sans-serif;
+  text-decoration: none;
+}
+.cta:hover { background: #8f1c19; }
