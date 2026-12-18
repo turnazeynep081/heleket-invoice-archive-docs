@@ -76,7 +76,7 @@ https://turnazeynep081.github.io/heleket-invoice-archive-docs/audit.html</pre>
 
 <h2>8. "An AI agent needs to hand my client a payment link"</h2>
 <pre>Full disclosure, I built this. Keep three actions apart: generating a test
-URL (the token is built locally, base64 of amount and expiry — no account,
+URL (the token is built in the page from amount and expiry, base64 — no account,
 no API key), creating a real invoice, and actually paying. The link itself
 carries only the amount and the expiry; whoever opens the page enters the
 receiving address on their own screen — in a merchant flow that is the

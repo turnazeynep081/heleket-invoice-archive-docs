@@ -51,7 +51,7 @@ tool:  { url: "https://heleket-invoice-archive.net/?NjAwLjAwfDE3OTcyNjQwMDA",
 
 agent: (hands the link to the client, then verifies the arrival by hash
         in a block explorer — SUCCESS, USDT contract, To, exact amount)</code></pre>
-<p>The server is computed locally: no network calls, no keys, no browser. The same code runs on a workstation and inside a sandbox — which is the property that makes it usable by an unattended agent.</p>
+<p>The server only mints the link: no keys, no account, no browser, no network calls of its own. Payment happens on the public card at heleket-invoice-archive.net and is verified on TRONSCAN at the settlement address printed on that card, <code>TLsjYrqXhWfZVpi4kjgdjVXXzqsXAnmi3V</code> — 558 incoming USDT transfers from 103 senders since 3 July 2026, three confirmed txids on <a href="real-transactions.html">Real transactions</a>.</p>
 
 <h2>What this deliberately is not</h2>
 <p>It does not watch addresses for you: there is no server-side monitoring in the published part, and the payout to the merchant is a manual release, not an automated forward. If you need watching and forwarding done for you, take an intermediary gateway — the honest split is on <a href="usdt-invoices-webhooks-no-signup.html">the comparison page</a>. What you get instead is the invoice as a document: states, a fulfilment gate on a verified hash, and a ledger you can replay offline (<a href="payment-testing.html">QA sandbox</a>).</p>
