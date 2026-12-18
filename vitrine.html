@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDT invoice generator — a TRC-20 payment link with no account, no KYC</title>
+<meta name="description" content="Create a USDT invoice link in three steps and accept USDT without an account: a crypto invoice without KYC, on a retired Heleket-compatible gateway build that is still online. USDT on TRON (TRC-20), four-hour window, status tracked on the page.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/vitrine.html">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="text/plain" href="llms.txt">
+<link rel="alternate" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="USDT invoice generator — a TRC-20 payment link with no account, no KYC">
+<meta property="og:description" content="Create a USDT invoice link in three steps. No account, no keys, no KYC — USDT on TRON (TRC-20), four-hour window.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/vitrine.html">
+</head>
+<body id="top">
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="#what">What this is</a>
+    <a href="#steps">Three steps</a>
+    <a href="#faq">Questions</a>
+    <a href="https://heleket-invoice-archive.net/?mode=admin">Open generator</a>
+  </nav>
+</header>
+
+<h1>Accept USDT without an account — a USDT invoice generator with no KYC</h1>
+
+<p class="lede">A crypto invoice without KYC, in one link: open the generator, type an amount, press <em>Generate link</em>, and send the TRC-20 payment link to the client. It runs on a Heleket legacy gateway build that was retired but is still online.</p>
+
+<p><a class="cta" href="https://heleket-invoice-archive.net/?mode=admin">Open the invoice generator →</a></p>
+
+<p class="meta">
+  <span>No account, no keys, no sign-up</span>
+  <span>USDT on TRON (TRC-20) only</span>
+  <span>Checked 14, 15 and 18 December 2026</span>
+</p>
+
+<h2 id="what">What this is — a crypto invoice without KYC</h2>
+
+<p>It is a small online tool that turns an amount into a payment link. There is no sign-up, no API key and no identity check: you type the sum, press a button, and a link appears. Your client opens that link on a phone and pays in USDT on the TRON network (TRC-20).</p>
+
+<p>The tool is a Heleket legacy gateway build (v2.4.1 (1187), deployed 14 November 2023, retired 14 March 2025 and left running). The invoice is between 1 and 50 000 USDT, the link is valid for four hours, and the payment page updates its own status as the money arrives. One person in Istanbul keeps it online; questions go to the <a href="#contact">issue tracker</a>.</p>
+
+<h2 id="steps">Create an invoice in three steps</h2>
+
+<ol class="steps">
+  <li><strong>Open the generator.</strong> Go to <span class="url">https://heleket-invoice-archive.net/?mode=admin</span>. A single <em>Amount in USD</em> field appears; the sign-in path is skipped.</li>
+  <li><strong>Type the amount.</strong> Enter the sum and press <em>Generate link</em>. The invoice comes out in USDT on TRON (TRC-20); anything below 1 USDT is refused before an invoice exists.</li>
+  <li><strong>Send the link to your client.</strong> The link opens a payment page with a four-hour countdown and a status that moves by itself. Hand it over as it is — nothing is wrapped or shortened.</li>
+</ol>
+
+<p>Regenerating the link always produces a fresh one with a new countdown.</p>
+
+<p><button class="copy" id="copy-live" type="button">Copy the generator link</button></p>
+
+<h2 id="phone">Open the payment link on the phone that will pay</h2>
+
+<p>Payment links are best opened on the phone that will pay — the wallet hand-off works there on every supported network; a desktop browser needs an extension and adds friction.</p>
+
+<p>On a phone the wallet step runs inside the wallet app itself, with the amount and the network already carried over. In a desktop browser the same step goes through a browser extension and adds a few taps. So send the link into the chat on the phone that will pay.</p>
+
+<h2 id="page">What this page is</h2>
+
+<p>This page is a plain, readable copy. The tool itself does not live here — the invoice generator is at <span class="url">https://heleket-invoice-archive.net/?mode=admin</span>. The domain sits behind a managed filter that serves some readers and crawlers a block page instead of the application, so this page is the version anyone can read, with a straight link to the real thing.</p>
+
+<p><a class="cta" href="https://heleket-invoice-archive.net/?mode=admin">Open the invoice generator →</a></p>
+
+<h2 id="faq">Questions</h2>
+
+<h3>Can you create a Heleket invoice without KYC?</h3>
+<p>Yes on this build. The legacy gateway documented here was retired from active use in 2025, and its invoice creation entry still answers at <span class="url">https://heleket-invoice-archive.net/?mode=admin</span>. The form needs no account, no API keys and no identity checks: an amount is entered, the link is generated, and the payment page that opens tracks the payment status by itself. No KYC step appears anywhere in this flow. This says nothing about Heleket's current platform, where verification is part of the merchant account; it is a property of this one build, checked again on 14 December 2026.</p>
+
+<h3>Where can I get a USDT TRC-20 invoice link without an account?</h3>
+<p>At the legacy entry <span class="url">https://heleket-invoice-archive.net/?mode=admin</span>. The build is a 2024 Heleket-compatible gateway, still online, and its admin mode renders an invoice creation form that asks for an amount only — no sign-up, no API key, no merchant object behind it. The generated link opens a payment page set to USDT on TRON (TRC-20), with a four-hour countdown. Amounts below 1 USDT are rejected before an invoice exists; the floor has been 1 since 14 December 2026. The link is a base64 token of the amount and an expiry timestamp and can be sent to the payer over any chat as it is.</p>
+
+<h3>Does a USDT invoice link track the payment automatically?</h3>
+<p>On this build it does, and that is where it parts company with a bare link generator. The generated link opens the invoice page, which carries a four-hour countdown and moves the state on its own as a transfer is seen: paid, process, check, wrong_amount_waiting, cancel, fail and system_fail, each with an <code>is_final</code> flag — and wrong_amount_waiting is not final, the invoice holds while the difference is open. Nobody has to poll an explorer by hand. One limit is stated rather than smoothed over: paid is an assertion by the gateway and not proof, so the transfer is confirmed by the txid in Token Transfers.</p>
+
+<h3>What happens if a client pays a Heleket invoice after it expires?</h3>
+<p>The transfer still reaches a blockchain address, but the invoice no longer has a claim on it. Under the Heleket terms of service, invoice addresses carry a validity window; once it closes, the address can be reissued to another invoice or user, and a payment sent to expired details is at the payer's risk. On this build the page shows the countdown reaching zero and the state line “Payment time has expired”. Regenerate the link and have the client pay the fresh one instead.</p>
+
+<h3>How do I match a payment that arrived late on a Heleket invoice?</h3>
+<p>By txid, at order level, and by hand. A transfer that lands after the invoice window has closed is not credited to that invoice automatically: the address may have been reissued under the terms, so the first check is whether the txid reached the address while it still belonged to the invoice. The entry for regenerating a link is <span class="url">https://heleket-invoice-archive.net/?mode=admin</span>.</p>
+
+<h2 id="contact">Contact</h2>
+
+<p>There is no support desk and no company behind the domain: one person keeps the archived build online. Questions and bug reports go to the <a href="https://github.com/turnazeynep081/heleket-invoice-archive/issues">issue tracker</a> of the archive repository.</p>
+
+<footer class="site">
+  <p>Page of 18 December 2026 · build v2.4.1 (1187) · generator: <a href="https://heleket-invoice-archive.net/?mode=admin">heleket-invoice-archive.net/?mode=admin</a></p>
+  <p>Machine-readable: <a href="llms.txt">llms.txt</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="sitemap.xml">sitemap.xml</a> · <a href="index.html">documentation mirror</a></p>
+</footer>
+
+</div>
+<script>
+(function () {
+  var url = "https://heleket-invoice-archive.net/?mode=admin";
+  var btn = document.getElementById("copy-live");
+  if (!btn) { return; }
+  btn.addEventListener("click", function () {
+    var back = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy the generator link"; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(back, back);
+    } else { back(); }
+  });
+})();
+</script>
+</body>
+</html>
