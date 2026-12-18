@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verifying a payment — Heleket invoice archive</title>
-<meta name="description" content="How to prove a payment arrived: which transaction block to read, what the To field must say, and the second hash that completes the operation.">
+<title>Verifying a USDT payment — which block to read and what To must say</title>
+<meta name="description" content="How to prove a USDT payment arrived: which transaction block to read, what the To field must say, and the second hash that completes the operation.">
 <style>
 body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
 h1{font-size:1.6rem;line-height:1.25}
@@ -18,7 +18,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 </head>
 <body>
 <nav><a href="./">Documentation</a> · <a href="payment-mechanics.html">How settlement works</a> · <a href="amounts.html">Amounts</a> · <a href="https://heleket-invoice-archive.net/?mode=admin">Live entry</a> · <a href="match-payment-to-order.html">Match a payment to an order</a> · <a href="two-orders-same-amount.html">Same amount, two orders</a> · <a href="payment-vs-payout.html">Payment vs payout</a> · <a href="fake-usdt-payment-screenshot.html">Screenshot vs hash</a> · <a href="usdt-payment-record.html">Payment record</a> · <a href="late-or-partial-payment.html">Late or short</a> · <a href="broker-credited-less-usdt.html">Broker credited less</a> · <a href="dataset.html">Dataset</a></nav>
-<h1>Verifying a payment on an archived invoice</h1>
+<h1>Verifying a payment</h1>
 <p><code>Paid</code> on the card is a claim. A transaction in the chain is proof. On this build the two are separated by one hop: the payer's money goes to the settlement address, and the merchant's own wallet only sees the release from there. So there are two hashes, not one — the payer's transfer and the payout.</p>
 <h2>What to check on the payer's hash</h2>
 <p>Ask for the transaction hash, open it yourself (not through a link the page gives), and read the **Token Transfers** section, not the contract call header:</p>
