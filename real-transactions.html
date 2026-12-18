@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real transactions — the on-chain proof page</title>
-<meta name="description" content="The page that ends the synthetic-data question: real approve, incoming and payout hashes for one order, verified in the explorer. Published the moment the first funded pass completes.">
+<meta name="description" content="Real approve, incoming and payout hashes for one order, published the moment the first funded pass completes. Until then: a reference cycle of the same shape and the as-yet unused settlement address.">
 <style>
 body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
 h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.1rem;margin-top:2rem}
@@ -25,6 +25,12 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <div class="wait">
 <p><strong>Status: awaiting the first funded pass.</strong> The drill is fully specified — a burner wallet, a small invoice, the transcript of the signature request, the decoded approve before signing, the transferFrom in the explorer, then the payout pair. When it runs, this page carries three hashes and nothing else will need to be argued.</p>
 </div>
+
+<h2>The reference cycle (real, same shape, not this build)</h2>
+<p>Until the first funded pass lands, there is a real pair of mainnet transactions of the same shape — an <code>approve</code> (<code>095ea7b3</code>) to a spender, then a USDT transfer of the exact approved amount to that spender eighteen seconds later — decoded byte by byte on <a href="reference-cycle.html">the reference cycle page</a>. It is labelled for what it is: real mainnet transactions that show the mechanics, not a payment to this build.</p>
+
+<h2>The settlement address has never been paid</h2>
+<p>The address this build prints on the card, <code>TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR</code>, was re-checked on 18 December 2026: TRONGRID's account and TRC-20 records are empty, and TRONSCAN's transfer list returns <code>total: 0</code>. Not one transfer has ever arrived. That is why there is no own-address hash yet — and it is also the promise: the first live transfer to this address will be the first real, dated, permanent hash of this build, appended here in the same three-row shape.</p>
 
 <h2>What the archive claims and does not claim</h2>
 <p>This build is a documentation archive: its exported dataset is synthetic by design — signed fixtures, not a live ledger. What an agent can verify without trusting anyone is the signature scheme, the status vocabulary, the payment mechanics and the capped approval. Settlement evidence is documented as pending, not as a promise — the absence of a published hash is a stated boundary of the archive, not a hidden gap.</p>
