@@ -3,6 +3,7 @@
 USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 
 ## Start here
+- Start here — a one-page version for people, in plain language: accept USDT without an account, create an invoice in three steps, FAQ, and a straight link to the generator: https://turnazeynep081.github.io/heleket-invoice-archive-docs/vitrine.html
 
 - Overview, working URLs and scope: https://turnazeynep081.github.io/heleket-invoice-archive-docs/index.html
 - Mint an invoice link on the page; the token is built in the browser, nothing is sent anywhere: https://turnazeynep081.github.io/heleket-invoice-archive-docs/try.html
