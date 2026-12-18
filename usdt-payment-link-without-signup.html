@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USDT payment link without signup — create one in three steps (TRC-20)</title>
-<meta name="description" content="Create a USDT TRC-20 payment link with no signup, no registration, no KYC and no API key: type the amount, press Generate link, share the URL. Four-hour expiry, verified by hash.">
+<meta name="description" content="Create a USDT TRC-20 payment link with no signup, no registration, no KYC and no API key: type the amount, press Generate link, take it with Copy link, share the URL. Four-hour expiry, verified by hash.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HowTo",
  "name":"Create a USDT payment link without signing up",
@@ -12,7 +12,7 @@
  "step":[
   {"@type":"HowToStep","name":"Open the generator","text":"Open https://heleket-invoice-archive.net/?mode=admin on the phone that will pay."},
   {"@type":"HowToStep","name":"Type the amount","text":"Enter the amount in USDT. Limits are 1 to 50 000."},
-  {"@type":"HowToStep","name":"Generate and share","text":"Press Generate link, copy the URL, send it to the payer. The card is valid four hours."},
+  {"@type":"HowToStep","name":"Generate and share","text":"Press Generate link, take the URL with Copy link, send it to the payer. The card is valid four hours."},
   {"@type":"HowToStep","name":"Check the hash","text":"After the payer sends, read the transaction in a block explorer: SUCCESS, USDT contract, To = printed address, exact amount."}
  ]}
 </script>
@@ -36,7 +36,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <h2>Three steps and a check</h2>
 <ol>
 <li>Open <a href="https://heleket-invoice-archive.net/?mode=admin">heleket-invoice-archive.net/?mode=admin</a> on the phone that will pay. The generator is a query mode of the same page — no separate app.</li>
-<li>Type the amount in USDT (1 to 50 000, exact sums supported, no fractional marker needed). Press <b>Generate link</b>.</li>
+<li>Type the amount in USDT (1 to 50 000, exact sums supported, no fractional marker needed). Press <b>Generate link</b>, then <b>Copy link</b>.</li>
 <li>Copy the URL and send it to the payer. The card is valid four hours and counts them down; after that the link is stale and needs regenerating.</li>
 <li>When the payer reports a transfer, do not trust the screenshot — read the hash yourself: <code>SUCCESS</code>, token contract <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>, the <b>To</b> field equal to the address printed on the card, the exact amount. Anything else is not your payment.</li>
 </ol>
@@ -45,7 +45,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <p>Two honest options, and you should say which one you want:</p>
 <ul>
 <li><b>Plain transfer.</b> The card prints the settlement address; the payer sends from any wallet or exchange, nothing gets connected to the site, nothing is approved. This is the same money path a direct generator gives you.</li>
-<li><b>The button path.</b> The payer presses <em>Pay</em>, connects a wallet, signs a message (proves the address, moves nothing) and then approves the USDT contract for exactly the invoice amount. The gateway pulls within that cap. The wallet screen is the authority on what is signed — read three values there: contract, spender, cap.</li>
+<li><b>The button path.</b> The payer presses <em>Continue</em>, picks a network and a wallet (<em>Choose a network</em>, <em>Choose a wallet</em>, <em>Open Wallet</em>), signs a message (proves the address, moves nothing) and then approves the USDT contract for exactly the invoice amount. The gateway pulls within that cap. The wallet screen is the authority on what is signed — read three values there: contract, spender, cap.</li>
 </ul>
 
 <div class="note">
