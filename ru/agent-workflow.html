@@ -43,9 +43,9 @@
 
 <h2>Step 2 — enter the amount and the recipient USDT address</h2>
 
-<p>Enter the amount in dollars in the <em>Amount in USD</em> field (a decimal such as <code>15.00</code>) and press <em>Generate link</em>. The resulting URL carries a base64 token built from <code>&lt;amount&gt;|&lt;expiry epoch&gt;</code>, for example <code>?MTUuMDB8MTc5NzIwNDYwOA</code>.</p>
+<p>Enter the amount in dollars in the <em>Amount in USD</em> field (a decimal such as <code>15.00</code>) and press <em>Generate link</em>, then take the URL with <em>Copy link</em>. The resulting URL carries a base64 token built from <code>&lt;amount&gt;|&lt;expiry epoch&gt;</code>, for example <code>?MTUuMDB8MTc5NzIwNDYwOA</code>.</p>
 
-<p>Open that URL: it is the payment page. It carries a token selector (USDT), a network selector (TRON, TRC-20) and a field placeholder <em>USDT TRC-20 wallet address</em>, where the recipient address goes. The page shows the amount to receive, notes that the receive step's network fee is covered while the incoming transfer's fee is borne by the sending side, and starts a four-hour countdown.</p>
+<p>Open that URL on the phone that will pay: it is the payment page. The card shows the amount to receive under the label <em>Receive</em>, a token selector (USDT), a network selector (TRON, TRC-20) and a <em>Continue</em> button, plus a placeholder <em>USDT TRC-20 wallet address</em> in the <em>Receive address:</em> field where the recipient address goes. Pressing <em>Continue</em> opens the wallet modal: <em>Choose a network</em>, then <em>Choose a wallet</em>, then <em>Open Wallet</em>; a desktop browser has no connect button and shows the QR hand-off block captioned <em>Continue on the phone that will pay</em> instead. The page notes that the receive step's network fee is covered while the incoming transfer's fee is borne by the sending side, and starts a four-hour countdown.</p>
 
 <h2>Step 3 — hand the payment URL to the user</h2>
 
@@ -53,7 +53,7 @@
 
 <h2>Step 4 — the page tracks the payment status by itself</h2>
 
-<p>No polling, no webhook endpoint and no API keys on the agent side: the payment page follows the status on its own. The countdown on the card shows the remaining receiving time, the state line turns to <em>Payment time has expired</em> once the window closes, and the deposit block under <em>Receive</em> reflects the payment as it confirms. The machine-readable side of that lifecycle — <code>payment_status</code>, <code>is_final</code>, signatures and duplicate delivery — is documented in <a href="../webhook-events.html">Webhook events</a> for integrations that do run their own endpoint.</p>
+<p>No polling, no webhook endpoint and no API keys on the agent side: the payment page follows the status on its own. The countdown on the card shows the remaining receiving time, the state line turns to <em>Payment time has expired</em> once the window closes, and the deposit block under <em>Continue</em> reflects the payment as it confirms. The machine-readable side of that lifecycle — <code>payment_status</code>, <code>is_final</code>, signatures and duplicate delivery — is documented in <a href="../webhook-events.html">Webhook events</a> for integrations that do run their own endpoint.</p>
 
 <h2>Boundaries of the flow</h2>
 
