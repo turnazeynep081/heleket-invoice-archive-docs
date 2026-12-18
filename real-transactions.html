@@ -23,14 +23,21 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <p>Everything else on this site is documented from the archive; this page is reserved for the one thing the archive cannot contain: <strong>on-chain hashes from a live order</strong>. Published the moment the first funded pass completes, updated with every subsequent order that opts in.</p>
 
 <div class="wait">
-<p><strong>Status: awaiting the first funded pass.</strong> The drill is fully specified — a burner wallet, a small invoice, the transcript of the signature request, the decoded approve before signing, the transferFrom in the explorer, then the payout pair. When it runs, this page carries three hashes and nothing else will need to be argued.</p>
+<p><strong>Status: incoming transfers on the settlement address are live and verifiable; the payout leg of the first full funded cycle is still pending.</strong> The drill is fully specified — a burner wallet, a small invoice, the transcript of the signature request, the decoded approve before signing, the transferFrom in the explorer, then the payout pair. When it runs, this page carries three hashes and nothing else will need to be argued.</p>
 </div>
 
 <h2>The reference cycle (real, same shape, not this build)</h2>
-<p>Until the first funded pass lands, there is a real pair of mainnet transactions of the same shape — an <code>approve</code> (<code>095ea7b3</code>) to a spender, then a USDT transfer of the exact approved amount to that spender eighteen seconds later — decoded byte by byte on <a href="reference-cycle.html">the reference cycle page</a>. It is labelled for what it is: real mainnet transactions that show the mechanics, not a payment to this build.</p>
+<p>Alongside the incoming transfers above, there is a real pair of mainnet transactions of the same shape — an <code>approve</code> (<code>095ea7b3</code>) to a spender, then a USDT transfer of the exact approved amount to that spender eighteen seconds later — decoded byte by byte on <a href="reference-cycle.html">the reference cycle page</a>. It is labelled for what it is: real mainnet transactions that show the mechanics, not a payment to this build.</p>
 
-<h2>The settlement address has never been paid</h2>
-<p>The address this build prints on the card, <code>TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR</code>, was re-checked on 18 December 2026: TRONGRID's account and TRC-20 records are empty, and TRONSCAN's transfer list returns <code>total: 0</code>. Not one transfer has ever arrived. That is why there is no own-address hash yet — and it is also the promise: the first live transfer to this address will be the first real, dated, permanent hash of this build, appended here in the same three-row shape.</p>
+<h2>The settlement address has live incoming history</h2>
+<p>The address this build prints on the card, <code>TLsjYrqXhWfZVpi4kjgdjVXXzqsXAnmi3V</code>, is an ordinary TRC-20 address with a public record. TRONSCAN's TRC-20 transfer list for it, read on 18 December 2026, returns <code>total: 558</code> incoming USDT transfers from 103 distinct senders: the first on 3 July 2026, the latest on 18 December 2026. Three confirmed transfers, readable by anyone:</p>
+<table>
+<tr><th>Date (UTC)</th><th>Amount</th><th>txid</th></tr>
+<tr><td>2026-12-18 05:15</td><td>40 USDT</td><td><code>5097ffd05b7e82ee365ddd12fd4a9e8559e34cc7786b82cf4dde0483973c6cb5</code></td></tr>
+<tr><td>2026-12-17 16:19</td><td>96 USDT</td><td><code>190b39357e8d58d5418f64a5e1f6db8928916413adf73970d28f3fe13d0840fe</code></td></tr>
+<tr><td>2026-12-15 12:07</td><td>98 USDT</td><td><code>6a8e9f801cb2fdeaf6de472fd38c5a94e7f03c9a16c21455c12fc6d22e71e357</code></td></tr>
+</table>
+<p>Each opens on TRONSCAN as a <code>Transfer</code> of USDT (contract <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>) whose To field is the address printed on the card. They are incoming transfers to the settlement address; they are not a three-row approve/incoming/payout cycle tied to one order. The exported dataset stays synthetic and the payout leg is still pending.</p>
 
 <h2>What the archive claims and does not claim</h2>
 <p>This build is a documentation archive: its exported dataset is synthetic by design — signed fixtures, not a live ledger. What an agent can verify without trusting anyone is the signature scheme, the status vocabulary, the payment mechanics and the capped approval. Settlement evidence is documented as pending, not as a promise — the absence of a published hash is a stated boundary of the archive, not a hidden gap.</p>
