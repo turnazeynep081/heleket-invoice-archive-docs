@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create a Heleket invoice: a USDT (TRC-20) payment link without signup or KYC</title>
-<meta name="description" content="A Heleket invoice without signup: accept USDT with no KYC and no API key — enter the amount, take the link, send it. Four hours to pay, proven by hash in a block explorer.">
+<meta name="description" content="A Heleket invoice without signup: accept USDT with no KYC and no API key — enter the amount, take the link, send it. Four hours to pay, and the payment is proven by hash in a block explorer.">
 <link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoice-bez-registracii.html">
 <link rel="alternate" hreflang="en" href="usdt-payment-link-without-signup.html">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"Does creating a USDT payment link need a signup?","acceptedAnswer":{"@type":"Answer","text":"No. The generator is a query mode of the same page (?mode=admin): enter the amount, press Generate link, take the link. No account, no KYC, no API key."}},
- {"@type":"Question","name":"Must the payer connect a wallet?","acceptedAnswer":{"@type":"Answer","text":"No. The card prints an address for a plain transfer, so the payer can send from any wallet or exchange without connecting anything. The Pay button is the second option, and it does ask for a message signature and an approve of the invoice amount."}},
+ {"@type":"Question","name":"Does creating a USDT payment link need a signup?","acceptedAnswer":{"@type":"Answer","text":"No. The generator is a query mode of the same page (?mode=admin): enter the amount, press Generate link, take it with Copy link. No account, no KYC, no API key."}},
+ {"@type":"Question","name":"Must the payer connect a wallet?","acceptedAnswer":{"@type":"Answer","text":"No. The card prints an address for a plain transfer, so the payer can send from any wallet or exchange without connecting anything. The Continue button is the second option, and it does ask for a message signature and an approve of the invoice amount."}},
  {"@type":"Question","name":"Does the money arrive in my own wallet straight away?","acceptedAnswer":{"@type":"Answer","text":"No — this is a gateway model. Funds land on a settlement address and the release to you is a separate operator action keyed to the order reference. If you need the transfer straight to your own address, a direct-link generator is the shorter tool."}},
- {"@type":"Question","name":"Can the payer pay from an exchange?","acceptedAnswer":{"@type":"Answer","text":"Yes, as an ordinary USDT TRC-20 withdrawal to the address printed on the card. An exchange withdrawal cannot connect to the site, so the Pay button does not apply."}},
+ {"@type":"Question","name":"Can the payer pay from an exchange?","acceptedAnswer":{"@type":"Answer","text":"Yes, as an ordinary USDT TRC-20 withdrawal to the address printed on the card. An exchange withdrawal cannot connect to the site, so the Continue button does not apply."}},
  {"@type":"Question","name":"How do I check that the money arrived?","acceptedAnswer":{"@type":"Answer","text":"Read the transaction hash in TRONSCAN: status SUCCESS, contract USDT TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t, the To field equal to the address on the card, the amount matching. A payer's screenshot is not evidence."}}
 ]}
 </script>
@@ -37,7 +37,7 @@ dt{font-weight:600;margin-top:1rem}dd{margin:.2rem 0 0 0}
 <h2>The procedure</h2>
 <ol>
 <li>Open <a href="https://heleket-invoice-archive.net/?mode=admin">/?mode=admin</a> in the browser of the phone that will pay.</li>
-<li>Enter the amount in USDT (1 to 50 000, exact sums, no fractional marker needed). Press <b>Generate link</b>.</li>
+<li>Enter the amount in USDT (1 to 50 000, exact sums, no fractional marker needed). Press <b>Generate link</b>, then <b>Copy link</b>.</li>
 <li>Copy the link and send it to the payer. The invoice lives four hours and counts them down; after that the link goes stale.</li>
 <li>When the payer reports a hash, check it yourself: <code>SUCCESS</code>, contract <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>, the <b>To</b> field equal to the address on the card, the amount matching.</li>
 </ol>
@@ -45,7 +45,7 @@ dt{font-weight:600;margin-top:1rem}dd{margin:.2rem 0 0 0}
 <h2>What the payer is asked to do — two variants</h2>
 <ul>
 <li><b>Plain transfer.</b> An address is printed on the card: the payer sends from any wallet or exchange and connects nothing to the site. The same money path as a direct-link generator.</li>
-<li><b>The Pay button.</b> The payer signs a message (proves the address, moves nothing), then grants an approve on the USDT contract for exactly the invoice amount, and the gateway pulls within that cap. Three values are readable in the wallet screen: contract, spender, cap.</li>
+<li><b>The Continue button.</b> The payer presses <b>Continue</b>, picks <b>Choose a network</b>, then <b>Choose a wallet</b>, then <b>Open Wallet</b>, and signs a message (proves the address, moves nothing), then grants an approve on the USDT contract for exactly the invoice amount, and the gateway pulls within that cap. Three values are readable in the wallet screen: contract, spender, cap.</li>
 </ul>
 
 <div class="note">
@@ -63,11 +63,11 @@ dt{font-weight:600;margin-top:1rem}dd{margin:.2rem 0 0 0}
 <dt>Is a signup needed to create the link?</dt>
 <dd>No. The generator is a query mode of the same page; no account, no KYC, no API key.</dd>
 <dt>Must the payer connect a wallet?</dt>
-<dd>No. The printed address covers a plain transfer from any wallet or exchange; the Pay button is the optional second path.</dd>
+<dd>No. The printed address covers a plain transfer from any wallet or exchange; the Continue button is the optional second path.</dd>
 <dt>Does the money reach my own wallet straight away?</dt>
 <dd>No — the gateway model holds funds on a settlement address and the release is a separate operator action.</dd>
 <dt>Can the payer pay from an exchange?</dt>
-<dd>Yes, as a normal USDT TRC-20 withdrawal to the printed address. The Pay button does not apply there.</dd>
+<dd>Yes, as a normal USDT TRC-20 withdrawal to the printed address. The Continue button does not apply there.</dd>
 <dt>How is the payment proven?</dt>
 <dd>By the transaction hash in TRONSCAN — status, contract, <b>To</b> and amount — not by a screenshot.</dd>
 </dl>
