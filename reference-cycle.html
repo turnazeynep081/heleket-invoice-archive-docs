@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A real approve 095ea7b3 and transfer on TRON, decoded — reference cycle</title>
+<meta name="description" content="A real, confirmed USDT TRC-20 approve (095ea7b3) and its matching transfer, decoded byte by byte and dated 18 December 2026 — a reference cycle of the same shape, not produced by this build.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/reference-cycle.html">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A real approve 095ea7b3 and transfer on TRON, decoded — reference cycle">
+<meta property="og:description" content="Two real mainnet transactions of the same shape as the wallet flow: an approve to a spender, then a USDT transfer of the approved amount to that spender, 18 seconds later.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/reference-cycle.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="agent-workflow.html">Agent workflow</a>
+    <a href="verify.html">Invoice creation</a>
+    <a href="invoice-flow.html">Invoice flow</a>
+    <a href="webhook-events.html">Webhook events</a>
+    <a href="reconciliation.html">Reconciliation</a>
+    · <a href="real-transactions.html">Real transactions</a>
+  </nav>
+</header>
+
+<h1>A real approve <code>095ea7b3</code> and transfer on TRON, decoded</h1>
+
+<p class="meta">
+  <span>Reference cycle</span>
+  <span>Dated 18 December 2026</span>
+</p>
+
+<p class="lede">Two real, confirmed mainnet transactions of the same shape as the wallet flow this build asks for: an <code>approve</code> to a spender, then a USDT transfer of exactly the approved amount to that spender, eighteen seconds later. Both legs are on TRON mainnet, both are <code>SUCCESS</code>, and both decode out of the explorer without trusting this page.</p>
+
+<div class="note" style="border-left:3px solid #b8860b;padding:.6rem .9rem;background:#fffbe9;margin:1.2rem 0">
+<p><strong>reference cycle — real mainnet transactions of the same shape, not produced by this build; the first dated cycle on this page's own address will be appended.</strong></p>
+</div>
+
+<h2>The pair</h2>
+<table>
+<tr><th>Row</th><th>Approve</th><th>Transfer</th></tr>
+<tr><td>txid</td><td><a href="https://tronscan.org/#/transaction/f7f2d790b8071e357875af2933004c9a600219c9017190edb8dabc89ea45b5c7"><code>f7f2d790…b5c7</code></a></td><td><a href="https://tronscan.org/#/transaction/8bf7b6f79cca71f4ace4e77e73f16b75981986663aff9e46cfcc0e9eb1aeeeba"><code>8bf7b6f7…eeba</code></a></td></tr>
+<tr><td>block</td><td>88974987</td><td>88974993</td></tr>
+<tr><td>time (UTC)</td><td>2026-12-18 13:16:39</td><td>2026-12-18 13:16:57</td></tr>
+<tr><td>result</td><td>SUCCESS</td><td>SUCCESS</td></tr>
+<tr><td>from</td><td><code>TGQAhvNDG1MQoj6N2jgNYudf2Wb8Y5zpE9</code></td><td><code>TGQAhvNDG1MQoj6N2jgNYudf2Wb8Y5zpE9</code></td></tr>
+<tr><td>spender / recipient</td><td><code>TSUYvQ5tdd3DijCD1uGunGLpftHuSZ12sQ</code></td><td><code>TSUYvQ5tdd3DijCD1uGunGLpftHuSZ12sQ</code></td></tr>
+<tr><td>amount, base units (6 dp)</td><td>116566000000</td><td>116566000000</td></tr>
+<tr><td>amount, USDT</td><td>116566.000000</td><td>116566.000000</td></tr>
+</table>
+
+<p>The same wallet (<code>TGQAhv…pE9</code>) approves the spender <code>TSUYvQ…2sQ</code> for 116,566 USDT, then eighteen seconds later the same wallet's next call moves exactly 116,566 USDT to that same spender. Amount, spender and recipient match to the base unit. The transfer leg is a settlement-contract call (selector <code>95991276</code> on <code>TBXW4hS5KYjjbJXDpnrPf4zhkLwrpUjbyz</code>); the explorer decodes it to a USDT <code>Transfer</code> from the approver to the spender for the approved amount.</p>
+
+<h2>Decoding the approve, byte by byte</h2>
+<table>
+<tr><th>Bytes</th><th>Field</th><th>Value</th></tr>
+<tr><td><code>095ea7b3</code></td><td>selector</td><td><code>approve(address,uint256)</code></td></tr>
+<tr><td><code>000000000000000000000000</code><br><code>b50eb419ebeba06c80df5e9aaec494cef4297879</code></td><td>32-byte word 1 — spender: 12 zero pad bytes + 20 address bytes</td><td><code>TSUYvQ5tdd3DijCD1uGunGLpftHuSZ12sQ</code></td></tr>
+<tr><td><code>0000000000000000000000000000000000000000000000000000001b23e00180</code></td><td>32-byte word 2 — allowance in base units</td><td>116566 × 10<sup>6</sup> = 116566000000 = <code>0x1b23e00180</code> → 116566.000000 USDT</td></tr>
+</table>
+
+<p>The call is against the canonical USDT contract on TRON, <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>. The first four bytes decide the method: <code>095ea7b3</code> sets an allowance and moves nothing. The spender word is the address that may pull, padded to thirty-two bytes; the amount word is the ceiling in base units, and it is neither zero nor the <code>uint256</code> maximum — it is the invoice's own number, capped.</p>
+
+<h2>Decoding the transfer leg</h2>
+<p>The token movement is read from the USDT <code>Transfer</code> event of the second transaction, not from a guessed calldata:</p>
+<table>
+<tr><th>Event field</th><th>Value</th></tr>
+<tr><td>from</td><td><code>TGQAhvNDG1MQoj6N2jgNYudf2Wb8Y5zpE9</code></td></tr>
+<tr><td>to</td><td><code>TSUYvQ5tdd3DijCD1uGunGLpftHuSZ12sQ</code> (the approved spender)</td></tr>
+<tr><td>value</td><td>116566000000 → 116566.000000 USDT</td></tr>
+<tr><td>token contract</td><td><code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code></td></tr>
+</table>
+
+<h2>How to check it yourself</h2>
+<ol>
+  <li>Open the approve txid on TRONSCAN: the contract call decodes to selector <code>095ea7b3</code>, spender <code>TSUYvQ…2sQ</code>, amount <code>0x1b23e00180</code>.</li>
+  <li>Open the transfer txid: the token-transfer block shows <code>Transfer</code>, USDT, from the same wallet, to the same spender, the same amount.</li>
+  <li>Compare the two numbers: 116566000000 on both sides, eighteen seconds apart, one block apart in the result.</li>
+</ol>
+
+<h2>The page's own address has never been paid</h2>
+<p>The settlement address this build prints on the card is <code>TQrY8tryz9bCwGEvJgFvCeYhFLtcxiq3RR</code>. Re-checked on 18 December 2026: TRONGRID's account record is empty, its TRC-20 list is empty, and TRONSCAN's transfer list returns <code>total: 0</code>. Not one transfer has ever arrived, so there is no dated, own-address cycle to show yet — only this reference cycle of the same shape.</p>
+<p>The first live transfer to that address will become the first real hash of this build — dated and permanent, appended to <a href="real-transactions.html">Real transactions</a> in the same three-row shape promised before it happened. Until then, the reference cycle above is labelled for what it is: a pair of real mainnet transactions that demonstrate the mechanics, not a payment to this build.</p>
+
+<p class="meta">Method: TRONGRID <code>/v1/accounts/&lt;address&gt;/transactions</code> and TRONSCAN <code>transaction-info</code>, read 18 December 2026. The mechanics walk-through, selector table and the capped-approval check are on <a href="verify.html">the invoice creation page</a>; the commitment and the virgin-address note are on <a href="real-transactions.html">Real transactions</a>.</p>
+
+<footer class="site">
+  <p>Dated 18 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>
