@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Webhook events — delivery model, signature verification, duplicate delivery — Heleket invoice archive</title>
-<meta name="description" content="The archived webhook flow: md5(base64(json_body) + api_key) signature verification over the raw body, at-least-once delivery, and why dedupe on event_id survives a resend but not a concurrent duplicate.">
+<title>Webhook events — delivery model, signature verification, duplicate delivery</title>
+<meta name="description" content="The webhook flow: md5(base64(json_body) + api_key) signature verification over the raw body, at-least-once delivery, and why dedupe on event_id survives a resend, not a duplicate.">
 <link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/webhook-events.html">
 <link rel="stylesheet" href="assets/site.css">
-<meta property="og:title" content="Webhook events: signature verification and duplicate delivery">
-<meta property="og:description" content="Signature over the raw body, dedupe at the order level, and the walkthrough of a duplicate final paid delivery.">
+<meta property="og:title" content="Webhook events — delivery model, signature verification, duplicate delivery">
+<meta property="og:description" content="The webhook flow: md5(base64(json_body) + api_key) signature verification over the raw body, at-least-once delivery, and why dedupe on event_id survives a resend, not a duplicate.">
 </head>
 <body>
 <div class="wrap">
