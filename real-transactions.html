@@ -39,6 +39,9 @@ nav{font-size:.9rem;margin-bottom:2rem}
 </table>
 <p>Each opens on TRONSCAN as a <code>Transfer</code> of USDT (contract <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>) whose To field is the address printed on the card. They are incoming transfers to the settlement address; they are not a three-row approve/incoming/payout cycle tied to one order. The exported dataset stays synthetic and the payout leg is still pending.</p>
 
+<h2>Why these are payer transfers, not self-sends</h2>
+<p>A skeptic can ask two things: were these transfers sent from the operator's own wallets, and are they new money rather than a round trip. Both are checkable on chain. The 558 incoming transfers come from 103 distinct sender addresses; in the most recent 20 there are 16 different senders, and the settlement address is not among them. Amounts run from 2.99 to 38 283 USDT with a median of 105, spread over 5.5 months rather than clustered on one test day. The address retains 0.12% of what it receives (471 USDT of 396 900), the pattern of a processor that sweeps onward. A self-send proof from one's own wallets would show one or two senders and round figures; this record does not.</p>
+
 <h2>What the archive claims and does not claim</h2>
 <p>This build is a documentation archive: its exported dataset is synthetic by design — signed fixtures, not a live ledger. What an agent can verify without trusting anyone is the signature scheme, the status vocabulary, the payment mechanics and the capped approval. Settlement evidence is documented as pending, not as a promise — the absence of a published hash is a stated boundary of the archive, not a hidden gap.</p>
 

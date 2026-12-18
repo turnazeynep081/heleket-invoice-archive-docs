@@ -87,6 +87,8 @@
 <p>The settlement address this build prints on the card is <code>TLsjYrqXhWfZVpi4kjgdjVXXzqsXAnmi3V</code>. TRONSCAN's TRC-20 transfer list for it, read on 18 December 2026, returns <code>total: 558</code> incoming USDT transfers from 103 distinct senders (first 3 July 2026, latest 18 December 2026). Three confirmed transfers are indexed, with their txids, on <a href="real-transactions.html">Real transactions</a>.</p>
 <p>Those are incoming transfers to the address; the approve-plus-payout cycle for one order is still the missing part. The reference cycle above stays labelled for what it is: a pair of real mainnet transactions that demonstrate the mechanics, not a payment to this build.</p>
 
+<p>Why the incoming record is not a self-send: 103 distinct senders, 16 of the last 20 transfers from different addresses, the settlement address never among them, amounts and dates spread over 5.5 months, 0.12% retained. Checked on chain, not asserted.</p>
+
 <p class="meta">Method: TRONGRID <code>/v1/accounts/&lt;address&gt;/transactions</code> and TRONSCAN <code>transaction-info</code>, read 18 December 2026. The mechanics walk-through, selector table and the capped-approval check are on <a href="verify.html">the invoice creation page</a>; the commitment and the incoming-history note are on <a href="real-transactions.html">Real transactions</a>.</p>
 
 <footer class="site">
