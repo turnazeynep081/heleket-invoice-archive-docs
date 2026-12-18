@@ -78,6 +78,14 @@ Landing notes (`landings/`), intent-by-case pages:
 - `landings/trc20-invoice-link.html` — a USDT TRC-20 invoice link for a one-off client
 - `landings/crypto-invoice-for-freelancers.html` — a crypto invoice for freelancers, without an account
 - `landings/heleket-webhook-duplicate.html` — duplicate deliveries, order_id dedupe, offline replay
+- `landings/index.html` — the hub of the landing notes, one phrase per note
+- `landings/usdt-payment-link-chat.html` — a USDT payment link for chat, minted without a browser
+- `landings/invoice-status-tracking.html` — the states behind the link, `is_final`, paid confirmed by txid
+- `landings/webhook-replay-testing.html` — testing a handler against recorded deliveries, no payment in the loop
+- `landings/payout-reconciliation-worksheet.html` — the ledger compared by order_id, named discrepancy classes
+- `landings/gateway-vetting-checklist.html` — five vetting questions in a fixed order, plus recipient authentication
+- `landings/no-kyc-usdt-gateway.html` — the no-KYC slot, framed as a property of this one build
+- `landings/legacy-gateway-still-online.html` — the dated availability line and the keyless check
 
 Legacy `ru/` URLs, English content (site is English throughout):
 

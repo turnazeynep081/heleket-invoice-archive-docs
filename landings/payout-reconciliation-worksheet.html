@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heleket payout reconciliation — reconcile a USDT payments ledger — Heleket invoice archive</title>
+<meta name="description" content="Heleket payout reconciliation as a worksheet: the reconciler runs on top of the status lookup, order_id keys the ledger, and every difference falls into a named discrepancy class.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/payout-reconciliation-worksheet.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Heleket payout reconciliation worksheet">
+<meta property="og:description" content="Heleket payout reconciliation as a worksheet: the reconciler runs on top of the status lookup, order_id keys the ledger, and every difference falls into a named discrepancy class.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/payout-reconciliation-worksheet.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../scenarios.html">Scenarios</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../compare-gateways.html">Gateways compared</a>
+  </nav>
+</header>
+
+<h1>Heleket payout reconciliation worksheet</h1>
+
+<p class="meta">
+  <span>Landing note</span>
+  <span>Checked 18 December 2026</span>
+</p>
+
+<p>Reconciling a USDT payments ledger means answering one question line by line: does the provider's payout history match what the order record says arrived. To reconcile USDT payments ledger-style is not to trust a dashboard number; it is a comparison, keyed by <code>order_id</code>, between the invoice record and the payout journal.</p>
+
+<p>The reconciler is a worksheet over the exports, not a replacement for the status lookup. Statuses are read from the gateway first — <code>payment_status</code> and <code>is_final</code> per invoice — and the worksheet works on top of that: the payout history, the deposit block's txid and the journal compared row by row against the same <code>order_id</code>. On the payout side <code>merchant_amount</code> is the debit net of fee, a different quantity from the same-named field on the invoice side, where it is the credit after commission.</p>
+
+<p>Differences are expected, and the point of the worksheet is that each one falls into a named class instead of going unnoticed: a payment with no matching invoice is recorded as its own discrepancy class rather than forced into a match; an invoice marked paid with no payout behind it is a second class; a debit lower than the request by exactly the journal's fee figure is commission, and needs that check. The script's <code>PASS</code> means every difference found a class — not that none exist.</p>
+
+<p>Related: the methodology page on <a href="../reconciliation.html">payout reconciliation</a>, the <a href="../usdt-payment-record.html">payment record template</a> for the merchant's own bookkeeping, the offline reconciler in <a href="https://github.com/turnazeynep081/heleket-payout-reconciler">heleket-payout-reconciler</a>, and <a href="index.html">the hub</a> of the landing notes.</p>
+<footer class="site">
+  <p>Snapshot of 18 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

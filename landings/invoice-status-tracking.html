@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDT invoice status tracking — track a USDT payment automatically — Heleket invoice archive</title>
+<meta name="description" content="USDT invoice status tracking on the archived build: seven states with an is_final flag, paid as an assertion confirmed by the txid, and why this is not a bare link generator.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/invoice-status-tracking.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="USDT invoice status tracking">
+<meta property="og:description" content="USDT invoice status tracking on the archived build: seven states with an is_final flag, paid as an assertion confirmed by the txid, and why this is not a bare link generator.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/invoice-status-tracking.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../scenarios.html">Scenarios</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../compare-gateways.html">Gateways compared</a>
+  </nav>
+</header>
+
+<h1>USDT invoice status tracking</h1>
+
+<p class="meta">
+  <span>Landing note</span>
+  <span>Checked 18 December 2026</span>
+</p>
+
+<p>The question behind "track a USDT payment automatically" is whether anything can be read back after the link has been paid. On this build the answer is yes: the generated link opens the invoice page, which carries a four-hour countdown and moves the state on its own as a transfer is seen. Nobody polls an explorer by hand to learn where an order stands.</p>
+
+<p>The states are <code>paid</code>, <code>process</code>, <code>check</code>, <code>wrong_amount_waiting</code>, <code>cancel</code>, <code>fail</code> and <code>system_fail</code>, each with an <code>is_final</code> flag. <code>is_final: true</code> means finished, not successful; success is <code>payment_status == "paid"</code> with <code>is_final: true</code>. <code>wrong_amount_waiting</code> is not final — a transfer has arrived but not in the amount the invoice asked for, and the invoice holds while the difference is open. The full reference, machine-readable, is in <a href="https://github.com/turnazeynep081/heleket-payment-statuses">heleket-payment-statuses</a>.</p>
+
+<p>Two limits are stated rather than smoothed over. First, <code>paid</code> is an assertion by the gateway and not proof, so the transfer itself is confirmed by the txid in Token Transfers. Second, the state lives on that page only, so a shop keeps its own record from the exported webhook deliveries — signature over the raw body, dedupe by order — or by polling.</p>
+
+<p>This is what separates the build from a bare link generator. PayLink USDT, the closest free generator by shape, is live but has no status tracking behind the link — no record, no states to read back — so verification there stays a manual job. As read on 15 December 2026.</p>
+
+<p>Related: <a href="https://heleket-invoice-archive.net/?mode=admin">the working entry</a>, the mirror page on <a href="../usdt-invoices-webhooks-no-signup.html">USDT invoices with statuses and webhooks, without signup</a>, and <a href="index.html">the hub</a> of the landing notes.</p>
+<footer class="site">
+  <p>Snapshot of 18 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

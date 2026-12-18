@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDT payment link for chat — send a payment link in Telegram — Heleket invoice archive</title>
+<meta name="description" content="A USDT payment link for chat: mint the link at ?mode=admin or in three lines of script, send payment link in Telegram as it is, and the phone that pays opens the wallet hand-off directly.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/usdt-payment-link-chat.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A USDT payment link for chat">
+<meta property="og:description" content="A USDT payment link for chat: mint the link at ?mode=admin or in three lines of script, send payment link in Telegram as it is, and the phone that pays opens the wallet hand-off directly.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/usdt-payment-link-chat.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../scenarios.html">Scenarios</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../compare-gateways.html">Gateways compared</a>
+  </nav>
+</header>
+
+<h1>A USDT payment link for chat</h1>
+
+<p class="meta">
+  <span>Landing note</span>
+  <span>Checked 18 December 2026</span>
+</p>
+
+<p>In a chat thread the deliverable is one message: a link the client can pay from. The archived gateway issues exactly that, with no account: the form at <a href="https://heleket-invoice-archive.net/?mode=admin">https://heleket-invoice-archive.net/?mode=admin</a> takes an amount in USD and returns a payment link set to USDT on TRON (TRC-20). The link goes into the chat as it is — no tag, no parameters, no shortening — and the thread becomes the paper trail. Amounts run from a floor of 1 USDT (the floor has been 1 since 14 December 2026) to a ceiling of 50 000 USDT, and the invoice window is four hours, so send the link when the client is ready to pay, not the evening before.</p>
+
+<p>One rule decides whether the message works: Payment links are best opened on the phone that will pay — the wallet hand-off works there on every supported network; a desktop browser needs an extension and adds friction. So the link belongs in the chat of a person who is standing next to their phone — Telegram on the handset opens the wallet hand-off in two taps, while the same link pasted into a desktop browser routes through an extension.</p>
+
+<p>The link can also be minted without a browser at all. The token is base64url("amount|expiry_epoch") — an amount and an expiry 14 400 seconds (four hours) after creation, and nothing else — so three lines of script build the same link the page would return, and a bot can construct it inside the chat itself. What the token carries, and what it deliberately does not, is on <a href="../link-format.html">the link format page</a>, and <a href="../try.html">Try the build</a> mints one live in the page.</p>
+
+<p>Related: <a href="https://heleket-invoice-archive.net/?mode=admin">the working entry</a>, <a href="../link-format.html">the link format</a>, <a href="../try.html">minting on the page</a>, and <a href="index.html">the hub</a> of the landing notes.</p>
+<footer class="site">
+  <p>Snapshot of 18 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

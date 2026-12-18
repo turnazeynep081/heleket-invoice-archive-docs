@@ -92,6 +92,14 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 - A USDT TRC-20 invoice link for a one-off client: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/trc20-invoice-link.html
 - A crypto invoice for freelancers, without an account: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/crypto-invoice-for-freelancers.html
 - Heleket webhook duplicate deliveries and the offline replay: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/heleket-webhook-duplicate.html
+- The hub of the landing notes: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/index.html
+- A USDT payment link for chat, minted without a browser: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/usdt-payment-link-chat.html
+- USDT invoice status tracking: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/invoice-status-tracking.html
+- Heleket webhook replay: test a webhook without a payment: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/webhook-replay-testing.html
+- A Heleket payout reconciliation worksheet: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/payout-reconciliation-worksheet.html
+- How to vet a crypto payment gateway: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/gateway-vetting-checklist.html
+- A no-KYC crypto payment gateway, said as it is: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/no-kyc-usdt-gateway.html
+- The Heleket legacy gateway, still online: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/legacy-gateway-still-online.html
 
 ## Languages
 

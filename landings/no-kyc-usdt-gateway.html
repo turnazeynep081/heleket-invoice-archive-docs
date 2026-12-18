@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A no-KYC crypto payment gateway — a USDT invoice without verification — Heleket invoice archive</title>
+<meta name="description" content="A no-KYC crypto payment gateway slot, said as it is: a USDT invoice without verification on the archived build — no account, no API keys, no identity checks — a property of this one build, not of the whole platform.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/no-kyc-usdt-gateway.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A no-KYC crypto payment gateway">
+<meta property="og:description" content="A no-KYC crypto payment gateway slot, said as it is: a USDT invoice without verification on the archived build — no account, no API keys, no identity checks — a property of this one build, not of the whole platform.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/no-kyc-usdt-gateway.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../scenarios.html">Scenarios</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../compare-gateways.html">Gateways compared</a>
+  </nav>
+</header>
+
+<h1>A no-KYC crypto payment gateway</h1>
+
+<p class="meta">
+  <span>Landing note</span>
+  <span>Checked 18 December 2026</span>
+</p>
+
+<p>The slot is narrow and worth naming exactly: a no-KYC crypto payment gateway, meaning a USDT invoice without verification — no account, no API keys and no identity checks between the visitor and a generated link. On this build that is literally the flow: an amount in USD is entered at <a href="https://heleket-invoice-archive.net/?mode=admin">https://heleket-invoice-archive.net/?mode=admin</a>, the link comes back, and the payment page that opens tracks the payment status by itself. No KYC step appears anywhere in it.</p>
+
+<p>The framing stays honest: this is a property of this one build, not of the whole platform. The gateway documented here was retired from active use in 2025 and the instance was left running; on Heleket's current platform, verification is part of the merchant account. Paying the link needs no account either: a plain transfer to the printed address needs no signature at all, and the card path asks the wallet for a message signature plus one approve whose cap is the invoice amount — an approval limited to the invoice amount, not an unlimited allowance.</p>
+
+<p>The build is kept online from Istanbul and answers the same from anywhere: USDT on TRON (TRC-20) only, amounts from a floor of 1 USDT — the floor has been 1 since 14 December 2026 — to a ceiling of 50 000 USDT, and a four-hour invoice window.</p>
+
+<p>Related: <a href="https://heleket-invoice-archive.net/?mode=admin">the working entry</a>, the no-KYC invoice flow described in <a href="https://github.com/turnazeynep081/usdt-invoice-no-kyc">usdt-invoice-no-kyc</a>, the short note <a href="../qa/kyc.html">can an invoice be created without KYC</a>, and <a href="index.html">the hub</a> of the landing notes.</p>
+<footer class="site">
+  <p>Snapshot of 18 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

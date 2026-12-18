@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heleket webhook replay — test a webhook without a payment — Heleket invoice archive</title>
+<meta name="description" content="Heleket webhook replay: how to test webhook without payment — recorded deliveries, the raw-body signature check and order_id dedupe replayed offline against your handler.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/webhook-replay-testing.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Heleket webhook replay">
+<meta property="og:description" content="Heleket webhook replay: how to test webhook without payment — recorded deliveries, the raw-body signature check and order_id dedupe replayed offline against your handler.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/webhook-replay-testing.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../scenarios.html">Scenarios</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../compare-gateways.html">Gateways compared</a>
+  </nav>
+</header>
+
+<h1>Heleket webhook replay</h1>
+
+<p class="meta">
+  <span>Landing note</span>
+  <span>Checked 18 December 2026</span>
+</p>
+
+<p>Testing a webhook handler normally needs a payment first: an invoice, a transfer, and whatever the gateway sends afterwards. A way to test webhook without payment is to replay recorded deliveries instead — and that is what the archive's exports make possible. The recorded stream is delivered to your handler exactly as the gateway sent it, with no live gateway and no payment in the loop.</p>
+
+<p>The replay exercises the parts that actually break in production. Signature verification comes first, computed over the raw body before JSON parsing — <code>md5(base64(compact JSON body) + api_key)</code>; a signature taken over re-serialised JSON does not match. Dedupe is keyed on <code>order_id</code>, not <code>event_id</code>, because event_id alone misses concurrent duplicates that carry a fresh event id. And <code>is_final: true</code> means finished, not successful — success is <code>payment_status == "paid"</code> with <code>is_final: true</code>.</p>
+
+<p>Two repositories carry the pieces. <a href="https://github.com/turnazeynep081/webhook-replay-harness">webhook-replay-harness</a> runs the recorded stream against a handler — the same final paid delivery resent, delivered concurrently with a fresh event_id, and the signature edge cases: escaped slashes, a duplicated sign key, proxy re-encoding. The deliveries themselves are exported in <a href="https://github.com/turnazeynep081/heleket-fixtures">heleket-fixtures</a>, including a double-fulfilment case where no dedupe fulfils three times, dedupe on event_id twice, and dedupe on order_id once.</p>
+
+<p>Related: <a href="../payment-testing.html">payment testing</a> covers the live-card QA side of the same drill, and the landing notes are indexed at <a href="index.html">the hub</a>.</p>
+<footer class="site">
+  <p>Snapshot of 18 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>

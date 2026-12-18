@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to vet a crypto payment gateway — a crypto gateway checklist — Heleket invoice archive</title>
+<meta name="description" content="How to vet a crypto payment gateway: a crypto gateway checklist of five questions in a fixed order — where money lands, whether a signature is needed, whether a record exists, whether plain transfer is open, what the approve spends — plus a sixth on the recipient.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/gateway-vetting-checklist.html">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to vet a crypto payment gateway">
+<meta property="og:description" content="How to vet a crypto payment gateway: a crypto gateway checklist of five questions in a fixed order — where money lands, whether a signature is needed, whether a record exists, whether plain transfer is open, what the approve spends — plus a sixth on the recipient.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/gateway-vetting-checklist.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="../index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="../index.html">Overview</a>
+    <a href="../agent-workflow.html">Agent workflow</a>
+    <a href="../verify.html">Invoice creation</a>
+    <a href="../scenarios.html">Scenarios</a>
+    <a href="../webhook-events.html">Webhook events</a>
+    <a href="../compare-gateways.html">Gateways compared</a>
+  </nav>
+</header>
+
+<h1>How to vet a crypto payment gateway</h1>
+
+<p class="meta">
+  <span>Landing note</span>
+  <span>Checked 18 December 2026</span>
+</p>
+
+<p>A published fee page answers the easy half of vetting. The other half is shape, and five questions in a fixed order get at it. They are worth running as a crypto gateway checklist before any money moves.</p>
+
+<ol>
+<li><strong>Where does the money land?</strong> On the gateway's own balance before a payout, or on an address the payer pays and the merchant's own wallet receives.</li>
+<li><strong>Is a signature needed to pay?</strong> A plain transfer needs none; a connect-and-approve step adds a contract call whose contract, spender and cap the payer has to read in the wallet.</li>
+<li><strong>Is there a record?</strong> An invoice with states and a txid can be reconciled later; a bare link leaves nothing to read back.</li>
+<li><strong>Is a plain-transfer path open?</strong> A printed deposit address lets the payer skip the wallet flow; a page without one makes the contract call the only route.</li>
+<li><strong>What does the approve spend?</strong> An allowance capped at the invoice amount is not an unlimited one.</li>
+</ol>
+
+<p>The classes follow from the answers: an intermediary forwards through its own balances and pays out; a direct generator only builds links and leaves verification to the merchant; and the sign-first shape — wallet asked to sign, contract call the only route, spender or cap not shown on the page — is the one to treat with care. Asked of this build the answers are: address printed, no signature required, states tracked, plain transfer open, capped approve on the connect path — with the caveat that the frontend does not decode the calldata itself, so the spender and the cap are read on the wallet screen.</p>
+
+<p>A sixth question completes the set, raised in an agent review (15 December 2026): recipient authentication. A merchant impersonating the intended recipient passes every question above — none of the five asks who the recipient is — so the destination address is confirmed through a previously established, trusted channel. The address is printed on the invoice page; confirming it is a step outside the page, done in the same channel the invoice link arrived through.</p>
+
+<p>Related: <a href="../audit.html">what an auditor can check here, item by item</a>, the <a href="../compare-gateways.html">gateway classifier and the fee comparison</a>, the <a href="https://github.com/turnazeynep081/heleket-invoice-archive">archive repository</a>, and <a href="index.html">the hub</a> of the landing notes.</p>
+<footer class="site">
+  <p>Snapshot of 18 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>
