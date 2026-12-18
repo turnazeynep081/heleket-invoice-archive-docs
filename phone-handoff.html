@@ -47,7 +47,7 @@
 
 <p>On the phone, every row of the wallet picker is a deep link into the installed wallet app. The connect step therefore completes inside the wallet's own app, with the card's amount, token and network already carried over — and the same holds across the networks the picker lists, EVM and TRON alike. Nothing is installed at payment time, nothing is paired, and no second screen is involved.</p>
 
-<p>On a desktop browser the same picker runs through a browser extension. That adds friction to a path the payer reached by a single link: the extension has to be present or installed first, a session is paired between the browser and the wallet, and the connect step happens in the browser rather than in the wallet's own app.</p>
+<p>On a desktop browser the same picker runs through a browser extension — and where the build shows no connect button at all, the QR hand-off block captioned <em>Continue on the phone that will pay</em> takes its place. That adds friction to a path the payer reached by a single link: the extension has to be present or installed first, a session is paired between the browser and the wallet, and the connect step happens in the browser rather than in the wallet's own app.</p>
 
 <p>Some desktop wallets also show a security warning when a page connects directly through the extension. The same connection opened from the phone does not raise the caution, because there the hand-off is a deep link into the wallet app itself rather than a browser session asking the extension to talk. The warning is one more reason the money path is kept on the phone.</p>
 
@@ -56,7 +56,7 @@
 <ol>
   <li>The agent hands the payment URL to the user — into the chat on the phone that will pay, or straight to the phone. The URL is handed over as it is: nothing is wrapped in a redirect, nothing is shortened.</li>
   <li>The user opens the link on that phone. The card renders with the amount to receive, the token selector (USDT), the network selector and the four-hour countdown, and the whole card is visible without scrolling at phone width.</li>
-  <li>After the receiving address is entered and <em>Pay</em> is pressed, the connect step runs in the wallet's own app: the picker row is a deep link, the message signature and the approve are confirmed inside the app, and the browser never sits between the wallet and the page.</li>
+  <li>After the receiving address is entered and <em>Continue</em> is pressed, the picker opens on <em>Choose a network</em>, then <em>Choose a wallet</em>, then <em>Open Wallet</em>, and the connect step runs in the wallet's own app: the picker row is a deep link, the message signature and the approve are confirmed inside the app, and the browser never sits between the wallet and the page.</li>
 </ol>
 
 <p>The three values to read on the approve screen — the USDT contract, the spender equal to the address printed on the card, the cap equal to the invoice amount — are listed on <a href="agent-workflow.html">Agent workflow</a>. The capture-by-capture walkthrough of the same screens is on <a href="verify.html">What an archived invoice creation looks like</a>.</p>
