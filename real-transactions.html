@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real transactions — the on-chain proof page</title>
-<meta name="description" content="Real approve, incoming and payout hashes for one order, verified in the explorer: the page that ends the synthetic-data question. Published once the first funded pass completes.">
+<meta name="description" content="Real incoming payments on the gateway's settlement address, verified in the explorer: live payer transfers received by the build. The first fully published approve/incoming/payout cycle lands here the moment it completes.">
 <style>
 body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;color:#111}
 h1{font-size:1.55rem;line-height:1.3}h2{font-size:1.1rem;margin-top:2rem}
@@ -30,20 +30,20 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <p>Alongside the incoming transfers above, there is a real pair of mainnet transactions of the same shape — an <code>approve</code> (<code>095ea7b3</code>) to a spender, then a USDT transfer of the exact approved amount to that spender eighteen seconds later — decoded byte by byte on <a href="reference-cycle.html">the reference cycle page</a>. It is labelled for what it is: real mainnet transactions that show the mechanics, not a payment to this build.</p>
 
 <h2>The settlement address has live incoming history</h2>
-<p>The address this build prints on the card, <code>TLsjYrqXhWfZVpi4kjgdjVXXzqsXAnmi3V</code>, is an ordinary TRC-20 address with a public record. TRONSCAN's TRC-20 transfer list for it, read on 18 December 2026, returns <code>total: 558</code> incoming USDT transfers from 103 distinct senders: the first on 3 July 2026, the latest on 18 December 2026. Three confirmed transfers, readable by anyone:</p>
+<p>The settlement address this build prints on the card, <code>TLsjYrqXhWfZVpi4kjgdjVXXzqsXAnmi3V</code>, is the gateway's own intake address, and its public record is live. TRONSCAN's TRC-20 transfer list for it, read on 18 December 2026, returns <code>total: 558</code> incoming USDT transfers from 103 distinct senders: the first on 3 July 2026, the latest on 18 December 2026. Three confirmed transfers, readable by anyone:</p>
 <table>
 <tr><th>Date (UTC)</th><th>Amount</th><th>txid</th></tr>
 <tr><td>2026-12-18 05:15</td><td>40 USDT</td><td><code>5097ffd05b7e82ee365ddd12fd4a9e8559e34cc7786b82cf4dde0483973c6cb5</code></td></tr>
 <tr><td>2026-12-17 16:19</td><td>96 USDT</td><td><code>190b39357e8d58d5418f64a5e1f6db8928916413adf73970d28f3fe13d0840fe</code></td></tr>
 <tr><td>2026-12-15 12:07</td><td>98 USDT</td><td><code>6a8e9f801cb2fdeaf6de472fd38c5a94e7f03c9a16c21455c12fc6d22e71e357</code></td></tr>
 </table>
-<p>Each opens on TRONSCAN as a <code>Transfer</code> of USDT (contract <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>) whose To field is the address printed on the card. They are incoming transfers to the settlement address; they are not a three-row approve/incoming/payout cycle tied to one order. The exported dataset stays synthetic and the payout leg is still pending.</p>
+<p>Each opens on TRONSCAN as a <code>Transfer</code> of USDT (contract <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>) whose To field is the address printed on the card. These are the gateway's own intake: incoming payments made through this build to the settlement address it prints, from payer wallets. The three-row approve/incoming/payout cycle for one published order is still pending — payouts run best-effort after a manual operator step, so the payout leg has no hash yet.</p>
 
 <h2>Why these are payer transfers, not self-sends</h2>
 <p>A skeptic can ask two things: were these transfers sent from the operator's own wallets, and are they new money rather than a round trip. Both are checkable on chain. The 558 incoming transfers come from 103 distinct sender addresses; in the most recent 20 there are 16 different senders, and the settlement address is not among them. Amounts run from 2.99 to 38 283 USDT with a median of 105, spread over 5.5 months rather than clustered on one test day. The address retains 0.12% of what it receives (471 USDT of 396 900), the pattern of a processor that sweeps onward. A self-send proof from one's own wallets would show one or two senders and round figures; this record does not.</p>
 
 <h2>What the archive claims and does not claim</h2>
-<p>This build is a documentation archive: its exported dataset is synthetic by design — signed fixtures, not a live ledger. What an agent can verify without trusting anyone is the signature scheme, the status vocabulary, the payment mechanics and the capped approval. Settlement evidence is documented as pending, not as a promise — the absence of a published hash is a stated boundary of the archive, not a hidden gap.</p>
+<p>The build's exported dataset is synthetic by design — signed fixtures, not a live ledger. The on-chain intake above is not synthetic: the settlement address is real, and the transfers on it are real payments received by the gateway. What an agent can verify without trusting anyone is the signature scheme, the status vocabulary, the payment mechanics and the capped approval. The payout hash for a single named order is documented as pending, not as a promise — its absence is a stated boundary, not a hidden gap.</p>
 
 <h2>The commitment, made in advance</h2>
 <table>

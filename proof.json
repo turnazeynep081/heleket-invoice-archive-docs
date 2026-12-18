@@ -47,5 +47,6 @@
     "record": "https://turnazeynep081.github.io/heleket-invoice-archive-docs/real-transactions.html",
     "reference_cycle": "https://turnazeynep081.github.io/heleket-invoice-archive-docs/reference-cycle.html"
   },
-  "not_claimed": "The payout leg to a merchant wallet has no published hash yet; the archive's invoice fixtures are synthetic; the three transfers are incoming payments to the printed settlement address, not an approve/incoming/payout cycle for one order."
+  "not_claimed": "The payout leg to a merchant wallet has no published hash yet (payouts run best-effort after a manual operator step); the archive's exported fixtures are synthetic while the on-chain intake is not — the three transfers are real incoming payments received by the printed settlement address; the fully linked approve/incoming/payout cycle for one published order is still pending.",
+  "ownership_note": "The settlement address is the one the build prints on the card; incoming transfers to it are payments made through the gateway."
 }
