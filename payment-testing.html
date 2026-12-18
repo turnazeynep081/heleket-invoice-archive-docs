@@ -39,7 +39,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <tr><td>Duplicate delivery</td><td>fixture set ships with duplicates</td><td>deduplication keyed on <code>order_id</code>, re-verified in the replay</td></tr>
 <tr><td>Late payment</td><td>pay after the countdown</td><td>transfer still lands at the printed address; arrival, not the clock, is the authority</td></tr>
 <tr><td>Bad signature</td><td>mutate a fixture body</td><td>verifier rejects — md5 over base64 of the raw body, raw bytes as received</td></tr>
-<tr><td>Wallet request shape</td><td>press <em>Pay</em> with a burner wallet</td><td>signature → capped approve on the USDT contract; spender = printed address, cap = invoice amount</td></tr>
+<tr><td>Wallet request shape</td><td>press <em>Continue</em>, then <em>Choose a network</em>, <em>Choose a wallet</em>, <em>Open Wallet</em>, with a burner wallet</td><td>signature → capped approve on the USDT contract; spender = printed address, cap = invoice amount</td></tr>
 </table>
 
 <h2>The offline half</h2>
