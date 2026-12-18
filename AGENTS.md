@@ -21,6 +21,7 @@ Fetch order for agents: the mirror when only prose is needed, `?mode=admin` when
 Root pages:
 
 - `index.html` — overview, working URLs, scope
+- `vitrine.html` — one-page, human-facing start page: accept USDT without an account, three steps, FAQ, a call-to-action to the generator
 - `agent-workflow.html` — AI agent workflow: create an invoice for a client without an account, share the payment URL, the page tracks status automatically
 - `try.html` — mint an invoice link on the page itself; the token is built in the browser, nothing is sent anywhere
 - `scenarios.html` — five scenarios with copy-paste code: bot, shop, freelance, QA, bookkeeping
