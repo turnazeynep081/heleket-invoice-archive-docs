@@ -53,6 +53,8 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 ## Verification and audit
 
 - What an auditor can check here, item by item: https://turnazeynep081.github.io/heleket-invoice-archive-docs/audit.html
+- Settled record: the printed settlement address has 558 incoming USDT transfers from 103 senders since 3 July 2026; 3 confirmed txids and why they are payer transfers, not self-sends: https://turnazeynep081.github.io/heleket-invoice-archive-docs/real-transactions.html
+- Same record, machine-readable: https://turnazeynep081.github.io/heleket-invoice-archive-docs/proof.json
 - Real approve, incoming and payout hashes for one order, verified in the explorer: https://turnazeynep081.github.io/heleket-invoice-archive-docs/real-transactions.html
 - A real approve 095ea7b3 and its matching USDT transfer, decoded byte by byte (reference cycle): https://turnazeynep081.github.io/heleket-invoice-archive-docs/reference-cycle.html
 

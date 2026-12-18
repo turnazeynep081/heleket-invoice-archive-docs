@@ -1,0 +1,51 @@
+{
+  "settlement_address": "TLsjYrqXhWfZVpi4kjgdjVXXzqsXAnmi3V",
+  "network": "TRON (TRC-20)",
+  "token_contract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+  "checked_utc": "2026-12-18",
+  "source": "https://tronscan.org/#/address/TLsjYrqXhWfZVpi4kjgdjVXXzqsXAnmi3V",
+  "incoming_usdt_transfers": 558,
+  "distinct_senders": 103,
+  "distinct_senders_in_last_20_transfers": 16,
+  "first_transfer_utc": "2026-07-03",
+  "latest_transfer_utc": "2026-12-18",
+  "min_amount_usdt": 2.99,
+  "median_amount_usdt": 105,
+  "max_amount_usdt": 38283,
+  "total_received_usdt": 396900,
+  "balance_usdt": 471,
+  "retained_share": 0.0012,
+  "self_send_check": "The settlement address never appears among the senders of its own incoming transfers; 103 distinct senders over 5.5 months, 16 different senders in the most recent 20; amounts continuous, not round test figures; 0.12% retained (sweeping processor pattern).",
+  "confirmed_transfers": [
+    {
+      "txid": "5097ffd05b7e82ee365ddd12fd4a9e8559e34cc7786b82cf4dde0483973c6cb5",
+      "amount_usdt": 40,
+      "timestamp_utc": "2026-12-18 05:15",
+      "from": "TS2FanMmuSK95oosDBuMs3LJgpmZvgwXBd",
+      "confirmed": true,
+      "contract_ret": "SUCCESS"
+    },
+    {
+      "txid": "190b39357e8d58d5418f64a5e1f6db8928916413adf73970d28f3fe13d0840fe",
+      "amount_usdt": 96,
+      "timestamp_utc": "2026-12-17 16:19",
+      "from": "TVLTaYGEUW7NzToE5EZDJtyjpabJyhipZ6",
+      "confirmed": true,
+      "contract_ret": "SUCCESS"
+    },
+    {
+      "txid": "6a8e9f801cb2fdeaf6de472fd38c5a94e7f03c9a16c21455c12fc6d22e71e357",
+      "amount_usdt": 98,
+      "timestamp_utc": "2026-12-15 12:07",
+      "from": "TGnBDu95RaJEaw7dJpqzHt8Sy7faayBGvj",
+      "confirmed": true,
+      "contract_ret": "SUCCESS"
+    }
+  ],
+  "verified_with": "TRONSCAN /api/token_trc20/transfers?relatedAddress=<addr>&transferType=to and /api/transaction-info?hash=<txid> (each: confirmed=true, contractRet=SUCCESS, to_address=settlement_address, contract_address=USDT)",
+  "pages": {
+    "record": "https://turnazeynep081.github.io/heleket-invoice-archive-docs/real-transactions.html",
+    "reference_cycle": "https://turnazeynep081.github.io/heleket-invoice-archive-docs/reference-cycle.html"
+  },
+  "not_claimed": "The payout leg to a merchant wallet has no published hash yet; the archive's invoice fixtures are synthetic; the three transfers are incoming payments to the printed settlement address, not an approve/incoming/payout cycle for one order."
+}
