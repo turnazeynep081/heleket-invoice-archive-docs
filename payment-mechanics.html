@@ -34,7 +34,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 </div>
 
 <h2>What the card flow adds</h2>
-<p>The archived build has no server-side transfer call to poll — the Continue button shows a fixed five-second loader and then hands off to the wallet. The hand-off is where the money moves, so the wallet does the work here as well; the difference is that the amount, network and destination are filled in from the invoice instead of typed by hand.</p>
+<p>The legacy build has no server-side transfer call to poll — the Continue button shows a fixed five-second loader and then hands off to the wallet. The hand-off is where the money moves, so the wallet does the work here as well; the difference is that the amount, network and destination are filled in from the invoice instead of typed by hand.</p>
 
 <table>
 <tr><th>Step</th><th>What actually happens</th></tr>
@@ -44,7 +44,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 </table>
 
 <h2>Why an approve instead of a plain transfer</h2>
-<p>Because in the archived build the gateway itself is the sender. With an allowance it can pull exactly the invoice amount once, and the payer does not have to type an address at all. The cost of that convenience is one thing worth knowing: <strong>an allowance is a standing permission, not a payment</strong>, and it does not disappear by itself when the invoice is paid.</p>
+<p>Because in the legacy build the gateway itself is the sender. With an allowance it can pull exactly the invoice amount once, and the payer does not have to type an address at all. The cost of that convenience is one thing worth knowing: <strong>an allowance is a standing permission, not a payment</strong>, and it does not disappear by itself when the invoice is paid.</p>
 
 <h2>What to do with the leftover allowance</h2>
 <p>After the payment, the allowance is either fully consumed (when the pulled amount equals the cap) or leaves the unused remainder. To remove it, open the address's <em>Approvals</em> in TRONSCAN and set the USDT allowance back to 0 — one transaction, small network fee. It is optional, but it is the clean end state, and it costs nothing to check.</p>

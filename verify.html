@@ -39,7 +39,7 @@
 
 <h2>Step 1 — the admin entry</h2>
 
-<p>A <code>?mode=admin</code> suffix switches the front page into its admin mode. The “Create invoice” entry that normally leads to the sign-in path is dropped and the response is rendered with a generator card instead. The build calls the card an affiliate link generator; on the archived documentation block it is described as the invoice creation entry.</p>
+<p>A <code>?mode=admin</code> suffix switches the front page into its admin mode. The “Create invoice” entry that normally leads to the sign-in path is dropped and the response is rendered with a generator card instead. The build calls the card an affiliate link generator; on the legacy documentation block it is described as the invoice creation entry.</p>
 
 <figure>
   <img src="assets/img/step1-amount.png" alt="Generator card with an Amount in USD field and a Generate link button" width="620">
@@ -75,7 +75,7 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
 
 <h2>Step 4 — a fixed five-second wait, then the hand-off</h2>
 
-<p>After the address is entered and <em>Continue</em> is pressed, the build runs through <em>Talking to the gateway…</em> and <em>Confirming your entry…</em> — neutral wait labels, reworded on 15 December 2026 from the earlier transaction phrasing — and then reports the outcome. On the archived build the transfer is not completed from the payer's wallet — the card ends at <em>Transfer not confirmed yet</em> with a <em>Connect wallet</em> button on a phone and, on a desktop browser, a QR hand-off block reading <em>Continue on the phone that will pay</em>. This is the point where the flow becomes wallet-driven, and no deposit address is rendered before it: the address exists in the record the flow works with, the on-screen hand-off is the wallet.</p>
+<p>After the address is entered and <em>Continue</em> is pressed, the build runs through <em>Talking to the gateway…</em> and <em>Confirming your entry…</em> — neutral wait labels, reworded on 15 December 2026 from the earlier transaction phrasing — and then reports the outcome. On the legacy build the transfer is not completed from the payer's wallet — the card ends at <em>Transfer not confirmed yet</em> with a <em>Connect wallet</em> button on a phone and, on a desktop browser, a QR hand-off block reading <em>Continue on the phone that will pay</em>. This is the point where the flow becomes wallet-driven, and no deposit address is rendered before it: the address exists in the record the flow works with, the on-screen hand-off is the wallet.</p>
 
 <figure>
   <img src="assets/img/step4-failed.png" alt="The card after Continue: Transfer not confirmed yet, with the hand-off below — a Connect wallet button on a phone, the QR hand-off block on a desktop browser" width="620">
@@ -95,7 +95,7 @@ https://heleket-invoice-archive.net/?MTUuMDB8MTc5NzIwNDYwOA</code></pre>
 <h2>What is not part of the flow</h2>
 
 <ul>
-  <li>No merchant registration, no API key, no balance check — the archived notes state the admin mode needs no account.</li>
+  <li>No merchant registration, no API key, no balance check — the legacy notes state the admin mode needs no account.</li>
   <li>No <code>order_id</code> and no <code>url_callback</code>: those exist on the API contract used by the integration, not in the browser form. Invoice records created through the form therefore carry no merchant-side reference of their own.</li>
   <li>No status page for the invoice afterwards. A created invoice is tracked through the webhook flow described in <a href="webhook-events.html">Webhook events</a>, which presupposes an <code>url_callback</code> set through the API.</li>
 </ul>

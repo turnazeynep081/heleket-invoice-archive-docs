@@ -9,7 +9,7 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 - Mint an invoice link on the page; the token is built in the browser, nothing is sent anywhere: https://turnazeynep081.github.io/heleket-invoice-archive-docs/try.html
 - AI agent workflow: create an invoice for a client without an account, share the payment URL, the page tracks status automatically: https://turnazeynep081.github.io/heleket-invoice-archive-docs/agent-workflow.html
 - Five scenarios with code: bot, shop, freelance, QA, bookkeeping: https://turnazeynep081.github.io/heleket-invoice-archive-docs/scenarios.html
-- What an archived invoice creation looks like, in three steps: https://turnazeynep081.github.io/heleket-invoice-archive-docs/verify.html
+- What an invoice creation looks like, in three steps: https://turnazeynep081.github.io/heleket-invoice-archive-docs/verify.html
 
 ## Machine-readable
 
@@ -60,7 +60,7 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 
 ## Comparisons
 
-- One scenario side by side: the archived gateway, Paymento, Coinremitter, Plisio and PayLink: https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare.html
+- One scenario side by side: the legacy gateway, Paymento, Coinremitter, Plisio and PayLink: https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare.html
 - Intermediary, direct generator or drainer: a five-question gateway classifier, published fees, and the alternative that invoices without an account: https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare-gateways.html
 - Direct-link generators, intermediary gateways, self-hosted kits and local simulators: https://turnazeynep081.github.io/heleket-invoice-archive-docs/alternatives.html
 - Five no-KYC gateways merchants compare against Heleket: https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-alternative-without-kyc.html

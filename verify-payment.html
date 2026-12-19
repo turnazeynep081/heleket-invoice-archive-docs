@@ -46,7 +46,7 @@ nav{font-size:.9rem;margin-bottom:2rem}
 <p>• record both hashes against the order reference — the payer's hash proves the client paid, the payout hash proves the merchant was paid;</p>
 <p>• a finished order has both. One hash alone means the operation is half done.</p>
 <h2>Approve, in one line</h2>
-<p>An allowance is a standing permission with a cap, not a payment. On this build it exists because the archived gateway has no server-side transfer call — it pulls from the payer instead. A payer who does not want any permission can ignore the card's button entirely and send a plain transfer to the same address.</p>
+<p>An allowance is a standing permission with a cap, not a payment. On this build it exists because the legacy gateway has no server-side transfer call — it pulls from the payer instead. A payer who does not want any permission can ignore the card's button entirely and send a plain transfer to the same address.</p>
 <h2>Clearing a leftover allowance</h2>
 <p>If the pulled amount was below the cap, the remainder stays. Open the payer's address → **Approvals** in TRONSCAN and set the USDT allowance to 0. One transaction, small fee, no involvement of this site. Disconnecting the wallet beforehand does not do it.</p>
 </body>
