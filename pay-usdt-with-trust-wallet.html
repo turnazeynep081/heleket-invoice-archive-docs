@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to pay a USDT payment link without an account — Trust Wallet walkthrough (USDT TRC-20)</title>
+<meta name="description" content="Pay a USDT TRC-20 invoice link from Trust Wallet: the wallet shows an approve limited to the invoice amount, not an unlimited allowance; a plain transfer to the address on the page works too. Checked 20 December 2026.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/pay-usdt-with-trust-wallet.html">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to pay a USDT payment link without an account — Trust Wallet walkthrough (USDT TRC-20)">
+<meta property="og:description" content="Pay a USDT TRC-20 invoice link from Trust Wallet: the wallet shows an approve limited to the invoice amount, not an unlimited allowance; a plain transfer works too. Checked 20 December 2026.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/pay-usdt-with-trust-wallet.html">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="agent-workflow.html">Agent workflow</a>
+    <a href="verify.html">Invoice creation</a>
+    <a href="invoice-flow.html">Invoice flow</a>
+    <a href="webhook-events.html">Webhook events</a>
+    <a href="payment-mechanics.html">Payment mechanics</a>
+  </nav>
+</header>
+
+<h1>Pay a USDT payment link with Trust Wallet</h1>
+
+<p class="meta">
+  <span>Payer note</span>
+  <span>Checked 20 December 2026</span>
+</p>
+
+<p>You can pay from your wallet in a few steps, but always check what you are signing before confirming. This is the payer side of a payment link: someone sent you a link in a chat, you are paying 15 USDT from Trust Wallet on your phone. No account exists on your side of it — you never register, log in or hand over documents.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>Confirm with the sender who sent the link and why — a payment request is not escrow.</li>
+<li>Open the link on the phone that will pay — the wallet hand-off works there on every supported network; a desktop browser needs an extension and adds friction.</li>
+<li>Check the invoice page: the amount, the network — USDT on TRON (TRC-20) only — the receiving address, and the four-hour window.</li>
+<li>Connect Trust Wallet if the page asks for it: the connect step signs a message, spends no gas and moves nothing. Or skip it: copy the address shown on the page into the wallet and make a plain transfer.</li>
+<li>Confirm only if everything matches, then check the transaction status.</li>
+</ol>
+
+<h2>Stop and check before you sign</h2>
+<ul>
+<li><strong>Network:</strong> TRON (TRC-20), and nothing else.</li>
+<li><strong>Amount:</strong> the invoice amount, with network fees shown separately.</li>
+<li><strong>Recipient:</strong> the address matches the one printed on the invoice page you opened.</li>
+<li><strong>Approval:</strong> if the wallet asks for one, it is limited to the invoice amount — never unlimited. The wallet screen shows the call itself: selector <code>095ea7b3</code>, the spender, and an amount equal to the invoice amount.</li>
+</ul>
+<p>If anything is unclear or different, reject the request.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Will my money disappear?</h3>
+<p>A successful payment sends the invoice amount from your wallet, plus the network fee. Crypto transfers are irreversible; the approval this page asks for is limited to the invoice amount, so it cannot sweep the rest of the wallet.</p>
+
+<h3>Do I need an account?</h3>
+<p>No. Paying needs no account, no email and no KYC — and on this build neither does creating the link.</p>
+
+<h3>How much will it cost?</h3>
+<p>The invoice amount, plus the network fee, which the sending wallet pays; the gateway's settlement fee is covered by the gateway. On TRON the transfer fee is paid in TRX or energy, so the wallet may need some TRX.</p>
+
+<h3>How do I know it worked?</h3>
+<p>The invoice page shows the payment status, and the transaction is visible in the wallet and in the explorer by its hash. If the transaction is confirmed but the page has not updated, do not send again.</p>
+
+<h3>Can I trust the other person?</h3>
+<p>A payment link does not prove someone is trustworthy — it is a request, not a guarantee of delivery. Agree the terms in the same chat the link came from, and never share your recovery phrase.</p>
+
+<p><strong>If you don't understand what you're signing, don't sign it.</strong></p>
+
+<p>Amounts on this build: USDT TRON TRC-20 only, from a floor of 1 USDT — the floor since 14 December 2026 — up to 50 000 per link, four-hour window. The entry if you are the one creating a link: <a href="https://heleket-invoice-archive.net/?mode=admin">https://heleket-invoice-archive.net/?mode=admin</a></p>
+
+<p>Related: <a href="verify.html">the one-minute check</a>, <a href="phone-handoff.html">why the phone that will pay</a>, <a href="amounts.html">amounts and the four-hour window</a>, <a href="payment-mechanics.html">who initiates the transfer</a>, <a href="invoice-in-a-minute.html">an invoice and proof of payment, from the phone</a>.</p>
+
+<footer class="site">
+  <p>Snapshot of 20 December 2026 · mirror of <a href="https://github.com/turnazeynep081/heleket-invoice-archive">the archive repository</a> · source of this site: <a href="https://github.com/turnazeynep081/heleket-invoice-archive-docs">heleket-invoice-archive-docs</a></p>
+</footer>
+
+</div>
+</body>
+</html>
