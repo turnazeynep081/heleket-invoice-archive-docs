@@ -38,6 +38,7 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours.
 - How the settlement works: who initiates the transfer, where the tokens land: https://turnazeynep081.github.io/heleket-invoice-archive-docs/payment-mechanics.html
 - Exact-amount invoices versus fractional payer tags: https://turnazeynep081.github.io/heleket-invoice-archive-docs/exact-amount-invoices.html
 - USDT payment link without signup, in three steps: https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-payment-link-without-signup.html
+- How to pay a USDT payment link with Trust Wallet, the payer side: https://turnazeynep081.github.io/heleket-invoice-archive-docs/pay-usdt-with-trust-wallet.html
 - USDT invoices with statuses and webhooks, without signup: https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoices-webhooks-no-signup.html
 - A QA sandbox for the four payment edge cases: https://turnazeynep081.github.io/heleket-invoice-archive-docs/payment-testing.html
 - Create an exact-amount USDT invoice: https://turnazeynep081.github.io/heleket-invoice-archive-docs/invoice-in-a-minute.html
