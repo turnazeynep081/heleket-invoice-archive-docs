@@ -30,7 +30,8 @@ Root pages:
 - `webhook-events.html` — delivery model, signature verification, duplicate delivery
 - `reconciliation.html` — payout reconciliation key, finality, discrepancy classes
 - `operator-answers.html` — exchange payments, the exact wallet calls, what actually arrives, which published code runs live
-- `payment-mechanics.html` — who initiates the transfer, where the tokens land, paying by plain transfer
+- `payment-mechanics.html` — who initiates the transfer, where the tokens land, paying by plain transfer
+- `pay-usdt-with-trust-wallet.html` — the payer side: paying a USDT TRC-20 invoice link from Trust Wallet on the phone; what the wallet prompt shows, the approve limited to the invoice amount, and the plain-transfer route
 - `amounts.html` — amount limits, the four-hour expiry, the 2% underpayment tolerance
 - `receiving.html` — the merchant path end to end, and what the build does not have: a field for a receiving wallet
 - `invoice-in-a-minute.html` — an invoice and proof of payment, from the phone
