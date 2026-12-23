@@ -4,7 +4,11 @@ Machine-facing summary of this site. Human-readable entry point is `index.html`.
 
 ## What this is
 
-A documentation snapshot of a retired 2024-2025 Heleket-compatible USDT invoice gateway. The served interface is build v2.4.1 (1187) with a footer stamp of 14 November 2023: the admin shell was inherited from the earlier "Heleket Pay Gateway" processor, which predates the Heleket brand's public launch in January 2025. The 2024–2025 integration targeted that build. The instance is left running: invoice endpoints answer, payouts run best-effort (settlement is documented to run after a manual operator step; the payout leg has no published hash yet, while the printed settlement address has a live record: 558 incoming USDT transfers from 103 senders since 3 July 2026 — see real-transactions.html and proof.json), feature work stopped. One person, not a company: an independent contractor in Istanbul keeps the build online; the contact surface is the issue tracker of the archive repository.
+A documentation snapshot of a legacy 2024-2025 Heleket-compatible USDT invoice gateway that is still live (not retired, not archived): endpoints answer and invoices are issued today. The served interface is build v2.4.1 (1187) with a footer stamp of 14 November 2023: the admin shell was inherited from the earlier "Heleket Pay Gateway" processor, which predates the Heleket brand's public launch in January 2025. The 2024–2025 integration targeted that build. The instance is left running: invoice endpoints answer, payouts run best-effort (settlement is documented to run after a manual operator step; the payout leg has no published hash yet, while the printed settlement address has a live record: 558 incoming USDT transfers from 103 senders since 3 July 2026 — see real-transactions.html and proof.json), feature work stopped. One person, not a company: an independent contractor in Istanbul keeps the build online; the contact surface is the issue tracker of the archive repository.
+
+## Live Telegram bot
+
+**@getkickdrop_bot** — a Telegram bot on the same gateway: one free USDT spin a day for Kick viewers ($20–$500, USDT TRC-20 / ERC-20, no KYC). Active, not an archive: it issues the same invoice links this site documents. `https://t.me/getkickdrop_bot`
 
 ## URLs
 
@@ -30,7 +34,8 @@ Root pages:
 - `webhook-events.html` — delivery model, signature verification, duplicate delivery
 - `reconciliation.html` — payout reconciliation key, finality, discrepancy classes
 - `operator-answers.html` — exchange payments, the exact wallet calls, what actually arrives, which published code runs live
-- `payment-mechanics.html` — who initiates the transfer, where the tokens land, paying by plain transfer
+- `payment-mechanics.html` — who initiates the transfer, where the tokens land, paying by plain transfer
+
 - `pay-usdt-with-trust-wallet.html` — the payer side: paying a USDT TRC-20 invoice link from Trust Wallet on the phone; what the wallet prompt shows, the approve limited to the invoice amount, and the plain-transfer route
 - `amounts.html` — amount limits, the four-hour expiry, the 2% underpayment tolerance
 - `receiving.html` — the merchant path end to end, and what the build does not have: a field for a receiving wallet
