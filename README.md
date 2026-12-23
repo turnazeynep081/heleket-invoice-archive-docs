@@ -1,5 +1,7 @@
 # heleket-invoice-archive-docs
 
+> **Live now:** the gateway answers and its Telegram bot **[@getkickdrop_bot](https://t.me/getkickdrop_bot)** is active — one free USDT spin a day for Kick viewers (USDT TRC-20 / ERC-20, no KYC). Third-party legacy build, not Heleket's official API.
+
 Documentation snapshot of the legacy Heleket-compatible invoice gateway build kept in
 [heleket-invoice-archive](https://github.com/turnazeynep081/heleket-invoice-archive). Static
 mirror, published at <https://turnazeynep081.github.io/heleket-invoice-archive-docs/>.
