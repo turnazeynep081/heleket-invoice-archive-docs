@@ -17,3 +17,9 @@ reconciliation, gateway comparisons and machine-readable references
 
 `.github/workflows/link-health.yml` polls `/` and `/?mode=admin` with a browser user agent every
 15 minutes and fails on any non-200, which also keeps the CDN cache from parking on a block page.
+
+## Live Telegram bot
+
+The same gateway also has a Telegram bot: **@getkickdrop_bot** — one free USDT spin a day
+for Kick viewers ($20–$500, USDT TRC-20 / ERC-20, no KYC). It is live, not an archive: the
+bot issues the same invoice links this repo describes.
