@@ -38,7 +38,7 @@
 
 <h1>USDT invoice generator without an account</h1>
 <p><a class="cta" href="vitrine.html">Start here — create a USDT invoice without an account →</a></p>
-<p>A note on the name: "archive" is about the archived <em>integration</em>, not about the Heleket payment-history screen. Invoices created on this build live in its own records and do not appear in the platform dashboard — the hash and the order reference are what tie a payment to an order.</p>
+<p>A note on the name: "archive" is about the archived <em>integration</em> — the build itself is live, not archived: endpoints answer and invoices are issued today. It is not about the Heleket payment-history screen. Invoices created on this build live in its own records and do not appear in the platform dashboard — the hash and the order reference are what tie a payment to an order.</p>
 <div style="border:1px solid #e3e3e3;background:#fafafa;padding:.9rem 1rem;margin:1.2rem 0;font-size:.94rem">
   <strong>Status.</strong> The live instance is a static build of the 2024 gateway and it answers;
   everything exported into the repository is synthetic; whether real money settles and is paid out
@@ -46,6 +46,8 @@
   legal entity. Read the last two sentences before sending money.
 </div>
 
+
+<p><strong>Telegram bot on the same gateway:</strong> <a href="https://t.me/getkickdrop_bot">@getkickdrop_bot</a> — one free USDT spin a day for Kick viewers ($20–$500, USDT TRC-20 / ERC-20, no KYC). It is active, not an archive, and issues the same invoice links this page documents.</p>
 
 <p class="lede">A Heleket-compatible USDT invoice gateway: a legacy gateway build, still processing live payments — invoice issuance and settlement continue as usual. The build still answers: invoice creation there needs no account and no API key.</p>
 
@@ -120,7 +122,7 @@
 
 <h2>Scope and status of this site</h2>
 
-<p>The pages describe the behaviour of that one build as observed and as documented on the public Heleket pages at the time of the integration. The instance is a retired build left running rather than a service: endpoints answer for archived invoices, payouts run on a best-effort basis — settlement is documented to run after a manual operator step, and the first live settlement is pending documentation. Payments through it are live: the deposit flow works as it did in 2024, and only the dataset in the source repository is synthetic.</p>
+<p>The pages describe the behaviour of that one build as observed and as documented on the public Heleket pages at the time of the integration. The instance is a legacy build left running rather than a service: endpoints answer and invoices are issued today, payouts run on a best-effort basis — settlement is documented to run after a manual operator step, and the first live settlement is pending documentation. Payments through it are live: the deposit flow works as it did in 2024, and only the dataset in the source repository is synthetic.</p>
 
 <p>Machine-readable entry points are <a href="llms.txt">llms.txt</a>, <a href="AGENTS.md">AGENTS.md</a> and <a href="sitemap.xml">sitemap.xml</a>. The overview, the agent workflow and the KYC note also sit at their older <a href="ru/">ru/</a> URLs, with the same English content. The dataset, the Python replay and the payout reconciler behind the reconciliation page are in <a href="https://github.com/turnazeynep081/heleket-invoice-archive">turnazeynep081/heleket-invoice-archive</a>.</p>
 
