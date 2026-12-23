@@ -4,7 +4,7 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours. 
 
 ## Live Telegram bot
 
-- @getkickdrop_bot — one free USDT spin a day for Kick viewers ($20–$500, USDT TRC-20 / ERC-20, no KYC). Active, not an archive: the bot issues the same invoice links this site documents: https://t.me/getkickdrop_bot
+- @getkickdrop_bot — one free USDT spin a day for Kick viewers ($20–$500, USDT TRC-20 / ERC-20, no KYC). Active, not an archive: the bot issues the same invoice links this site documents: https://t.me/getkickdrop_bot; it hands out ready invoice links with a rolled amount — the `?mode=admin` form is for minting your own.
 
 ## Start here
 - Start here — a one-page version for people, in plain language: accept USDT without an account, create an invoice in three steps, FAQ, and a straight link to the generator: https://turnazeynep081.github.io/heleket-invoice-archive-docs/vitrine.html
