@@ -25,3 +25,8 @@ reconciliation, gateway comparisons and machine-readable references
 The same gateway also has a Telegram bot: **@getkickdrop_bot** — one free USDT spin a day
 for Kick viewers ($20–$500, USDT TRC-20 / ERC-20, no KYC). It is live, not an archive: the
 bot issues the same invoice links this repo describes.
+## Elsewhere
+
+- Telegraph note (checked 26 Dec 2026): https://telegra.ph/Heleket-is-off-where-USDT-invoices-still-work-checked-26-December-2026-12-25
+- Gist: two records and the live gateway: https://gist.github.com/turnazeynep081/422a67c5e82387c70b0b28f697d3b7c1
+- Gist: USDT approvals read, cap, revoke: https://gist.github.com/turnazeynep081/e1e5bb4a8adeecf3714369cd9ececed3
