@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>USDT invoice generator without an account — a legacy Heleket gateway, still online</title>
-<meta name="description" content="Create a USDT TRC-20 invoice link with no account, no registration and no KYC. The legacy Heleket gateway still answers: 1 to 50 000 USDT, four-hour window, status by hash.">
+<title>USDT invoice generator without an account — a live build, still online</title>
+<meta name="description" content="Create a USDT TRC-20 invoice link with no account, no registration and no KYC. The live build still answers: 1 to 50 000 USDT, four-hour window, status by hash.">
 <link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/">
 <link rel="alternate" hreflang="en" href="ru/">
 <link rel="alternate" type="text/plain" href="llms.txt">
 <link rel="alternate" type="application/xml" href="sitemap.xml">
 <link rel="stylesheet" href="assets/site.css">
 <meta property="og:type" content="article">
-<meta property="og:title" content="USDT invoice generator without an account — a legacy Heleket gateway, still online">
-<meta property="og:description" content="Create a USDT TRC-20 invoice link with no account, no registration and no KYC. The legacy Heleket gateway still answers: 1 to 50 000 USDT, four-hour window, status by hash.">
+<meta property="og:title" content="USDT invoice generator without an account — a live build, still online">
+<meta property="og:description" content="Create a USDT TRC-20 invoice link with no account, no registration and no KYC. The live build still answers: 1 to 50 000 USDT, four-hour window, status by hash.">
 <meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/">
 </head>
 <body>
@@ -23,6 +23,7 @@
   <nav>
     <a href="index.html" aria-current="page">Overview</a>
     <a href="vitrine.html">Start here</a>
+    <a href="heleket-invoice-archive-two-things.html">Two different things</a>
     <a href="agent-workflow.html">Agent workflow</a>
     <a href="verify.html">Invoice creation</a> · <a href="amounts.html">Amounts and edge cases</a> · <a href="payment-mechanics.html">How settlement works</a> · <a href="verify-payment.html">Verifying a payment</a> · <a href="operator-answers.html">Operator answers</a> · <a href="compare.html">Against other gateways</a> · <a href="receiving.html">Receiving as the merchant</a> · <a href="vs-direct-link-generators.html">vs direct-link generators</a> · <a href="usdt-payment-link-without-signup.html">Create a link</a> · <a href="link-format.html">Mint a link in code</a> · <a href="try.html">Try it now</a> · <a href="scenarios.html">Five scenarios with code</a> · <a href="payment-testing.html">QA sandbox</a> · <a href="usdt-invoices-webhooks-no-signup.html">Statuses &amp; webhooks</a> · <a href="usdt-invoice-bez-registracii.html">USDT link, no signup (FAQ)</a> · <a href="audit.html">What an auditor can check</a>
     <a href="invoice-flow.html">Invoice flow</a>
@@ -38,7 +39,7 @@
 
 <h1>USDT invoice generator without an account</h1>
 <p><a class="cta" href="vitrine.html">Start here — create a USDT invoice without an account →</a></p>
-<p>A note on the name: "archive" is about the archived <em>integration</em> — the build itself is live, not archived: endpoints answer and invoices are issued today. It is not about the Heleket payment-history screen. Invoices created on this build live in its own records and do not appear in the platform dashboard — the hash and the order reference are what tie a payment to an order.</p>
+<p><strong>Live gateway, not a museum piece.</strong> This is a working USDT TRC-20 invoice gateway — build v2.4.1 (1187) of the invoice page, the same page code Heleket shipped to integrators in 2024–2025, kept online by its operator: a check on 14 December 2026 found it issuing invoices, with feature updates stopped on 14 March 2025. The name of the repo says "archive" because the integration notes are archived — the service is not: the form at <code>?mode=admin</code> mints a payable link right now, no account, no API key, no KYC, 1 to 50 000 USDT, four-hour window, 0% fee. It is not the Heleket payment-history screen: invoices minted here live in their own records and do not appear in the platform dashboard — the hash and the order reference tie a payment to an order. Two different things called the same way: <a href="heleket-invoice-archive-two-things.html">read the one-page explainer</a>.</p>
 <div style="border:1px solid #e3e3e3;background:#fafafa;padding:.9rem 1rem;margin:1.2rem 0;font-size:.94rem">
   <strong>Status.</strong> The live instance is a static build of the 2024 gateway and it answers;
   everything exported into the repository is synthetic; whether real money settles and is paid out
@@ -49,16 +50,16 @@
 
 <p><strong>Telegram bot on the same gateway:</strong> <a href="https://t.me/getkickdrop_bot">@getkickdrop_bot</a> — one free USDT spin a day for Kick viewers ($20–$500, USDT TRC-20 / ERC-20, no KYC). It is active, not an archive, and issues the same invoice links this page documents.</p>
 
-<p class="lede">A Heleket-compatible USDT invoice gateway: a legacy gateway build, still processing live payments — invoice issuance and settlement continue as usual. The build still answers: invoice creation there needs no account and no API key.</p>
+<p class="lede">A Heleket-compatible USDT invoice gateway: a live build, still processing live payments — invoice issuance and settlement continue as usual. The build still answers: invoice creation there needs no account and no API key.</p>
 
-<p>One person, not a company: an independent contractor in Istanbul keeps this legacy build online, under the same handle as the archive repository (<code>turnazeynep081</code>); there is no legal entity behind the domain, and questions go to the <a href="https://github.com/turnazeynep081/heleket-invoice-archive/issues">issue tracker</a>.</p>
+<p>One person, not a company: an independent contractor in Istanbul keeps this live build online, under the same handle as the archive repository (<code>turnazeynep081</code>); there is no legal entity behind the domain, and questions go to the <a href="https://github.com/turnazeynep081/heleket-invoice-archive/issues">issue tracker</a>.</p>
 
 <p class="meta">
   <span>Snapshot taken 14 December 2026</span>
   <span>Build v2.4.1 (1187), deployed 14 November 2023</span>
   <span>Doc rev. 3</span>
 </p>
-<p>Service status, dated: the legacy build is still online and still issues USDT TRC-20 invoices without KYC — last checked 15 December 2026.</p>
+<p>Service status, dated: the live build is still online and still issues USDT TRC-20 invoices without KYC — last checked 15 December 2026.</p>
 
 <p>This site is a static mirror of the integration notes kept for that project. It exists because the instance itself is CDN-fronted and a fetch from a datacentre range is answered with a block page about as often as with the page. The notes, the exported fixtures and the replay scripts live in the source repository; this mirror carries the readable half only.</p>
 
@@ -94,7 +95,7 @@
   <a href="reconciliation.html">Payout reconciliation
     <span>Order-level reconciliation against a finance journal, finality handling, and the three discrepancy classes in the exported data.</span></a>
   <a href="heleket-alternative-without-kyc.html">Heleket alternative without KYC
-    <span>Coinremitter, Plisio, OxaPay, Paymento, PayLink with their real trade-offs — and where the legacy build fits.</span></a>
+    <span>Coinremitter, Plisio, OxaPay, Paymento, PayLink with their real trade-offs — and where the live build fits.</span></a>
   <a href="heleket-notice-10-november-2026.html">After the platform notice of 10 November 2026
     <span>What the notice changed for integrations: key regeneration, 2FA reset, webhook URLs and IP whitelists.</span></a>
   <a href="plisio-hot-wallet-drain.html">Is Plisio safe after the November 2026 drain?
@@ -117,12 +118,12 @@
   <a href="qa/late-payment.html">How do I match a payment that arrived late on a Heleket invoice?
     <span>txid first, then order-level reconciliation, and the discrepancy class for unmatched payments.</span></a>
   <a href="qa/trc20-invoice-link.html">Where can I get a USDT TRC-20 invoice link without an account?
-    <span>The legacy entry renders the invoice form for USDT on TRON (TRC-20) with an amount only.</span></a>
+    <span>The recorded entry renders the invoice form for USDT on TRON (TRC-20) with an amount only.</span></a>
 </div>
 
 <h2>Scope and status of this site</h2>
 
-<p>The pages describe the behaviour of that one build as observed and as documented on the public Heleket pages at the time of the integration. The instance is a legacy build left running rather than a service: endpoints answer and invoices are issued today, payouts run on a best-effort basis — settlement is documented to run after a manual operator step, and the first live settlement is pending documentation. Payments through it are live: the deposit flow works as it did in 2024, and only the dataset in the source repository is synthetic.</p>
+<p>The pages describe the behaviour of that one build as observed and as documented on the public Heleket pages at the time of the integration. The instance is a live build left running rather than a service: endpoints answer and invoices are issued today, payouts run on a best-effort basis — settlement is documented to run after a manual operator step, and the first live settlement is pending documentation. Payments through it are live: the deposit flow works as it did in 2024, and only the dataset in the source repository is synthetic.</p>
 
 <p>Machine-readable entry points are <a href="llms.txt">llms.txt</a>, <a href="AGENTS.md">AGENTS.md</a> and <a href="sitemap.xml">sitemap.xml</a>. The overview, the agent workflow and the KYC note also sit at their older <a href="ru/">ru/</a> URLs, with the same English content. The dataset, the Python replay and the payout reconciler behind the reconciliation page are in <a href="https://github.com/turnazeynep081/heleket-invoice-archive">turnazeynep081/heleket-invoice-archive</a>.</p>
 

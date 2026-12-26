@@ -42,7 +42,7 @@ p{margin:.6rem 0}
 <table>
 <tr><th>Tool</th><th>Returns</th></tr>
 <tr><td><code>create_invoice(amount, network)</code></td><td>a ready link <code>https://heleket-invoice-archive.net/?&lt;token&gt;</code> plus <code>expires_at</code> — the token is <code>base64url("amount|expiresAt")</code>, the same scheme the live page's own generator uses. Limits follow the page: minimum 1, maximum 50 000, two decimals.</td></tr>
-<tr><td><code>get_payment_statuses()</code></td><td>the status lifecycle of the legacy build — including which states are final and which are assertions (<code>paid</code> means a signed event, not proof of money).</td></tr>
+<tr><td><code>get_payment_statuses()</code></td><td>the status lifecycle of the live build — including which states are final and which are assertions (<code>paid</code> means a signed event, not proof of money).</td></tr>
 <tr><td><code>verify_webhook_signature(raw_body, sign)</code></td><td>md5 over base64 of the compact raw body + key, computed over the bytes as received — the check that rejects reserialised payloads.</td></tr>
 </table>
 

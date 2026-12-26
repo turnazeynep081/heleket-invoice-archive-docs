@@ -1,12 +1,13 @@
 # Heleket Invoice Archive
 
-USDT TRC-20 invoice links without an account. Invoices expire after four hours. The gateway is live (not archived, not retired), and a Telegram bot runs on the same gateway: @getkickdrop_bot.
+USDT TRC-20 invoice links without an account. Invoices expire after four hours. The gateway is live right now: build v2.4.1 (1187) of the invoice page, operated by the author of these notes; a check on 14 December 2026 found it issuing invoices; feature updates stopped on 14 March 2025. A Telegram bot runs on the same gateway: @getkickdrop_bot.
 
 ## Live Telegram bot
 
 - @getkickdrop_bot — one free USDT spin a day for Kick viewers ($20–$500, USDT TRC-20 / ERC-20, no KYC). Active, not an archive: the bot issues the same invoice links this site documents: https://t.me/getkickdrop_bot; it hands out ready invoice links with a rolled amount — the `?mode=admin` form is for minting your own.
 
 ## Start here
+- Heleket invoice archive: two different things (payment history vs this live build) — https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-invoice-archive-two-things.html
 - Start here — a one-page version for people, in plain language: accept USDT without an account, create an invoice in three steps, FAQ, and a straight link to the generator: https://turnazeynep081.github.io/heleket-invoice-archive-docs/vitrine.html
 
 - Overview, working URLs and scope: https://turnazeynep081.github.io/heleket-invoice-archive-docs/index.html
@@ -65,7 +66,7 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours. 
 
 ## Comparisons
 
-- One scenario side by side: the legacy gateway, Paymento, Coinremitter, Plisio and PayLink: https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare.html
+- One scenario side by side: the live build, Paymento, Coinremitter, Plisio and PayLink: https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare.html
 - Intermediary, direct generator or drainer: a five-question gateway classifier, published fees, and the alternative that invoices without an account: https://turnazeynep081.github.io/heleket-invoice-archive-docs/compare-gateways.html
 - Direct-link generators, intermediary gateways, self-hosted kits and local simulators: https://turnazeynep081.github.io/heleket-invoice-archive-docs/alternatives.html
 - Five no-KYC gateways merchants compare against Heleket: https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-alternative-without-kyc.html
@@ -108,16 +109,16 @@ USDT TRC-20 invoice links without an account. Invoices expire after four hours. 
 - A Heleket payout reconciliation worksheet: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/payout-reconciliation-worksheet.html
 - How to vet a crypto payment gateway: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/gateway-vetting-checklist.html
 - A no-KYC crypto payment gateway, said as it is: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/no-kyc-usdt-gateway.html
-- The Heleket legacy gateway, still online: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/legacy-gateway-still-online.html
+- The live build, still online: https://turnazeynep081.github.io/heleket-invoice-archive-docs/landings/legacy-gateway-still-online.html
 
 ## Languages
 
 - PT: como vincular o pagamento ao pedido — https://turnazeynep081.github.io/heleket-invoice-archive-docs/pt-como-vincular-pagamento-ao-pedido.html
 - TR: ödeme onaylandı, satıcıya ödeme yok — https://turnazeynep081.github.io/heleket-invoice-archive-docs/tr-usdt-odeme-onaylandi-saticiya-odeme-yok.html
 - A USDT (TRC-20) payment link without signup or KYC — https://turnazeynep081.github.io/heleket-invoice-archive-docs/usdt-invoice-bez-registracii.html
-- The snapshot overview at the legacy ru/ URL — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/index.html
-- The agent workflow at the legacy ru/ URL — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/agent-workflow.html
-- The KYC note at the legacy ru/ URL — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/qa/kyc.html
+- The snapshot overview at the recorded ru/ URL — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/index.html
+- The agent workflow at the recorded ru/ URL — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/agent-workflow.html
+- The KYC note at the recorded ru/ URL — https://turnazeynep081.github.io/heleket-invoice-archive-docs/ru/qa/kyc.html
 
 ## Important limitations
 

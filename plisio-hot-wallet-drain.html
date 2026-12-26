@@ -34,7 +34,7 @@
   <span>Checked 14 December 2026 against the live pages</span>
 </p>
 
-<p class="lede">A short integration note, not a news post: what happened to Plisio in November 2026, what it means for a merchant weighing that gateway, and the neighbouring slot — the legacy build documented on this site, which keeps no hot wallet on its receiving path.</p>
+<p class="lede">A short integration note, not a news post: what happened to Plisio in November 2026, what it means for a merchant weighing that gateway, and the neighbouring slot — the live build documented on this site, which keeps no hot wallet on its receiving path.</p>
 
 <h2>What happened</h2>
 
@@ -48,7 +48,7 @@
   <li>The exposure a hot-wallet drain hits is custody: funds held by the gateway in between. How a gateway holds balances between receipt and payout is the question the November incidents put back on the checklist.</li>
 </ul>
 
-<h2>The legacy build without key rotation</h2>
+<h2>The live build without key rotation</h2>
 
 <p>The Heleket-compatible build documented on this site was deployed on 14 November 2023 and has not been touched since. On the receiving path the payer sends directly to the address shown in the deposit block — the page states that funds are sent within the network — so there is no hot-wallet balance of the gateway's own between receipt and payment, and the invoice creation entry at <span class="url">https://heleket-invoice-archive.net/?mode=admin</span> needs no keys to hold or rotate. Trade-offs are on the <a href="heleket-alternative-without-kyc.html">alternative comparison page</a>: it is a staging leftover, payouts run best-effort, and there are no plugins or integrations. Checked 15 December 2026.</p>
 

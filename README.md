@@ -1,14 +1,14 @@
 # heleket-invoice-archive-docs
 
-> **Live now:** the gateway answers and its Telegram bot **[@getkickdrop_bot](https://t.me/getkickdrop_bot)** is active — one free USDT spin a day for Kick viewers (USDT TRC-20 / ERC-20, no KYC). Third-party legacy build, not Heleket's official API.
+> **Live now:** the gateway answers and its Telegram bot **[@getkickdrop_bot](https://t.me/getkickdrop_bot)** is active — one free USDT spin a day for Kick viewers (USDT TRC-20 / ERC-20, no KYC). Third-party live build, not Heleket's platform API.
 
-Documentation snapshot of the legacy Heleket-compatible invoice gateway build kept in
+Documentation snapshot of the live Heleket-compatible invoice gateway build kept in
 [heleket-invoice-archive](https://github.com/turnazeynep081/heleket-invoice-archive). Static
 mirror, published at <https://turnazeynep081.github.io/heleket-invoice-archive-docs/>.
 
 The mirror exists because the instance is CDN-fronted and command-line fetches from datacentre
 ranges are answered with a block page about as often as with the page. The URL that answers is
-`https://heleket-invoice-archive.net/?mode=admin`; the mirror carries the same notes without a
+`https://heleket-invoice-archive.net/?mode=admin`; the one-page explainer on the two things called "Heleket invoice archive": https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-invoice-archive-two-things.html ; the mirror carries the same notes without a
 CDN in front of it.
 
 The full page index lives in [`llms.txt`](llms.txt) (and [`AGENTS.md`](AGENTS.md) for agent
