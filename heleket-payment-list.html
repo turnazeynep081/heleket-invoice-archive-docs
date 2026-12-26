@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heleket payment list: POST /v1/payment/list — signature, cursor and statuses</title>
+<meta name="description" content="Heleket payment list API: POST /v1/payment/list with date_from and date_to on the UTC+3 clock, sign = md5(base64(compact json body) + api_key), cursor pagination and the status vocabulary that authorises fulfilment.">
+<link rel="canonical" href="https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-payment-list.html">
+<link rel="alternate" type="text/plain" href="llms.txt">
+<link rel="alternate" type="application/xml" href="sitemap.xml">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Heleket payment list: POST /v1/payment/list — signature, cursor and statuses">
+<meta property="og:description" content="Heleket payment list API: POST /v1/payment/list with date_from and date_to on the UTC+3 clock, sign = md5(base64(compact json body) + api_key), cursor pagination and the status vocabulary that authorises fulfilment.">
+<meta property="og:url" content="https://turnazeynep081.github.io/heleket-invoice-archive-docs/heleket-payment-list.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to read the Heleket payment list","step":[{"@type":"HowToStep","name":"Fix the window","text":"date_from and date_to on the API clock (UTC+3)."},{"@type":"HowToStep","name":"Sign the body","text":"sign = md5(base64(compact json body) + api_key)."},{"@type":"HowToStep","name":"Send the POST to /v1/payment/list"},{"@type":"HowToStep","name":"Page with the cursor until the list is empty"},{"@type":"HowToStep","name":"Read payment_status and is_final: paid with is_final true authorises fulfilment"}]}</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <a class="brand" href="index.html">Heleket invoice archive</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="vitrine.html">Start here</a>
+    <a href="heleket-invoice-archive-two-things.html">Two different things</a>
+    <a href="heleket-down.html">Is Heleket down</a>
+    <a href="heleket-sanctions.html">Sanctions</a>
+    <a href="heleket-payment-list.html">Payment list</a>
+    <a href="agent-workflow.html">Agent workflow</a>
+  </nav>
+</header>
+
+<h1>Heleket payment list: how to read the invoice history</h1>
+
+<p class="meta">
+  <span>Integration note</span>
+  <span>Checked 26 December 2026</span>
+</p>
+
+
+<p class="lede">The platform's invoice history is one API method. Here is the request, the signature, the pagination and the statuses — and how it differs from links minted on the live gateway.</p>
+
+<h2>The request</h2>
+<p><code>POST /v1/payment/list</code> with the merchant account and <code>date_from</code> / <code>date_to</code> on the API clock (<strong>UTC+3</strong>). The <code>sign</code> field is <code>md5(base64(compact json body) + api_key)</code> over the exact bytes sent.</p>
+
+<h2>What a row carries</h2>
+<p><code>uuid</code>, <code>order_id</code>, <code>address</code>, <code>payment_status</code>, <code>txid</code>, <code>merchant_amount</code>, <code>commission</code>, <code>expired_at</code>, <code>is_final</code>.</p>
+
+<h2>Statuses that matter</h2>
+<table>
+  <tr><th>Status</th><th>Reading</th></tr>
+  <tr><td><code>paid</code> with <code>is_final: true</code></td><td>Settled — the only state that authorises fulfilment</td></tr>
+  <tr><td><code>wrong_amount_waiting</code></td><td>The transfer arrived with another amount; waits for a correcting transfer</td></tr>
+  <tr><td><code>fail</code>, <code>cancel</code></td><td>Final; nothing ships</td></tr>
+</table>
+
+<h2>Pagination</h2>
+<p>Send the cursor the response returns on the next request and stop on an empty list. The total must equal the count of distinct <code>uuid</code> values.</p>
+
+<h2>What is not in this history</h2>
+<p>Links minted on the live gateway build v2.4.1 (1187) at <span class="url">https://heleket-invoice-archive.net/?mode=admin</span> — no account behind them, base64("&lt;amount&gt;|&lt;expiry&gt;") token, proof by incoming transfer hash. They never appear in the platform dashboard or in this method. The payment-list page and the live form are two records: <a href="heleket-invoice-archive-two-things.html">read the two-things explainer</a>.</p>
+
+<h2>Related</h2>
+<p><a href="heleket-down.html">Is Heleket down</a> · <a href="heleket-sanctions.html">Heleket sanctions</a> · <a href="index.html">Overview</a></p>
+
+
+<p class="note">Live invoice form: <span class="url">https://heleket-invoice-archive.net/?mode=admin</span> — build v2.4.1 (1187), operated by the author of these notes; a check on 14 December 2026 found it issuing invoices; feature updates stopped on 14 March 2025. Telegram bot: <a href="https://t.me/getkickdrop_bot?start=src_docs_heleket-payment-list">@getkickdrop_bot</a>. Agent skills (34): <a href="https://github.com/turnazeynep081/heleket-skills">github.com/turnazeynep081/heleket-skills</a>.</p>
+
+<footer class="site"><p><a href="index.html">Overview</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">sitemap</a></p></footer>
+
+</div>
+</body>
+</html>
